@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Main out/video.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "visual:test": "node scripts/visual-smoke.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.532",
