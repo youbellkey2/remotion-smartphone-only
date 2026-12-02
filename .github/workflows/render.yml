@@ -14,6 +14,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,48 +27,55 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Syntax-check isolated Gemini TTS generator
-        run: node --check scripts/generate-gemini-narration.mjs
+      - name: Set up FFmpeg 7.1 for two-pass audio mastering
+        uses: AnimMouse/setup-ffmpeg@v1
+        with:
+          version: 7.1
 
-      - name: Generate Indonesian Edge TTS narration
-        run: npm run tts:generate
+      - name: Verify FFmpeg version and loudness filter
+        run: |
+          ffmpeg -version | head -n 1
+          ffmpeg -hide_banner -filters | grep loudnorm
+
+      - name: Validate isolated Edge and Gemini TTS generators
+        run: |
+          node --check scripts/generate-edge-narration.mjs
+          node --check scripts/generate-gemini-narration.mjs
+          node --check scripts/master-audio.mjs
+
+      - name: Restore Gemini audio cache
+        uses: actions/cache@v4
+        with:
+          path: out/tts-cache/gemini
+          key: gemini-tts-${{ runner.os }}-${{ hashFiles('scripts/tts/main-id.txt', 'scripts/generate-gemini-narration.mjs') }}-Algieba
+          restore-keys: |
+            gemini-tts-${{ runner.os }}-
+
+      - name: Generate production Indonesian narration with Gemini
+        run: npm run tts:generate:gemini
         env:
-          TTS_VOICE: id-ID-GadisNeural
-          TTS_RATE: "+0%"
-          TTS_PITCH: default
-          TTS_VOLUME: default
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-tts
+          GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE || 'Algieba' }}
 
-      - name: Verify generated narration
+      - name: Validate Gemini production WAV
         run: |
           node --input-type=module <<'NODE'
           import {readFile, stat} from 'node:fs/promises';
-          const path = 'public/audio/narration/main-id.mp3';
-          const data = await readFile(path);
-          const info = await stat(path);
-          if (info.size < 4096) throw new Error('Narration MP3 is too small');
-          if (!(data.subarray(0, 3).toString('ascii') === 'ID3' || (data[0] === 0xff && (data[1] & 0xe0) === 0xe0))) {
-            throw new Error('Narration output is not a valid MP3 stream');
+          const path = 'public/audio/narration/main-id.gemini.wav';
+          const [data, info] = await Promise.all([readFile(path), stat(path)]);
+          if (info.size < 4096) throw new Error('Gemini WAV is too small');
+          if (data.toString('ascii', 0, 4) !== 'RIFF' || data.toString('ascii', 8, 12) !== 'WAVE') {
+            throw new Error('Gemini output is not a valid WAV');
           }
-          const cues = JSON.parse(await readFile(path + '.json', 'utf8'));
-          const srt = await readFile('public/audio/narration/main-id.srt', 'utf8');
-          if (!Array.isArray(cues) || cues.length === 0) throw new Error('Word-level subtitle metadata is missing');
-          if (!srt.includes('-->') || !srt.includes('Selamat datang')) throw new Error('SRT subtitle output is missing or malformed');
-          for (const cue of cues) {
-            if (typeof cue.part !== 'string' || !Number.isFinite(cue.start) || !Number.isFinite(cue.end) || cue.end < cue.start) {
-              throw new Error('Invalid word-boundary subtitle metadata');
-            }
-          }
-          console.log(`PASS narration: ${info.size} bytes; ${cues.length} word timings; SRT captions valid`);
+          console.log(`PASS Gemini production narration: ${info.size} bytes`);
           NODE
 
-      - name: Upload generated Edge TTS assets
+      - name: Upload generated Gemini production narration
         uses: actions/upload-artifact@v4
         with:
-          name: edge-tts-narration
-          path: |
-            public/audio/narration/main-id.mp3
-            public/audio/narration/main-id.mp3.json
-            public/audio/narration/main-id.srt
+          name: gemini-production-narration
+          path: public/audio/narration/main-id.gemini.wav
           if-no-files-found: error
           retention-days: 7
 
@@ -76,7 +84,6 @@ jobs:
           node --input-type=module <<'NODE'
           import { readdir, readFile, stat } from 'node:fs/promises';
           import { join } from 'node:path';
-
           async function walk(dir) {
             const entries = await readdir(dir, {withFileTypes: true});
             const files = [];
@@ -87,7 +94,6 @@ jobs:
             }
             return files;
           }
-
           const files = await walk('public/audio');
           if (files.length !== 7) throw new Error(`Expected 7 OGG files, found ${files.length}`);
           for (const file of files) {
@@ -97,7 +103,6 @@ jobs:
             console.log(`OK ${file} (${info.size} bytes)`);
           }
           NODE
-          
 
       - name: Type check
         run: npm run typecheck
@@ -113,13 +118,24 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Render MP4
+      - name: Render unmastered MP4
         run: npm run render
 
-      - name: Upload rendered video
+      - name: Two-pass EBU R128 audio mastering
+        run: node scripts/master-audio.mjs out/video.mp4 out/video-mastered.mp4
+
+      - name: Upload pre-master render for A/B comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-video-pre-master
+          path: out/video.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload mastered final video
         uses: actions/upload-artifact@v4
         with:
           name: remotion-video
-          path: out/video.mp4
+          path: out/video-mastered.mp4
           if-no-files-found: error
           retention-days: 7
