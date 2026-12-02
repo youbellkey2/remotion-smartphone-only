@@ -61,6 +61,49 @@ jobs:
           GEMINI_TTS_MODEL: gemini-3.8-flash-tts
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE || 'Algieba' }}
 
+      - name: Set up Python 3.11 for WhisperX
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore WhisperX Python package cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: whisperx-pip-3.8.6-py311
+
+      - name: Restore Indonesian alignment model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisperx-id-v3.8.6-cahya-wav2vec2
+          restore-keys: |
+            whisperx-id-v3.8.6-
+
+      - name: Install CPU-only PyTorch and WhisperX
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0
+          python -m pip install "whisperx==3.8.6"
+
+      - name: Generate WhisperX captions and voice activity
+        run: |
+          python scripts/align-gemini-whisperx.py --audio public/audio/narration/main-id.gemini.wav --transcript scripts/tts/main-id.txt --out-dir out/whisperx --align-model cahya/wav2vec2-large-xlsr-indonesian
+          mkdir -p src/generated public/captions
+          cp out/whisperx/whisperx-timings.ts src/generated/whisperx-timings.ts
+          cp out/whisperx/main-id.gemini.srt public/captions/main-id.gemini.srt
+          cp out/whisperx/main-id.gemini.words.json public/captions/main-id.gemini.words.json
+
+      - name: Upload generated WhisperX captions
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisperx-gemini-subtitles
+          path: |
+            out/whisperx/main-id.gemini.srt
+            out/whisperx/main-id.gemini.words.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Validate Gemini production WAV
         run: |
           node --input-type=module <<'NODE'
