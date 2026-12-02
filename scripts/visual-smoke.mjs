@@ -17,6 +17,10 @@ const cases = [
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
   {composition: "OpusProof", frame: 420, name: "opus-counter"},
   {composition: "OpusProof", frame: 520, name: "opus-sms"},
+  {composition: "CaptionCleanProof", frame: 40, name: "caption-clean"},
+  {composition: "CaptionKaraokeProof", frame: 40, name: "caption-karaoke"},
+  {composition: "CaptionPopProof", frame: 40, name: "caption-pop"},
+  {composition: "CaptionEditorialProof", frame: 40, name: "caption-editorial"},
 ];
 
 const hashes = new Set();
