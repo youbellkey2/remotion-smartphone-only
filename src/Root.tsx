@@ -243,9 +243,20 @@ const OpusProofScene: React.FC = () => (
   </AbsoluteFill>
 );
 
+const MainShowcase: React.FC = () => (
+  <AbsoluteFill>
+    <Sequence from={0} durationInFrames={720}>
+      <AssetShowcase/>
+    </Sequence>
+    <Sequence from={720} durationInFrames={645}>
+      <OpusProofScene/>
+    </Sequence>
+  </AbsoluteFill>
+);
+
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="Main" component={AssetShowcase} durationInFrames={720} fps={30} width={1080} height={1920}/>
+    <Composition id="Main" component={MainShowcase} durationInFrames={1365} fps={30} width={1080} height={1920}/>
     <Composition id="OpusProof" component={OpusProofScene} durationInFrames={645} fps={30} width={1080} height={1920}/>
     <Composition id="ManualProof" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
   </>
