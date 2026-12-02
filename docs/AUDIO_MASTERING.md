@@ -59,14 +59,13 @@ The current Remotion mix has both SFX-aware ducking and WhisperX speech-aware mu
 - Do not chase a louder LUFS number if the result damages dynamics or intelligibility.
 - If the final AAC true peak gate fails, inspect the source mix and revise the processing ceiling; do not silently disable the gate.
 
-## Future audio stage
+## Remaining audio QA
 
-After WhisperX alignment is implemented:
-1. Use speech segments to duck music around actual narration, with attack/release ramps.
-2. Preserve SFX ducking and avoid overlapping envelopes causing abrupt level jumps.
-3. Generate an audio QC report with input/output LUFS-I, LRA, true peak, duration and stream metadata.
-4. Add an optional reference A/B workflow; loudness-match references before judging tone.
-5. Keep the final full-speed listening check mandatory.
+- WhisperX speech-aware ducking and SFX ducking are now implemented in both music beds.
+- The next required step is human listening of the complete mastered video on phone speakers and headphones.
+- Review narration intelligibility, music balance during speech pauses, SFX transients and the final fade.
+- Consider a detailed audio QC report with stream metadata and a loudness-matched A/B reference workflow after the listening review.
+- Do not add EQ, de-essing or multiband compression unless listening identifies a specific problem that warrants it.
 
 
 ## Latest validated production render — 2026-12-02

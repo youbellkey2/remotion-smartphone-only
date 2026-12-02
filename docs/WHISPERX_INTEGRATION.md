@@ -44,8 +44,9 @@ WhisperX adds a large Python/PyTorch dependency set and downloads a large acoust
 - [x] Word timings passed monotonicity and audio-duration validation.
 - [x] 15 SRT caption groups generated.
 - SRT was inspected. The opening phrase “Selamat datang di Remotion Smartphone Only.” is kept together after increasing the caption width limit to 48 characters.
-- Run: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46891868869
-- Artifact: `whisperx-gemini-subtitles`, ID `15610765620`, available for seven days.
+- Initial alignment run: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46891868869
+- Integrated production render: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46893499186
+- Latest integrated artifact: `whisperx-gemini-subtitles`, ID `15611245995`, available for seven days.
 
 Still pending:
 - [ ] Listen through the complete audio while following every SRT caption.
