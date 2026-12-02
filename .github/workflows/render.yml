@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Syntax-check isolated Gemini TTS generator
+        run: node --check scripts/generate-gemini-narration.mjs
+
       - name: Generate Indonesian Edge TTS narration
         run: npm run tts:generate
         env:
