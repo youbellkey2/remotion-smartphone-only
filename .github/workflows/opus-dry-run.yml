@@ -1,0 +1,58 @@
+name: Opus Motion dependency dry-run
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/opus-dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch Opus Motion Library
+        run: git clone --depth 1 https://github.com/GovinduSasanka/opus-motion-library.git /tmp/opus-motion-library
+
+      - name: Install only the CLI build helper
+        working-directory: /tmp/opus-motion-library
+        run: npm install --no-save --package-lock=false --ignore-scripts esbuild@0.28.1
+
+      - name: Dry-run selective source integration
+        working-directory: /tmp/opus-motion-library
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {addToHost} from './cli/add.mjs';
+          const report = 'opus-dry-run-report.txt';
+          fs.writeFileSync(report, 'Opus Motion Library selective source-copy dry-run\\n');
+          await addToHost({
+            root: process.cwd(),
+            ids: ['mask-rise-title', 'number-counter', 'line-draw-on', 'sms-thread'],
+            to: '/tmp/opus-probe/src',
+            dry: true,
+            log: (line) => {
+              console.log(line);
+              fs.appendFileSync(report, line + '\\n');
+            },
+          });
+          NODE
+
+      - name: Upload dry-run report
+        uses: actions/upload-artifact@v4
+        with:
+          name: opus-motion-dry-run
+          path: /tmp/opus-motion-library/opus-dry-run-report.txt
+          if-no-files-found: error
+          retention-days: 7
