@@ -108,3 +108,13 @@ When user says 'lihat logbook dan graphify':
 - Found `package-lock.json` in the current tree and verified its root dependencies and devDependencies exactly match `package.json`. Updated the render workflow from `npm install` to deterministic `npm ci`.
 - Verification after that change: run `46870831969`, commit `84e14e157b19c057b9c1f549c3e5884ec7fccfd8`, succeeded through dependency install, OGG asset checks, TypeScript typecheck, MP4 render and artifact upload. Artifact `15596774907` (expires 2026-12-09).
 - Graphify remains pending. No graph outputs were generated in this audit.
+
+
+## Implementation batch — Opus, audio ducking, visual checks (2026-12-02)
+- Opus Motion: the four selected local components remain source-copied (mask-rise-title, line-draw-on, number-counter, sms-thread). `Main` now appends the Opus sequence after the existing 24-second asset showcase; total Main duration is 1,365 frames / 45.5 seconds. `OpusProof` remains available independently.
+- Opus visual refinement: replaced the sparse line-draw rectangle/stripes with a three-stage input → composition → render flow diagram, explicit stroke groups/highlights and a shorter caption; revised the counter label to `KOMPONEN OPUS` and adjusted its size/label hierarchy. These source changes are committed but await CI render and visual inspection.
+- Audio ducking: the music bed now dips to 42% of its normal level around each of the five SFX cues, with a 5-frame lead-in and 24-frame recovery. This is SFX-aware ducking only; no voice ducking is implemented because TTS/narration is intentionally postponed.
+- Automated visual checks: added `npm run visual:test` to render six representative PNG frames from Main and OpusProof, validate PNG signatures, 1080x1920 dimensions, minimum file size and distinct frame hashes. This is a render/visual smoke test, NOT a pixel-diff regression suite and cannot judge aesthetic quality.
+- unDraw: still blocked on the individual official SVG download. The repo has no official `smartphone.svg` file, and the connected GitHub API provides text-file writes rather than an interactive browser download. The existing original vector remains a placeholder; no fake unDraw attribution was added.
+- TTS remains postponed as requested. Graphify remains pending and was not attempted in this batch.
+- Verification status at the time of this log entry: code and workflow commits have been pushed; CI outcome and new render artifacts must be checked before declaring the batch technically complete. Subjective audio listening and visual review are still required.
