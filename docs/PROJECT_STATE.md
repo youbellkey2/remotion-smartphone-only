@@ -220,3 +220,12 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Preserved the existing Edge implementation as `scripts/generate-edge-narration.mjs`; `scripts/generate-narration.mjs` now dispatches by `TTS_PROVIDER` (default `edge`, optional `gemini`).
 - `TTS_FALLBACK=edge` is the default fallback for the dispatcher; `TTS_FALLBACK=none` disables fallback. The manual Gemini validation workflow invokes the Gemini generator directly and therefore reports Gemini failures rather than masking them.
 - The render workflow does not set `TTS_PROVIDER`; Edge remains production provider. Gemini output remains isolated WAV pending subtitle alignment, listening approval and later Remotion integration.
+
+## TTS progress checkpoint — 2026-12-02
+- User listened to the Gemini TTS result and confirmed that the quality is good/satisfactory.
+- Treat this as positive subjective listening QA for the tested output only. The exact voice ID is not documented here, so no specific Gemini voice is marked as selected.
+- Latest main commit: `e84839c90cf6b8e2855504c4c34209717221288e` (provider dispatcher and fallback refinement).
+- Latest CI run: #115 / `46884409709`, completed successfully. It validated the default Edge narration path, Gemini generator syntax, typecheck, visual smoke tests, MP4 render and artifact upload. It did not call Gemini's live API.
+- Production remains on Edge TTS by default. Gemini remains separate and must not be promoted into the Main composition until the user explicitly approves a production voice/provider change.
+- WhisperX subtitle alignment (Stage D) remains pending. No Gemini SRT/word-level timings are claimed.
+- Next checkpoint: record the exact Gemini voice ID if/when confirmed; then proceed with WhisperX alignment only when explicitly requested. Keep existing Edge audio/subtitle path intact meanwhile.
