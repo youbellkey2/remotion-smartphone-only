@@ -1,0 +1,84 @@
+name: WhisperX Indonesian subtitle alignment
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Gemini voice used to generate the narration for alignment
+        required: true
+        type: choice
+        options:
+          - Algieba
+          - Charon
+          - Achird
+        default: Algieba
+
+permissions:
+  contents: read
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Restore Gemini TTS cache
+        uses: actions/cache@v4
+        with:
+          path: out/tts-cache/gemini
+          key: gemini-tts-${{ runner.os }}-${{ hashFiles('scripts/tts/main-id.txt', 'scripts/generate-gemini-narration.mjs') }}-${{ inputs.voice }}
+          restore-keys: |
+            gemini-tts-${{ runner.os }}-
+
+      - name: Generate the Gemini production WAV
+        run: npm run tts:generate:gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-tts
+          GEMINI_TTS_VOICE: ${{ inputs.voice }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Restore WhisperX model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisperx-id-v3.8.6-cahya-wav2vec2
+          restore-keys: |
+            whisperx-id-v3.8.6-
+
+      - name: Install CPU-only PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0
+
+      - name: Install WhisperX
+        run: python -m pip install "whisperx==3.8.6"
+
+      - name: Forced-align Indonesian narration
+        run: |
+          python scripts/align-gemini-whisperx.py             --audio public/audio/narration/main-id.gemini.wav             --transcript scripts/tts/main-id.txt             --out-dir out/whisperx             --align-model cahya/wav2vec2-large-xlsr-indonesian
+
+      - name: Upload WhisperX word timings and SRT
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisperx-gemini-subtitles
+          path: |
+            out/whisperx/main-id.gemini.words.json
+            out/whisperx/main-id.gemini.srt
+          if-no-files-found: error
+          retention-days: 7
