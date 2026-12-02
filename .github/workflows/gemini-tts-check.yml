@@ -1,0 +1,66 @@
+name: Gemini TTS generator check
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Gemini voice to use for this isolated generator check
+        required: true
+        type: choice
+        options:
+          - Algieba
+          - Charon
+          - Achird
+        default: Algieba
+
+permissions:
+  contents: read
+
+jobs:
+  gemini-tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate secret availability without exposing it
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::error::GEMINI_API_KEY secret is missing or unavailable to this workflow."
+            exit 1
+          fi
+          echo "GEMINI_API_KEY is available to this job; its value is not displayed."
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Restore Gemini audio cache
+        uses: actions/cache@v4
+        with:
+          path: out/tts-cache/gemini
+          key: gemini-tts-${{ runner.os }}-${{ hashFiles('scripts/tts/main-id.txt', 'scripts/generate-gemini-narration.mjs') }}-${{ inputs.voice }}
+          restore-keys: |
+            gemini-tts-${{ runner.os }}-
+
+      - name: Generate isolated Gemini WAV
+        run: npm run tts:generate:gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-tts
+          GEMINI_TTS_VOICE: ${{ inputs.voice }}
+
+      - name: Upload Gemini audio artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-tts-generator-${{ inputs.voice }}
+          path: public/audio/narration/main-id.gemini.wav
+          if-no-files-found: error
+          retention-days: 7
