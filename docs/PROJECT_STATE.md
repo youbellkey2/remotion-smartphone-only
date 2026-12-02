@@ -129,3 +129,14 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Preserve the smartphone-first workflow and working render pipeline.
 - Report verified facts separately from pending QA. CI render success is not subjective quality assurance.
 - Do not claim Graphify has generated a graph until graph.json, graph.html and GRAPH_REPORT.md exist and have been checked.
+
+
+## Latest audit update — 2026-12-02 (supersedes earlier workflow/package-lock notes)
+- Render workflow now uses `npm ci`; `package-lock.json` is present and its root dependency declarations exactly match `package.json`.
+- Verification run `46870831969` on commit `84e14e157b19c057b9c1f549c3e5884ec7fccfd8` succeeded: npm ci, seven OGG file checks, TypeScript typecheck, Remotion render and artifact upload. Artifact `remotion-video` ID `15596774907`, 2,973,218 bytes, expires 2026-12-09.
+- Main render inspected from artifact `15595286206`: 1080x1920, 30 FPS, 24 seconds, H.264 + AAC stereo. Objective audio scan: approximately -27.9 LUFS integrated and -7.8 dBFS true peak. This is a quiet mix; subjective listening and adjustment remain pending. No narration/TTS is present.
+- OpusProof artifact `15592061721` inspected: line-draw diagram has low visual density and bottom caption placement is too low / partially clipped in sampled frames; number-counter final value needs a clearer, stronger hold. This remains a technical proof, not finished production footage.
+- Opus components are in the separate `OpusProof` composition. The default `Main` composition remains `AssetShowcase`; it does not yet use Opus motion components.
+- unDraw is not integrated. The illustration scene uses original vector artwork as a clearly documented placeholder.
+- Graphify remains NOT BUILT. Its three expected outputs are still absent.
+- Next priorities: (1) improve OpusProof diagram/counter layout, (2) decide whether Opus motions should be incorporated into Main or retained as a component demo, (3) add Indonesian narration/TTS after choosing a provider, (4) listen to and tune the audio mix, (5) optionally add the manually downloaded unDraw illustration, (6) resume Graphify in a capable coding-agent runtime.
