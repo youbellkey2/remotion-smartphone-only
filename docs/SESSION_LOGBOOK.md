@@ -97,3 +97,14 @@ When user says 'lihat logbook dan graphify':
 3. Run Graphify in Codex or another supported environment in the repository, then verify `graphify-out/graph.json`, `graphify-out/graph.html` and `graphify-out/GRAPH_REPORT.md`.
 4. Add the individual unDraw SVG manually only if the user chooses to include one.
 5. Discuss Indonesian TTS only after SFX/music integration and QA are accepted, per user's requested sequence.
+
+
+## Repository audit — 2026-12-02 (after Graphify pause)
+- Rechecked the current `main` branch and confirmed the latest successful render before the audit: run `46863758645`, commit `5504888b06f348076d818f625ce0e54b10c1cbe6`, artifact `15595286206`.
+- Downloaded and inspected the rendered Main composition. The MP4 is 1080x1920, 30 FPS, 24 seconds, H.264 video with AAC stereo audio. It contains an audio stream and renders successfully.
+- Objective audio scan: integrated loudness approximately `-27.9 LUFS`, true peak approximately `-7.8 dBFS`. This is a quiet overall mix; no narration is present. Listening QA and mix adjustment remain pending.
+- Inspected the OpusProof artifact `15592061721` at 1080x1920 / 30 FPS / 21.5 seconds. The line-draw diagram scene is visually sparse and its bottom caption appears too close to / partially clipped by the lower edge in sampled frames. The number-counter section communicates `4 MOTION` but needs stronger hierarchy and a clearer final-value hold. OpusProof has no audio stream.
+- Main composition is AssetShowcase; Opus motions are demonstrated separately in OpusProof, not integrated into the Main composition. The illustration scene still uses a hand-built vector phone placeholder; unDraw is not integrated.
+- Found `package-lock.json` in the current tree and verified its root dependencies and devDependencies exactly match `package.json`. Updated the render workflow from `npm install` to deterministic `npm ci`.
+- Verification after that change: run `46870831969`, commit `84e14e157b19c057b9c1f549c3e5884ec7fccfd8`, succeeded through dependency install, OGG asset checks, TypeScript typecheck, MP4 render and artifact upload. Artifact `15596774907` (expires 2026-12-09).
+- Graphify remains pending. No graph outputs were generated in this audit.
