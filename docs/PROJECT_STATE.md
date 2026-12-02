@@ -42,9 +42,9 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Basic setup: uv tool install graphifyy; then graphify install. Project-level Codex setup documented as graphify install --project --platform codex.
 - Graphify can produce graphify-out/graph.json, graphify-out/graph.html and graphify-out/GRAPH_REPORT.md.
 - IMPORTANT: Graphify CLI has NOT been executed or verified in this project environment. Adding a skill file to GitHub is not the same as installing its Python CLI or generating graphify-out.
-- The vendored project skill at .agents/skills/graphify/SKILL.md is an agent instruction, not a substitute for the CLI.
-- Actual setup requires a supported terminal with Python 3.11.5–3.14 and uv. From repository root: uv tool install graphifyy; graphify install --project --platform codex; graphify .
-- Verify output files before claiming Graphify is installed/run. Do not claim a graph exists until graphify-out files are present and inspected.
+- The project-scoped Codex skill is registered by .github/workflows/graphify.yml using graphify install --project --platform codex. The initial manual copy of the upstream skill is present; the workflow may generate/update its required sidecar references.
+- The GitHub Actions workflow can install the CLI in its temporary runner and register the project skill. This is not a persistent installation on the user's Android device. To build the graph, invoke the skill from a supported coding agent in the repository: $graphify . (Codex syntax). The CLI itself is not the graph-build command.
+- Verify the workflow result and generated .agents/skills/graphify files. Verify graphify-out outputs separately before claiming a graph exists.
 
 ## Next work
 1. Inspect Opus Motion Library catalogue and integration docs; select a small compatible subset.
