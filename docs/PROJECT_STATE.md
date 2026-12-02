@@ -178,3 +178,15 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Final source music bed is 0.90 for both halves of Main, with 42% ducking around five SFX cues in each half. TTS and voice ducking remain postponed.
 - Visual smoke tests cover eight frames (showcase, Opus diagram, final counter, SMS; plus standalone proof counterparts) and passed. They are render smoke checks, not pixel-diff or motion-quality regression tests.
 - unDraw remains the only blocked integration: official individual SVG download must be performed manually by the user and supplied in `public/assets/undraw/`. Existing vector artwork is clearly marked as original placeholder.
+
+
+## Edge TTS integration — 2026-12-02 (supersedes earlier TTS-postponed notes)
+- Selected and integrated the pinned Node wrapper/CLI `node-edge-tts@1.2.12` through `npx`; no API key or Python runtime is required. The npm script is `npm run tts:generate`; Remotion's locked dependency tree remains unchanged.
+- Default Indonesian voice: `id-ID-GadisNeural`; alternative: `id-ID-ArdiNeural`. Voice, rate, pitch and volume can be overridden with environment variables.
+- Narration source: `scripts/tts/main-id.txt`; generator: `scripts/generate-narration.mjs`.
+- Generator outputs MP3, word-boundary JSON and phrase-grouped SRT under `public/audio/narration/`.
+- The `Main` composition now includes the generated narration. Music bed levels were reduced from 0.90 to 0.22 to create headroom for speech; existing SFX ducking remains.
+- The render workflow generates TTS before typecheck/visual tests/render, validates MP3 and subtitle outputs, and uploads an `edge-tts-narration` artifact separately from the final video.
+- Full usage and service limitations: `docs/TTS_INTEGRATION.md`.
+- IMPORTANT: The source integration is committed, but the new TTS-enabled GitHub Actions render has NOT yet been observed or verified in this session. No generated MP3, subtitle file, or new rendered video is claimed as complete until the workflow succeeds. Subjective voice/pronunciation/mix listening QA is also pending.
+- Edge TTS is a community wrapper over Microsoft's online service, not an official API with an SLA. It requires network access and may be affected by upstream changes or rate limits.
