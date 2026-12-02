@@ -10,8 +10,10 @@ const cases = [
   {composition: "Main", frame: 350, name: "main-illustration"},
   {composition: "Main", frame: 650, name: "main-finale"},
   {composition: "Main", frame: 950, name: "main-opus-diagram"},
+  {composition: "Main", frame: 1140, name: "main-opus-counter"},
   {composition: "Main", frame: 1240, name: "main-opus-sms"},
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
+  {composition: "OpusProof", frame: 420, name: "opus-counter"},
   {composition: "OpusProof", frame: 520, name: "opus-sms"},
 ];
 
@@ -40,7 +42,7 @@ for (const test of cases) {
   console.log(`PASS ${test.composition}@${test.frame}: ${width}x${height}, ${info.size} bytes, sha256 ${hash.slice(0, 12)}`);
 }
 // Main embeds OpusProof, so the paired Main/OpusProof frames are expected to match.
-if (hashes.size < 4) {
-  throw new Error(`Expected at least 4 distinct visual frames, found ${hashes.size}.`);
+if (hashes.size < 5) {
+  throw new Error(`Expected at least 5 distinct visual frames, found ${hashes.size}.`);
 }
 console.log(`Visual smoke tests passed: ${cases.length} frames.`);
