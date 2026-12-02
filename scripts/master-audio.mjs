@@ -5,7 +5,7 @@ import {dirname, resolve} from "node:path";
 const input = resolve(process.argv[2] || "out/video.mp4");
 const output = resolve(process.argv[3] || "out/video-mastered.mp4");
 const TARGET_I = -14;
-const TARGET_TP = -3.5;
+const TARGET_TP = -2.5;
 const TARGET_LRA = 7;
 const FINAL_TP_LIMIT = -1.0;
 
