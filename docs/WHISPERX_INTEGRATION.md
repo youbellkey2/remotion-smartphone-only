@@ -34,15 +34,15 @@ GitHub Actions workflow: `.github/workflows/whisperx-align.yml`. It runs on rele
 
 ## Why it is isolated
 
-WhisperX adds a large Python/PyTorch dependency set and downloads a large acoustic model. It should not block every normal Remotion render until installation time, CPU duration, alignment quality and caching have been measured. The manual workflow makes the first test repeatable without increasing the normal render's time or failure surface.
+WhisperX adds a large Python/PyTorch dependency set and downloads a large acoustic model. CPU installation, model loading, caching and first alignment quality have now been measured. It remains separate from the normal render until subtitle burn-in, safe-area checks and voice-aware ducking are validated; this keeps the default render faster and reduces its failure surface.
 
 ## First-test result — 2026-12-02
 
-- <badge>PASS</badge> WhisperX 3.8.6 installed with CPU-only PyTorch 2.8.0.
-- <badge>PASS</badge> Indonesian model loaded and forced alignment completed.
-- <badge>PASS</badge> 85/85 words aligned (100% coverage).
-- <badge>PASS</badge> Word timings passed monotonicity and audio-duration validation.
-- <badge>PASS</badge> 15 SRT caption groups generated.
+- [x] WhisperX 3.8.6 installed with CPU-only PyTorch 2.8.0.
+- [x] Indonesian model loaded and forced alignment completed.
+- [x] 85/85 words aligned (100% coverage).
+- [x] Word timings passed monotonicity and audio-duration validation.
+- [x] 15 SRT caption groups generated.
 - SRT was inspected. The opening phrase “Selamat datang di Remotion Smartphone Only.” is kept together after increasing the caption width limit to 48 characters.
 - Run: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46891868869
 - Artifact: `whisperx-gemini-subtitles`, ID `15610765620`, available for seven days.
