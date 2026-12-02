@@ -282,10 +282,10 @@ const MainShowcase: React.FC = () => (
       <OpusProofScene/>
       <OpusAudioBed/>
     </Sequence>
-    {/* Indonesian Edge TTS narration is generated before every CI render. */}
+    {/* Gemini is the current production voice; Edge remains an isolated test/fallback provider. */}
     <Audio
-      name="Indonesian narration - Edge TTS"
-      src={staticFile("audio/narration/main-id.mp3")}
+      name="Indonesian narration - Gemini TTS"
+      src={staticFile("audio/narration/main-id.gemini.wav")}
       volume={0.95}
     />
   </AbsoluteFill>
