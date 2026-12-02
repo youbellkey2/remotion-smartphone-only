@@ -44,7 +44,7 @@ npm run visual:test
 npm run render
 ```
 
-Audio mastering lokal memerlukan FFmpeg 7.1+:
+Audio mastering lokal memerlukan FFmpeg 7.x+:
 
 ```bash
 node scripts/master-audio.mjs out/video.mp4 out/video-mastered.mp4
