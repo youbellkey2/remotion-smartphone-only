@@ -9,6 +9,8 @@ await mkdir(outputDir, {recursive: true});
 const cases = [
   {composition: "Main", frame: 350, name: "main-illustration"},
   {composition: "Main", frame: 650, name: "main-finale"},
+  {composition: "Main", frame: 950, name: "main-opus-diagram"},
+  {composition: "Main", frame: 1240, name: "main-opus-sms"},
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
   {composition: "OpusProof", frame: 520, name: "opus-sms"},
 ];
