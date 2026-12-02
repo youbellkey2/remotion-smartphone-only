@@ -53,3 +53,13 @@ When user says 'lihat logbook dan graphify':
 3. Inspect .agents/skills/graphify/SKILL.md and whether graphify-out/ exists.
 4. If graphify-out exists, query/inspect it before broad codebase exploration. If absent, state clearly that Graphify has not yet been run and offer documented setup only in a supported terminal environment.
 5. Continue with unfinished task: inspect/selectively integrate Opus Motion Library, then build a genuinely animated vertical proof video.
+
+## Visual asset integration and render QA — 2026-12-02
+- Rechecked Opus integration workflow 46857299043: successful. Rechecked render run 46857612745: successful; artifact 15592061721, 2,038,651 bytes, 21.5 seconds, 1080x1920 at 30 FPS.
+- Extracted the Opus proof artifact and inspected sample frames at 1, 5, 8, 12, 18 and 21 seconds. It contains animated title reveal, line drawing, number counter and SMS mockup. Visual QA found the line-diagram scene sparse, caption near the bottom edge, and counter value not sufficiently clear. This is not final-quality approval.
+- User confirmed to integrate Lucide, unDraw and Open Peeps and create a new demo.
+- Added `lucide-react@0.468.0` as an exact dependency and created `src/AssetShowcase.tsx`. The new `Main` composition is 24 seconds and demonstrates Lucide icons, an original vector device illustration, and a character scene; existing compositions were retained as `OpusProof` and `ManualProof`.
+- Added one official Open Peeps SVG to `public/assets/open-peeps.svg`. Integration workflow 46859059622 passed dependency installation, SVG retrieval, and typecheck, then committed package-lock and the asset.
+- Added `docs/ASSET_INVENTORY.md` and `public/assets/undraw/README.md`.
+- unDraw asset is NOT yet included. Its license restricts automated/non-automated scraping, bulk download, mirroring, and redistribution. The repository guide asks for one individual SVG to be downloaded manually from the official page and placed in `public/assets/undraw/smartphone.svg`. Current device scene is original artwork, not unDraw.
+- Latest render run 46859059620 passed TypeScript check; MP4 rendering was still in progress at the time of this log entry. Check final run status and artifact before claiming render success.
