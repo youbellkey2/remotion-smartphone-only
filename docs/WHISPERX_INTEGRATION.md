@@ -11,7 +11,7 @@ WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU
 - Model is loaded through WhisperX's `load_align_model(language_code="id", ...)` API.
 - Alignment runs on CPU in GitHub Actions; no GPU or diarization token is required.
 - The known narration transcript is used as the forced-alignment reference. WhisperX does not replace or rewrite the approved TTS script.
-- The generated outputs are separate artifacts: word timing JSON and phrase-grouped SRT.
+- The generated outputs are separate artifacts: word timing JSON and phrase-grouped SRT. On the isolated subtitle proof branch, the generated TypeScript module also exports individual word timings in frame units for native Remotion styling.
 - Main renders styled captions from generated WhisperX cues. Voice-aware ducking is active in both music beds. Full-speed listening and subtitle safe-area review remain pending.
 
 References:
@@ -53,11 +53,12 @@ WhisperX adds a large Python/PyTorch dependency set and downloads a large acoust
 - [x] WhisperX word-level alignment and SRT generation are integrated in production CI.
 - [x] Generated timing module feeds the current phrase-level Remotion caption track and speech-aware music ducking.
 - [x] Current production caption card is burned into Main.
-- [ ] Use individual word timings for active-word highlighting and kinetic animation.
+- [x] Export individual word timings into the generated TypeScript module on the isolated proof branch.
+- [ ] Approve and integrate an individual-word visual style into production Main.
 - [ ] Improve typographic hierarchy, layout, safe-area behavior and style variation.
 - [ ] Review every caption transition at full speed on a phone.
 
-Important distinction: WhisperX alignment is complete. The remaining work is the visual presentation layer, not a replacement transcription/alignment engine. The current `src/CaptionTrack.tsx` consumes phrase-level `captionCues` and does not yet render individual word animation.
+Important distinction: WhisperX alignment is complete. The remaining work is the visual presentation layer, not a replacement transcription/alignment engine. Production `src/CaptionTrack.tsx` still consumes phrase-level `captionCues`. The isolated `integration/subtitle-visual-proof` branch adds a `wordTimings` TypeScript export and four proof compositions; production Main does not consume this new export yet.
 
 The candidate repository review and security decisions are documented in [Subtitle Style Research](SUBTITLE_STYLE_RESEARCH.md). No candidate package has been installed. In particular, do not install/import/execute `vshukla7/remotion-captions-themes`: its inspected entry point contains obfuscated remote-fetch and dynamic code-execution behavior.
 
@@ -81,3 +82,13 @@ The candidate repository review and security decisions are documented in [Subtit
 - Visual smoke frames for the opening caption and closing card passed.
 - Subtitle and timing artifact: `whisperx-gemini-subtitles`, ID `15611245995`.
 - Remaining: human review of all captions against the full video, phone-speaker listening, and a second voice comparison.
+
+
+## Isolated word-level visual proof — 2026-12-02
+
+- Branch: `integration/subtitle-visual-proof` (based on `integration/director-audio-production`).
+- The alignment script now serializes each grouped word as `word`, `startFrame`, `endFrame`, `groupIndex` and optional `score`. Frame values use the existing 30 FPS project timebase.
+- The existing `captionCues` and `speechSegments` exports are retained unchanged. The JSON report and SRT generation remain unchanged; no second alignment pass is introduced.
+- Four native Remotion proof compositions consume the same `wordTimings`: Clean Kinetic, Karaoke Sweep, Pop Focus and Editorial Minimal.
+- Production Main and `src/CaptionTrack.tsx` remain unchanged. The proof is not yet accepted for production.
+- A fresh Actions run is required to verify the generated timing contract, TypeScript build and visual smoke frames. Human inspection at phone size remains the approval gate.
