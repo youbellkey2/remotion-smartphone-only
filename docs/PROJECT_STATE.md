@@ -11,8 +11,10 @@
 > - Mastering target: -14 LUFS-I; processing true-peak target -2.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
 > - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
 > - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
-> - WhisperX Indonesian forced alignment is prepared as an isolated manual workflow (`.github/workflows/whisperx-align.yml`) using WhisperX 3.8.6 and the Apache-2.0 Indonesian Wav2Vec2 model. Its first execution, subtitle quality review, subtitle burn-in and voice-aware ducking remain pending. See `docs/WHISPERX_INTEGRATION.md`.
-> - Branch CI run `46888741694` on commit `cec24f2492bc731f70b4422eb0a703d0088d1d47` completed successfully. FFmpeg 7.0.2 was used. The mastered MP4 measured -14.12 LUFS-I, -1.46 dBTP and 2.30 LU LRA; it passed the configured -14 LUFS ±0.8 tolerance and -1.0 dBTP safety gate. This is a technical measurement, not subjective listening approval.
+> - WhisperX Indonesian forced alignment passed on the same integration branch: 85/85 words (100% coverage), 15 phrase-grouped SRT captions. Artifact `whisperx-gemini-subtitles` ID `15610765620`; the first caption keeps “Remotion Smartphone Only” together. The SRT is generated but not yet burned into Main.
+> - Gemini narration duration is 48.98 seconds. Main was extended to 1,485 frames (49.5 seconds) with a 4-second closing card and extended music bed so the narration is not cut off. Visual smoke tests include the new closing-card frame.
+> - Branch CI run `46891868882` on commit `f338dd84ff1594a64db511de14cf56793b3493cd` completed successfully. FFmpeg 7.0.2 was used. Final mastered MP4 measured -14.54 LUFS-I, -1.78 dBTP and 3.00 LU LRA; it passed the -14 LUFS ±0.8 tolerance and -1.0 dBTP safety gate.
+> - WhisperX run `46891868869` on the same commit completed successfully using WhisperX 3.8.6 and `cahya/wav2vec2-large-xlsr-indonesian`. Word timings and SRT are available as a seven-day Actions artifact. Subtitle burn-in, voice-aware ducking, full listening review and final visual review remain pending.
 > - No production voice was silently changed: Gemini becomes the current render path per the user's explicit decision; Edge source and generator remain preserved.
 >
 

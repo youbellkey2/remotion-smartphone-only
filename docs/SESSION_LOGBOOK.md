@@ -227,3 +227,17 @@ When user says 'lihat logbook dan graphify':
 - Content correction: narration source line now identifies Gemini TTS rather than the historical Edge TTS provider.
 - Prepared isolated WhisperX Stage D workflow using WhisperX 3.8.6 (BSD-2-Clause) and Indonesian alignment model `cahya/wav2vec2-large-xlsr-indonesian` (Apache-2.0). The first alignment run has not yet been executed. Subtitle burn-in and voice-aware ducking remain pending.
 - Human listening of the mastered video and visual review remain mandatory; CI metrics alone do not establish subjective quality.
+
+
+## Director, Gemini, mastering and WhisperX checkpoint — 2026-12-02
+
+- Integration remains isolated on branch `integration/director-audio-production`; main has not been changed. Draft PR: https://github.com/youbellkey2/remotion-smartphone-only/pull/1.
+- Production render run `46891868882`, commit `f338dd84ff1594a64db511de14cf56793b3493cd`, completed successfully. Gemini TTS API generation, WAV validation, TypeScript, Python syntax check, nine visual smoke frames, Remotion render, FFmpeg mastering and artifact uploads passed.
+- Main composition is now 1,485 frames / 49.5 seconds. Gemini narration measured 48.98 seconds, so a four-second closing card and extended music bed were added to prevent narration cut-off. Visual smoke test includes frame 1425 for the closing card.
+- Final mastered video measured -14.54 LUFS-I, -1.78 dBTP, LRA 3.00 LU. It passed the -14 LUFS ±0.8 tolerance and <= -1.0 dBTP final safety gate. Processing target is -2.5 dBTP, selected after two earlier settings failed different final-file gates.
+- Mastered artifact `remotion-video` ID `15610195743`; pre-master artifact `remotion-video-pre-master` ID `15609631374`; Gemini narration artifact ID `15611055113`. All expire after seven days.
+- WhisperX run `46891868869` passed on CPU using WhisperX 3.8.6 and Indonesian model `cahya/wav2vec2-large-xlsr-indonesian`. It aligned 85/85 words (100%) and generated 15 SRT groups. Artifact ID `15610765620`.
+- The first SRT grouping split “Remotion Smartphone Only”; max caption width was raised to 48 characters and the latest artifact keeps the full name together.
+- WhisperX output is still an artifact, not yet integrated into Main. Subtitle burn-in, voice-aware ducking, full-speed listening review and visual review remain pending.
+- Gemini voice default remains provisionally Algieba; the exact voice used in the earlier positive listening test was not recorded. Do not treat Algieba as a confirmed user selection.
+- Keep Edge TTS code preserved as a separate comparison provider. Production render continues to invoke Gemini directly without silent fallback.

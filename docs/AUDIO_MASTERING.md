@@ -67,3 +67,23 @@ After WhisperX alignment is implemented:
 3. Generate an audio QC report with input/output LUFS-I, LRA, true peak, duration and stream metadata.
 4. Add an optional reference A/B workflow; loudness-match references before judging tone.
 5. Keep the final full-speed listening check mandatory.
+
+
+## Latest validated production render — 2026-12-02
+
+GitHub Actions run: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46891868882
+
+- Commit: `f338dd84ff1594a64db511de14cf56793b3493cd`.
+- FFmpeg: 7.0.2-static.
+- Pre-master mix measurement: -15.85 LUFS-I, -1.23 dBTP, LRA 3.00 LU.
+- Final AAC MP4 measurement: **-14.54 LUFS-I, -1.78 dBTP, LRA 3.00 LU**.
+- Both final acceptance gates passed: integrated loudness is within ±0.8 LU of -14 LUFS and true peak is below -1.0 dBTP.
+- Mastered artifact: `remotion-video`, ID `15610195743`. Pre-master artifact: `remotion-video-pre-master`, ID `15609631374`. Artifacts expire after seven days.
+
+### Why the processing ceiling is -2.5 dBTP
+
+Two earlier iterations were rejected by the final encoded-file checks:
+- A -1.5 dBTP linear-target attempt produced +0.49 dBTP after AAC encoding and failed the true-peak gate.
+- A -3.5 dBTP dynamic attempt produced -15.09 LUFS-I and -2.93 dBTP, passing peak but failing the loudness tolerance.
+
+The validated -2.5 dBTP dynamic setting produced -14.54 LUFS-I and -1.78 dBTP after AAC encoding. This is an empirically tested project setting, not a universal platform specification. Keep the final encoded-file measurement and gate enabled.
