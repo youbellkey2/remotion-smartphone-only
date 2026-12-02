@@ -4,7 +4,7 @@
 > This section supersedes conflicting historical notes below. Earlier entries are retained as history and must not be read as current implementation state.
 >
 > - Active integration branch: `integration/director-audio-production` (main has not been changed by this integration batch).
-> - Remotion 4 / React 19 / TypeScript; Main is 1080×1920, 30 FPS, 1,365 frames (45.5 seconds).
+> - Remotion 4 / React 19 / TypeScript; Main is 1080×1920, 30 FPS, 1,485 frames (49.5 seconds), including a 4-second closing card to cover the 48.98-second Gemini narration.
 > - Gemini 3.8 Flash TTS is now the intended production narration path. The render workflow invokes the Gemini generator directly and must fail if Gemini fails; Edge remains a separate test/comparison provider.
 > - Main reads `public/audio/narration/main-id.gemini.wav`. The generator's default voice is provisionally Algieba because the exact ID used in the earlier successful listening test was not recorded. Do not claim the user explicitly selected Algieba.
 > - The render workflow now provisions FFmpeg 7.x, renders an unmastered MP4, runs two-pass EBU R128 loudnorm, verifies the encoded output, and uploads `remotion-video` as the mastered artifact. A pre-master artifact is retained for A/B.
