@@ -26,8 +26,10 @@ jobs:
         run: git clone --depth 1 https://github.com/GovinduSasanka/opus-motion-library.git /tmp/opus-motion-library
 
       - name: Install only the CLI build helper
-        working-directory: /tmp/opus-motion-library
-        run: npm install --no-save --package-lock=false --ignore-scripts esbuild@0.28.1
+        run: |
+          mkdir -p /tmp/opus-tools
+          npm install --prefix /tmp/opus-tools --no-save --package-lock=false --ignore-scripts esbuild@0.28.1
+          ln -s /tmp/opus-tools/node_modules /tmp/opus-motion-library/node_modules
 
       - name: Dry-run selective source integration
         working-directory: /tmp/opus-motion-library
