@@ -4,13 +4,6 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - ".github/workflows/whisperx-align.yml"
-      - "scripts/align-gemini-whisperx.py"
-      - "scripts/tts/main-id.txt"
-      - "scripts/generate-gemini-narration.mjs"
   workflow_dispatch:
     inputs:
       voice:
