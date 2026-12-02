@@ -4,7 +4,7 @@ Last updated: 2026-12-02.
 
 ## Decision and status
 
-WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU-only forced-alignment run passed; WhisperX remains isolated from the normal render workflow until subtitle burn-in and voice-aware ducking are integrated.
+WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU-only forced-alignment run passed, and the production render workflow now runs alignment before Remotion rendering. Generated caption cues are burned into Main and speech intervals drive music ducking; the updated integrated pipeline is awaiting CI validation.
 
 - WhisperX package: `3.8.6`, stable release, BSD-2-Clause.
 - Indonesian alignment model: `cahya/wav2vec2-large-xlsr-indonesian`, Apache-2.0.
@@ -12,7 +12,7 @@ WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU
 - Alignment runs on CPU in GitHub Actions; no GPU or diarization token is required.
 - The known narration transcript is used as the forced-alignment reference. WhisperX does not replace or rewrite the approved TTS script.
 - The generated outputs are separate artifacts: word timing JSON and phrase-grouped SRT.
-- The Main composition does not yet burn in these subtitles. Voice-aware ducking and full-speed listening review are also pending.
+- Main now renders styled captions from generated WhisperX cues. Voice-aware ducking is wired into both music beds. Full-speed listening and subtitle safe-area review remain pending.
 
 References:
 - WhisperX repository and API: https://github.com/m-bain/whisperX
@@ -22,7 +22,7 @@ References:
 
 ## Workflow
 
-GitHub Actions workflow: `.github/workflows/whisperx-align.yml`. It runs on relevant pull-request changes and can also be started manually.
+Production alignment runs inside `.github/workflows/render.yml`. The separate `.github/workflows/whisperx-align.yml` workflow remains manual for auditioning alternative Gemini voices.
 
 1. Generate the Gemini WAV using the same production model and selected voice.
 2. Install CPU-only PyTorch 2.8.0 and WhisperX 3.8.6.
@@ -34,7 +34,7 @@ GitHub Actions workflow: `.github/workflows/whisperx-align.yml`. It runs on rele
 
 ## Why it is isolated
 
-WhisperX adds a large Python/PyTorch dependency set and downloads a large acoustic model. CPU installation, model loading, caching and first alignment quality have now been measured. It remains separate from the normal render until subtitle burn-in, safe-area checks and voice-aware ducking are validated; this keeps the default render faster and reduces its failure surface.
+WhisperX adds a large Python/PyTorch dependency set and downloads a large acoustic model. CPU installation, model loading, caching and first alignment quality have been measured. It is now part of the production render so captions and speech-aware ducking always use the same Gemini take. The model and pip caches reduce repeated installation/download cost.
 
 ## First-test result — 2026-12-02
 
