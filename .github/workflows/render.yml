@@ -1,4 +1,7 @@
 name: Render Remotion video
+concurrency:
+  group: remotion-render-${{ github.ref }}
+  cancel-in-progress: true
 
 on:
   workflow_dispatch:
