@@ -7,6 +7,7 @@ import {
   Camera, Smartphone, FileText, Play, CheckCircle2, Layers, Sparkles, MousePointer2,
   MessageCircle, Download, ArrowRight, WandSparkles,
 } from "lucide-react";
+import {getVoiceDuckFactor} from "./audio-ducking";
 
 const BG = "#070B16";
 const WHITE = "#F5F7FF";
@@ -149,7 +150,8 @@ const AudioBed: React.FC = () => {
     });
     return Math.min(level, dip);
   }, 1);
-  const musicVolume = musicBase * duck;
+  const voiceDuck = getVoiceDuckFactor(frame, 0);
+  const musicVolume = musicBase * duck * voiceDuck;
   return (
     <>
       <Audio name="Background music - Spacy Loop (CC0)" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={720} loop volume={musicVolume}/>
