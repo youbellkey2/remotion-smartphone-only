@@ -29,10 +29,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set up FFmpeg 7.1 for two-pass audio mastering
-        uses: AnimMouse/setup-ffmpeg@v1
+      - name: Set up FFmpeg 7.x for two-pass audio mastering
+        uses: FedericoCarboni/setup-ffmpeg@v3
         with:
-          version: 7.1
+          ffmpeg-version: release
 
       - name: Verify FFmpeg version and loudness filter
         run: |
