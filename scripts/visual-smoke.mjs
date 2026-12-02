@@ -1,0 +1,43 @@
+import {execFileSync} from "node:child_process";
+import {mkdir, readFile, stat} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {join} from "node:path";
+
+const outputDir = "out/visual-smoke";
+await mkdir(outputDir, {recursive: true});
+
+const cases = [
+  {composition: "Main", frame: 350, name: "main-illustration"},
+  {composition: "Main", frame: 650, name: "main-finale"},
+  {composition: "OpusProof", frame: 230, name: "opus-diagram"},
+  {composition: "OpusProof", frame: 520, name: "opus-sms"},
+];
+
+const hashes = new Set();
+for (const test of cases) {
+  const output = join(outputDir, `${test.name}.png`);
+  execFileSync("npx", [
+    "remotion", "still", "src/index.ts", test.composition, output,
+    `--frame=${test.frame}`,
+  ], {stdio: "inherit"});
+
+  const [png, info] = await Promise.all([readFile(output), stat(output)]);
+  if (png.toString("hex", 0, 8) !== "89504e470d0a1a0a") {
+    throw new Error(`Invalid PNG output: ${output}`);
+  }
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  if (width !== 1080 || height !== 1920) {
+    throw new Error(`Unexpected dimensions for ${output}: ${width}x${height}`);
+  }
+  if (info.size < 8000) {
+    throw new Error(`Rendered frame is suspiciously small: ${output} (${info.size} bytes)`);
+  }
+  const hash = createHash("sha256").update(png).digest("hex");
+  hashes.add(hash);
+  console.log(`PASS ${test.composition}@${test.frame}: ${width}x${height}, ${info.size} bytes, sha256 ${hash.slice(0, 12)}`);
+}
+if (hashes.size !== cases.length) {
+  throw new Error("Two or more visual test frames are byte-identical.");
+}
+console.log(`Visual smoke tests passed: ${cases.length} frames.`);
