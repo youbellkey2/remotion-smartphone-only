@@ -38,11 +38,11 @@ Official project: https://github.com/Graphify-Labs/graphify
 - Project Codex install command from upstream: graphify install --project --platform codex, after uv tool install graphifyy. The repository workflow .github/workflows/graphify.yml now performs this setup in a temporary GitHub Actions runner and commits generated project-skill files.
 - An initial workflow attempt incorrectly called graphify . as a shell command; the run failed because graph creation is an agent skill invocation, not the CLI command. The workflow was corrected to install the CLI and register the project-scoped Codex skill only. Do not claim graphify has run until graphify-out outputs exist and are verified.
 
-## Current handoff state
+## Verification session — 2026-12-02, later update\n- Read both continuity documents before work. Verified latest visual proof run 46856354779 is completed successfully on commit 5651e541c0857c2d8fb0317735e08c5ead550c3a. Type check, render and artifact upload all passed. Artifact remotion-video ID 15590931992, 1,091,830 bytes.\n- Inspected current src/Root.tsx: the 15-second portrait proof contains manually authored animated typography, grid/glow accents, a smartphone UI mockup, touch feedback and animated bars. It does not use Opus components.\n- Graphify workflow run 46854607138 succeeded and registered .agents/skills/graphify/SKILL.md. A repository tree check found no graphify-out directory or graph.json; therefore no graph has been generated.\n- Inspected Opus upstream package v1.2.0, MIT license, Node >=20 requirement, React 19 / Remotion 4 peer dependency declarations, integration docs, CLI source-copy workflow, representative motions and the app-store-preview recipe. Metadata counts are inconsistent (package description vs README), so do not rely on headline counts.\n- Decision: do not install the full Opus package or its broad peer-dependency set. Use its documented selective source-copy CLI after an isolated dry-run. Detailed review: docs/OPUS_INTEGRATION_REVIEW.md.\n- No Opus source or dependency has been added yet. No new video has been rendered in this session.\n\n## Current handoff state
 - Starter pipeline exists and previously passed CI.
 - User can download/extract artifact.
 - Visual quality is still a work in progress.
-- Opus Motion Library is the leading candidate, pending selective integration testing.
+- Opus Motion Library has been inspected; selective source-copy dry-run and dependency validation remain pending. See docs/OPUS_INTEGRATION_REVIEW.md.
 - Graphify setup instructions and project skill are being added; actual CLI execution remains pending.
 - Canonical continuity files: docs/SESSION_LOGBOOK.md and docs/PROJECT_STATE.md.
 
