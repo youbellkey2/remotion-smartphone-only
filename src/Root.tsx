@@ -336,6 +336,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CaptionCleanProof" component={CaptionCleanProof} durationInFrames={1485} fps={30} width={1080} height={1920}/>
     <Composition id="CaptionKaraokeProof" component={CaptionKaraokeProof} durationInFrames={1485} fps={30} width={1080} height={1920}/>
     <Composition id="CaptionPopProof" component={CaptionPopProof} durationInFrames={1485} fps={30} width={1080} height={1920}/>
-    <Composition id="CaptionEditorialProof" component={CaptionEditorialProof} durationInFrames={1485} fps={30} width={1080} height={1920}/
+    <Composition id="CaptionEditorialProof" component={CaptionEditorialProof} durationInFrames={1485} fps={30} width={1080} height={1920}/>
   </>
 );
