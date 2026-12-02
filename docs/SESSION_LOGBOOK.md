@@ -169,3 +169,17 @@ When user says 'lihat logbook dan graphify':
 - Current proposal, not an implementation decision: evaluate Gemini 3.8 Flash TTS as the main quality provider and retain Edge TTS as fallback. Need a controlled short voice audition before choosing the production voice.
 - Open technical item: Gemini's audio output must not be assumed to include word-level timing. Subtitle synchronization needs a separately validated approach.
 - Detailed TTS status and credential safety notes: `docs/TTS_INTEGRATION.md`.
+
+
+## Gemini TTS generator implementation — 2026-12-02
+- User approved the Stage B design, selected Gemini 3.8 Flash TTS for testing, and chose WhisperX for the later subtitle-alignment stage. Production voice selection remains explicitly unapproved.
+- Re-audited `main`: parent checkpoint was `fca7d53c12948d272a1a6eb7964ac60a9f928c44`; latest preceding render run #111 (`46883155397`) was successful. Existing Edge TTS script still uses the pinned `node-edge-tts@1.2.12`, writes MP3 + word-boundary JSON + SRT, and is still the production render workflow path.
+- Added `scripts/generate-gemini-narration.mjs`: Gemini 3.8 Flash TTS via native Node fetch and Interactions REST API; API key from `GEMINI_API_KEY`; configurable model/voice/style; bounded retry; sanitized errors; WAV structure/format validation; SHA-256 disk cache.
+- Added npm command `tts:generate:gemini`; no dependency or package-lock change was required.
+- Added manual workflow `.github/workflows/gemini-tts-check.yml`. It checks secret availability without echoing it, restores/saves cache, accepts Algieba/Charon/Achird as a manual input, runs the generator, and uploads the WAV artifact for seven days.
+- Output is isolated at `public/audio/narration/main-id.gemini.wav`; Edge output path remains unchanged. The Main composition and render workflow were not switched to Gemini.
+- Commit: `292486307c2175bb92b37aab46480fc27fdfec86`.
+- GitHub Actions render run #112 (`46884097789`) was queued when first checked. It exercises the existing Edge/Remotion pipeline, not the Gemini API. Final result still needs checking.
+- Gemini manual workflow has not been run; no claim is made about secret verification, API success, audio playback or cache hit.
+- Stage D remains pending: install/test WhisperX and validate Indonesian forced alignment against actual Gemini WAV. Existing Edge word-boundary JSON/SRT must remain until replacement is validated.
+- Stage E remains pending: generate and listen to three identical-script voice samples. No voice is selected for production.

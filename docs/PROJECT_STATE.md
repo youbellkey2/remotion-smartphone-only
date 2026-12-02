@@ -203,3 +203,14 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Edge TTS remains the current integrated provider; Gemini is only a researched candidate. A future provider switch requires a separate user instruction and a controlled voice audition.
 - Gemini word-level subtitle timing is an unresolved design item; do not claim timing parity with Edge TTS without a verified alignment method.
 - Full notes: `docs/TTS_INTEGRATION.md` and `docs/SESSION_LOGBOOK.md`.
+
+
+## Gemini TTS implementation — Stage C started (2026-12-02)
+- User approved Gemini 3.8 Flash TTS for testing and selected WhisperX for the later subtitle-alignment evaluation.
+- Added isolated generator `scripts/generate-gemini-narration.mjs` and npm command `npm run tts:generate:gemini`. Uses Node.js native fetch; no new dependency.
+- Added manual workflow `.github/workflows/gemini-tts-check.yml` with Algieba/Charon/Achird selection, a non-printing `GEMINI_API_KEY` availability check, Actions cache and WAV artifact upload.
+- Gemini generator targets `gemini-3.8-flash-tts` through `POST /v1beta/interactions`; writes separate `main-id.gemini.wav`, validates RIFF/WAVE and 24 kHz mono 16-bit PCM, uses bounded retries and SHA-256 cache.
+- Existing Edge TTS generator and production workflow are unchanged. No fallback orchestration or production provider switch has been implemented yet.
+- No Gemini API call has been made in this implementation step. Secret presence is not independently verified; the manual workflow must be run to test it.
+- WhisperX / subtitle alignment is not implemented. No Gemini subtitles or word timestamps are claimed.
+- Commit: `292486307c2175bb92b37aab46480fc27fdfec86`. Render workflow run `46884097789` was queued at last check; verify its final conclusion before claiming CI success.

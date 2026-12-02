@@ -107,3 +107,48 @@ Custom SSML is not supported by the upstream Edge TTS implementation. Voice, rat
 
 ### Next step (not yet authorized)
 Prepare a small, controlled voice audition plan and document the selected API request pattern, credential handling, audio output format, caching strategy, and subtitle-alignment approach. Wait for explicit user approval before implementation.
+
+
+## Gemini 3.8 Flash TTS generator — implementation checkpoint (2026-12-02)
+
+### User-approved scope
+- User approved Gemini 3.8 Flash TTS as the test model and WhisperX as the intended subtitle-alignment method.
+- Production voice selection remains pending. Algieba, Charon and Achird are audition candidates only.
+- Stage C generator implementation is isolated. The current Edge TTS generator, Edge-generated subtitle files, Main composition, music mix and render workflow's Edge TTS step have not been replaced or redirected.
+
+### Implemented files
+- Added `scripts/generate-gemini-narration.mjs`.
+- Added npm command `npm run tts:generate:gemini`.
+- Added manual workflow `.github/workflows/gemini-tts-check.yml`.
+- No additional npm dependency was introduced; the implementation uses Node.js native `fetch`.
+
+### API contract
+- Endpoint: `POST https://generativelanguage.googleapis.com/v1beta/interactions`.
+- Model default: `gemini-3.8-flash-tts`.
+- Authentication: `x-goog-api-key` request header populated only from `GEMINI_API_KEY`.
+- Request uses `response_format: {type: "audio", mime_type: "audio/wav", sample_rate: 24000}` and single-speaker `generation_config.speech_config: [{voice}]`.
+- Style instructions are supplied using a `speech_metadata` annotation.
+- Unary audio response is decoded from the REST `steps[].content[]` audio block (with SDK-style `output_audio.data` extraction also tolerated).
+- Output is WAV, 24 kHz, mono, signed 16-bit PCM. The generator validates RIFF/WAVE structure and PCM metadata before copying it to `public/audio/narration/main-id.gemini.wav`.
+
+### Configuration
+- `GEMINI_API_KEY`: required secret; never print, commit, or include in artifacts.
+- `GEMINI_TTS_MODEL`: defaults to `gemini-3.8-flash-tts`.
+- `GEMINI_TTS_VOICE`: defaults to `Algieba`; configurable per manual workflow input.
+- `GEMINI_TTS_STYLE`: optional override; otherwise a warm, calm, professional Indonesian male narration style is used.
+- Secret existence/value cannot be inspected through the repository connector. The workflow checks only whether the environment variable is non-empty and never prints it.
+
+### Reliability and cache
+- Network timeout: 120 seconds.
+- Retry: up to three attempts for network failures and HTTP 429/500/502/503/504 with exponential delays.
+- Other API errors stop with a bounded, sanitized message; the API key is redacted if it appears in an error string.
+- Cache key is SHA-256 over transcript, model, voice, style, output format and generator version. Valid WAV cache entries are reused; invalid entries are removed and regenerated.
+- GitHub Actions workflow caches `out/tts-cache/gemini` and uploads only the generated WAV as a seven-day artifact.
+- No silent Edge fallback is implemented in this isolated generator. Edge remains independently runnable using `npm run tts:generate`; provider orchestration/fallback policy is still pending and must not silently change production output.
+
+### Verification boundary
+- The source commit is `292486307c2175bb92b37aab46480fc27fdfec86`.
+- The ordinary Remotion render workflow was triggered by that push; it does not call Gemini and continues using Edge TTS.
+- The manual Gemini workflow has not yet been run. API key availability, live API response, audio playback, cache hit behavior and artifact upload remain unverified.
+- WhisperX is not installed or invoked in Stage C. Subtitle alignment is Stage D and remains pending. No Gemini word timestamps or SRT are claimed.
+- Main composition still uses the existing production narration path. No production voice was changed.
