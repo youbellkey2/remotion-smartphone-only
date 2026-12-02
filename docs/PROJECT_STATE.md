@@ -150,3 +150,11 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - unDraw: still blocked on the individual official SVG download. The repo has no official `smartphone.svg` file, and the connected GitHub API provides text-file writes rather than an interactive browser download. The existing original vector remains a placeholder; no fake unDraw attribution was added.
 - TTS remains postponed as requested. Graphify remains pending and was not attempted in this batch.
 - Verification status at the time of this log entry: code and workflow commits have been pushed; CI outcome and new render artifacts must be checked before declaring the batch technically complete. Subjective audio listening and visual review are still required.
+
+
+## Follow-up — full Main audio coverage (2026-12-02)
+- The main composition now combines the 720-frame asset showcase and 645-frame Opus sequence: 1,365 frames total (45.5 seconds at 30 FPS).
+- Added a separate local music bed and five restrained SFX cues to the Opus segment. The Opus music bed also ducks to 42% around its cues with short attack/recovery ramps. The first segment retains its own SFX-aware ducking.
+- The standalone `OpusProof` remains a silent visual proof; the combined `Main` now has continuous music/SFX across both sections. TTS/voice ducking is still postponed.
+- Visual smoke script covers six keyframes: two from the original showcase, two from Opus inside Main, and two from standalone OpusProof. It checks successful PNG render, signature, dimensions, nontrivial file size and distinct hashes; it is not pixel-diff regression or an aesthetic score.
+- Current CI run to verify this batch: 46872341470, commit 5656e4c55798e9372a071b476880a0db369b4324. Do not mark the batch validated until this run completes and its visual-frame/video artifacts are inspected.
