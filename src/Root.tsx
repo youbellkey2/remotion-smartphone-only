@@ -253,7 +253,7 @@ const OpusProofScene: React.FC = () => (
 
 const OpusAudioBed: React.FC = () => {
   const frame = useCurrentFrame();
-  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.16, 0.16, 0], clamp);
+  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.26, 0.26, 0], clamp);
   const cues = [25, 150, 315, 450, 620];
   const duck = cues.reduce((level, at) => Math.min(level, interpolate(
     frame,
