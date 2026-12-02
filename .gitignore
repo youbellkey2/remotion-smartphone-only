@@ -1,0 +1,8 @@
+node_modules/
+out/
+.cache/
+.remotion/
+.env
+.env.*
+!.env.example
+.DS_Store
