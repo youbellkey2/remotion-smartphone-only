@@ -108,7 +108,7 @@ def main():
                     "word": str(word.get("word", "")).strip(),
                     "start": round(float(word["start"]), 3),
                     "end": round(float(word["end"]), 3),
-                    "score": word.get("score"),
+                    "score": float(word["score"]) if word.get("score") is not None else None,
                 })
 
     previous_start = -1.0
