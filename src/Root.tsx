@@ -187,7 +187,7 @@ const OpusProofScene: React.FC = () => (
         background="#0A1627"
         strokeColor="#DCE8FF"
         highlightColor="#61E4D2"
-        caption="INPUT  →  KOMPOSISI  →  RENDER"
+        caption="ALUR VIDEO"
         surface="blueprint"
         grid={true}
         margin={0.16}
@@ -195,6 +195,12 @@ const OpusProofScene: React.FC = () => (
         stagger={3}
         pen={true}
       />
+      <AbsoluteFill style={{pointerEvents:"none"}}>
+        <div style={{position:"absolute",top:560,left:80,right:80,textAlign:"center",fontSize:24,fontWeight:800,letterSpacing:4,color:"#61E4D2"}}>TIGA TAHAP PRODUKSI VIDEO</div>
+        <div style={{position:"absolute",top:675,left:35,width:270,textAlign:"center",fontSize:20,fontWeight:800,letterSpacing:2,color:"#61E4D2"}}>01 · INPUT</div>
+        <div style={{position:"absolute",top:615,left:350,width:380,textAlign:"center",fontSize:20,fontWeight:800,letterSpacing:2,color:"#61E4D2"}}>02 · KOMPOSISI</div>
+        <div style={{position:"absolute",top:675,right:35,width:270,textAlign:"center",fontSize:20,fontWeight:800,letterSpacing:2,color:"#61E4D2"}}>03 · OUTPUT</div>
+      </AbsoluteFill>
     </Sequence>
     <Sequence from={300} durationInFrames={135}>
       <numberCounter.component
