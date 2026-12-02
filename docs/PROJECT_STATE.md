@@ -77,3 +77,14 @@ Official tool: https://github.com/Graphify-Labs/graphify
 2. Refine the counter and diagram in `OpusProof`; improve scene pacing and visual density in `AssetShowcase` based on rendered frame inspection.
 3. Add the selected unDraw SVG manually through its official download control; do not automate scraping or mirror its collection.
 4. Add Indonesian narration/TTS only after selecting a provider and workflow; do not assume API keys or paid services.
+
+
+## Audio integration — 2026-12-02
+- SFX source repository: `hipdiscovery/Free-Sound-Effects`, a curated 100-file Kenney Interface Sounds collection with recorded CC0 source/license review. Selected five effects copied into `public/audio/sfx`.
+- Music source repository: `S3M1TR4SH/asset-library`, curated audio entries with a dedicated `LICENSES.md`; selected two human-made CC0 loop tracks copied into `public/audio/music`: Spacy Loop (ElectronicFreaker) and Peaceful Days (Juhani Junkala).
+- Added `@remotion/media@4.0.532`, aligned with the project's Remotion version.
+- Audio integration workflow 46862791776 succeeded: downloaded and verified seven OGG containers, typecheck passed, package-lock and assets committed.
+- Main `AssetShowcase` now includes a local looping music bed (fade in/out; target volume 0.20) and five timed SFX cues (volume 0.38–0.44). Audio is loaded with `staticFile()`, not remote URLs.
+- Alternative track Peaceful Days is included but not mixed in the demo.
+- Audio provenance and usage notes: `docs/AUDIO_ASSET_INVENTORY.md`.
+- Technical render and decoding validation is pending. A successful render verifies pipeline integration, not subjective audio quality or immunity from Content ID claims.
