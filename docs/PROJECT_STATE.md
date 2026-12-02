@@ -158,3 +158,14 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - The standalone `OpusProof` remains a silent visual proof; the combined `Main` now has continuous music/SFX across both sections. TTS/voice ducking is still postponed.
 - Visual smoke script covers six keyframes: two from the original showcase, two from Opus inside Main, and two from standalone OpusProof. It checks successful PNG render, signature, dimensions, nontrivial file size and distinct hashes; it is not pixel-diff regression or an aesthetic score.
 - Current CI run to verify this batch: 46872341470, commit 5656e4c55798e9372a071b476880a0db369b4324. Do not mark the batch validated until this run completes and its visual-frame/video artifacts are inspected.
+
+
+## Final implementation status — 2026-12-02
+- Main now combines the 24-second asset showcase and the 21.5-second Opus Motion sequence: 45.5 seconds total at 1080x1920 / 30 FPS.
+- The four Opus components are included in Main: mask-rise-title, line-draw-on, number-counter and sms-thread. The line diagram is a three-stage flow with labels (INPUT / KOMPOSISI / OUTPUT); the caption was shortened after visual inspection to prevent clipping. The number-counter final value is included in automated keyframe coverage.
+- Visual inspection of rendered PNGs confirmed the diagram labels/caption are visible, the counter holds at 4, and the SMS mockup fits within the phone frame. The original vector phone art is clearly labelled as a project placeholder, not an unDraw asset.
+- Automated visual smoke suite now renders eight frames across Main and standalone OpusProof. It checks PNG signature, 1080x1920 dimensions, nontrivial size and at least five distinct frame hashes; paired frames are expected to match because Main embeds OpusProof. This is not pixel-diff regression and cannot judge animation smoothness or aesthetics.
+- Audio: music ducking is applied around five SFX cues in each half. Earlier render measured `-29.3 LUFS` integrated and `-7.9 dBFS` true peak, so music levels were raised again to `0.55` (showcase) and `0.45` (Opus) while retaining ducking at 42%. The final render must be measured again; no subjective listening QA has been completed.
+- TTS/narration is intentionally postponed. Voice ducking is not implemented.
+- unDraw is the only user-input blocker: the individual official SVG must be downloaded manually from unDraw and added to `public/assets/undraw/`. I cannot perform that official interactive download from the available GitHub file/API-only access, and I will not fabricate or relabel original vector art as unDraw.
+- Latest final CI run is recorded by the run linked in this update's GitHub history; verify its success and inspect the final video/visual artifacts before marking the render fully accepted.
