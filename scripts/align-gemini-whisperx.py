@@ -111,8 +111,22 @@ def main():
                     "score": word.get("score"),
                 })
 
+    previous_start = -1.0
+    for word in all_words:
+        if word["start"] < previous_start or word["end"] <= word["start"] or word["end"] > duration + 0.1:
+            raise SystemExit(f"Invalid/non-monotonic WhisperX word timing: {word}")
+        previous_start = word["start"]
+
     expected_words = len(transcript.split())
     coverage = len(all_words) / max(1, expected_words)
+    clean_segments = [
+        {
+            "start": round(float(segment["start"]), 3),
+            "end": round(float(segment["end"]), 3),
+            "text": str(segment.get("text", "")),
+        }
+        for segment in aligned.get("segments", [])
+    ]
     report = {
         "engine": "WhisperX",
         "whisperx_version": "3.8.6",
@@ -125,7 +139,7 @@ def main():
         "alignment_coverage": round(coverage, 4),
         "transcript": transcript,
         "words": all_words,
-        "segments": aligned.get("segments", []),
+        "segments": clean_segments,
     }
 
     json_path = output_dir / "main-id.gemini.words.json"
