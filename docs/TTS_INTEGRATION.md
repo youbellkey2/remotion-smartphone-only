@@ -11,7 +11,7 @@ Last updated: 2026-12-02
 - Current generator default voice is `Algieba`. The exact voice used in the earlier successful listening test was not recorded, so Algieba is a provisional workflow default, not a claim that the user explicitly selected it. Set repository variable `GEMINI_TTS_VOICE` only after confirming the preferred voice.
 - The production workflow requires GitHub Actions secret `GEMINI_API_KEY`. The secret value is never readable through the repository connector and must never be logged or committed.
 - Gemini output: `public/audio/narration/main-id.gemini.wav`, 24 kHz, mono, signed 16-bit PCM.
-- WhisperX 3.8.6 is the approved subtitle-alignment engine. The first CPU-only run passed with 85/85 words aligned (100%) and generated 15 SRT groups. The artifact is documented in `docs/WHISPERX_INTEGRATION.md`. Subtitle burn-in and full listening review remain pending.
+- WhisperX 3.8.6 is the approved subtitle-alignment engine. The first CPU-only run passed with 85/85 words aligned (100%) and generated 15 SRT groups. The production workflow now regenerates alignment on every render; the same word timing drives burned-in captions and speech-aware music ducking. Final integrated CI and full listening review remain pending.
 
 ## Production render path
 
