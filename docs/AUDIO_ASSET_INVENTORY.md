@@ -63,6 +63,6 @@ No AI-generated music has been added. No complete third-party collection has bee
 
 ## Final mix status — 2026-12-02
 - Music ducks to 42% around five SFX cues in both the AssetShowcase and Opus portions of Main.
-- Current source bed levels are 0.55 for the original showcase and 0.45 for the Opus segment. These values were raised after an earlier rendered mix measured -29.3 LUFS integrated; final render loudness must be rechecked.
-- True peak of the earlier mix was -7.9 dBFS. A new render is required to confirm headroom after the level increase.
+- Current source bed levels are 0.90 for both the original showcase and the Opus segment, retaining the 42% duck envelope.
+- Final rendered Main measures -24.4 LUFS integrated and -7.6 dBFS true peak (45.504 seconds, H.264 + AAC stereo at 48 kHz).
 - Subjective listening QA is not complete. TTS/narration and voice ducking remain postponed by user request.
