@@ -48,20 +48,28 @@ WhisperX adds a large Python/PyTorch dependency set and downloads a large acoust
 - Integrated production render: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46893499186
 - Latest integrated artifact: `whisperx-gemini-subtitles`, ID `15611245995`, available for seven days.
 
-Still pending:
-- [ ] Listen through the complete audio while following every SRT caption.
-- [ ] Review pronunciation and English technical terms.
-- [ ] Compare a second Gemini voice before locking a production voice.
-- [ ] Burn styled subtitles into Remotion and validate safe-area/read duration.
-- [ ] Use speech segments for voice-aware music ducking.
+## Current visual subtitle status and next stage
+
+- [x] WhisperX word-level alignment and SRT generation are integrated in production CI.
+- [x] Generated timing module feeds the current phrase-level Remotion caption track and speech-aware music ducking.
+- [x] Current production caption card is burned into Main.
+- [ ] Use individual word timings for active-word highlighting and kinetic animation.
+- [ ] Improve typographic hierarchy, layout, safe-area behavior and style variation.
+- [ ] Review every caption transition at full speed on a phone.
+
+Important distinction: WhisperX alignment is complete. The remaining work is the visual presentation layer, not a replacement transcription/alignment engine. The current `src/CaptionTrack.tsx` consumes phrase-level `captionCues` and does not yet render individual word animation.
+
+The candidate repository review and security decisions are documented in [Subtitle Style Research](SUBTITLE_STYLE_RESEARCH.md). No candidate package has been installed. In particular, do not install/import/execute `vshukla7/remotion-captions-themes`: its inspected entry point contains obfuscated remote-fetch and dynamic code-execution behavior.
 
 ## Next integration after acceptance
 
-- Burn styled subtitles into Remotion using the aligned word timing JSON.
-- Use speech segments to implement voice-aware music ducking with attack/release ramps.
-- Add subtitle safe-area and read-duration tests.
-- Keep SRT as a separate downloadable artifact even when captions are burned into the video.
-
+- Inspect the full WhisperX word JSON and generated TypeScript timing contract.
+- Build an isolated native Remotion word-level caption proof with several controlled theme presets.
+- Preserve SRT/JSON exports and use the same WhisperX timing source.
+- Add visual tests for timing, punctuation, wrapping, safe areas and first/last word.
+- Compare rendered styles at phone size; replace Main only after user approval.
+- Do not add another ASR, Python/Playwright, Docker or FFmpeg subtitle-rendering stack.
+- Keep audio ducking, Gemini TTS, mastering and production voice unchanged.
 
 ## Production integration validation
 
