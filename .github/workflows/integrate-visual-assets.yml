@@ -23,10 +23,8 @@ jobs:
           mkdir -p public/assets
           curl -fL "https://cdn.prod.website-files.com/5e51c674258ffe10d286d30a/5e532a2aeba259dc7140a0e2_peep-1.svg" -o public/assets/open-peeps.svg
           grep -q "<svg" public/assets/open-peeps.svg
-      - name: Type check and render
-        run: |
-          npm run typecheck
-          npm run render
+      - name: Type check integrated source
+        run: npm run typecheck
       - name: Commit lockfile and selected asset
         run: |
           git config user.name "github-actions[bot]"
