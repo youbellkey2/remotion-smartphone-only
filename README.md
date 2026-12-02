@@ -23,7 +23,7 @@ Push ke branch `main` juga menjalankan workflow secara otomatis.
 Memerlukan Node.js 20 atau lebih baru.
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm run render
