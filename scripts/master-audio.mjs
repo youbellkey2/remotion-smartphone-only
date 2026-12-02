@@ -5,7 +5,7 @@ import {dirname, resolve} from "node:path";
 const input = resolve(process.argv[2] || "out/video.mp4");
 const output = resolve(process.argv[3] || "out/video-mastered.mp4");
 const TARGET_I = -14;
-const TARGET_TP = -1.5;
+const TARGET_TP = -3.5;
 const TARGET_LRA = 7;
 const FINAL_TP_LIMIT = -1.0;
 
@@ -59,12 +59,12 @@ const secondPassFilter = [
   `measured_LRA=${measured.input_lra}`,
   `measured_thresh=${measured.input_thresh}`,
   `offset=${measured.target_offset}`,
-  "linear=true",
+  "linear=false",
   "print_format=summary"
 ].join(":");
 
 console.log("Pass 2/2: applying measured two-pass loudnorm and AAC delivery encoding...");
-run("ffmpeg", [
+const masteringLog = run("ffmpeg", [
   "-y", "-hide_banner", "-i", input,
   "-map", "0:v:0", "-map", "0:a:0",
   "-map_metadata", "0",
@@ -75,6 +75,7 @@ run("ffmpeg", [
   "-movflags", "+faststart",
   output
 ], "FFmpeg mastering pass");
+console.log(masteringLog.split("\n").filter((line) => /Normalization Type|Output Integrated Loudness|Output True Peak|Output LRA|Target Offset/i.test(line)).join("\n"));
 
 const outputInfo = await stat(output).catch(() => null);
 if (!outputInfo || outputInfo.size < 10000) throw new Error("Mastered MP4 was not created correctly.");
