@@ -85,7 +85,7 @@ const IllustrationScene: React.FC = () => {
   const p=spring({frame:f-8,fps:30,config:{damping:15,stiffness:85}});
   const float=Math.sin(f/18)*12;
   return <AbsoluteFill style={{background:"#0B1424",color:WHITE,fontFamily:"Arial, sans-serif",overflow:"hidden"}}>
-    <Header eyebrow="02 / VECTOR ILLUSTRATION" title="Satu ilustrasi, banyak cerita." subtitle="unDraw cocok untuk konsep teknologi, perangkat, aktivitas, dan onboarding."/>
+    <Header eyebrow="02 / VECTOR ILLUSTRATION" title="Satu ilustrasi, banyak cerita." subtitle="Vektor orisinal menjadi placeholder; aset unDraw resmi belum ditambahkan."/>
     <div style={{position:"absolute",left:90,top:620,width:900,height:930,borderRadius:46,background:"linear-gradient(145deg,rgba(110,168,255,.13),rgba(97,228,210,.05))",border:"1px solid rgba(110,168,255,.25)",display:"grid",placeItems:"center",transform:`translateY(${(1-p)*70+float}px) scale(${.92+p*.08})`,opacity:p}}>
       <div style={{textAlign:"center",padding:60}}>
         <div style={{display:"flex",justifyContent:"center",gap:28,alignItems:"center"}}>
@@ -98,10 +98,10 @@ const IllustrationScene: React.FC = () => {
           </div>
         </div>
         <div style={{fontSize:32,fontWeight:800,marginTop:48}}>Konsep visual perangkat</div>
-        <div style={{fontSize:19,color:MUTED,marginTop:12}}>Slot ilustrasi unDraw lokal disiapkan di public/assets/undraw</div>
+        <div style={{fontSize:19,color:MUTED,marginTop:12}}>Ilustrasi vektor orisinal · slot unDraw tersedia</div>
       </div>
     </div>
-    <div style={{position:"absolute",bottom:145,left:0,right:0,textAlign:"center",fontSize:19,color:"#F0C78A"}}>Catatan: SVG unDraw final ditambahkan setelah diunduh manual dari situs resminya.</div>
+    <div style={{position:"absolute",bottom:145,left:0,right:0,textAlign:"center",fontSize:19,color:"#F0C78A"}}>Placeholder orisinal. SVG unDraw resmi menunggu unduhan manual dari situsnya.</div>
   </AbsoluteFill>;
 };
 
