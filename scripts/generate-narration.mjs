@@ -1,5 +1,5 @@
 import {execFileSync} from "node:child_process";
-import {mkdir, readFile, stat} from "node:fs/promises";
+import {mkdir, readFile, stat, writeFile} from "node:fs/promises";
 import {dirname, resolve} from "node:path";
 
 const inputPath = resolve("scripts/tts/main-id.txt");
@@ -76,7 +76,7 @@ const srt = captionGroups.map((group, index) => {
   return `${index + 1}\n${toSrtTime(group[0].start)} --> ${toSrtTime(group[group.length - 1].end)}\n${text}`;
 }).join("\n\n") + "\n";
 const srtPath = resolve("public/audio/narration/main-id.srt");
-await (await import("node:fs/promises")).writeFile(srtPath, srt, "utf8");
+await writeFile(srtPath, srt, "utf8");
 
 console.log(`PASS: ${outputPath} (${info.size} bytes)`);
 console.log(`PASS: ${srtPath} (${captionGroups.length} subtitle cues)`);
