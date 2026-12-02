@@ -139,7 +139,7 @@ const Finale: React.FC = () => {
 
 const AudioBed: React.FC = () => {
   const frame = useCurrentFrame();
-  const musicBase = interpolate(frame, [0, 36, 660, 719], [0, 0.32, 0.32, 0], clamp);
+  const musicBase = interpolate(frame, [0, 36, 660, 719], [0, 0.55, 0.55, 0], clamp);
   // Duck the music around every one-shot effect, with short attack and smooth recovery.
   const sfxFrames = [30, 165, 315, 465, 615];
   const duck = sfxFrames.reduce((level, at) => {
