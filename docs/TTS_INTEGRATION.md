@@ -73,3 +73,37 @@ A successful build proves that the service returned audio and Remotion could ren
 Edge TTS uses Microsoft's online speech service through a community wrapper. It is not an official Microsoft developer API with a published SLA. Network access is required; the service endpoint, voice catalog, access behavior or rate limits may change. There is no API key in this setup, but that does not imply guaranteed unlimited use or production uptime.
 
 Custom SSML is not supported by the upstream Edge TTS implementation. Voice, rate, pitch and volume are controlled through the wrapper's supported options. Always listen to the generated narration before publishing.
+
+
+## TTS provider evaluation — 2026-12-02 (planning only)
+
+### User feedback
+- The Edge TTS integration completed successfully from the user's perspective, but the generated voice was judged insufficiently natural.
+- The user identified all of the following as quality concerns: robotic delivery, flat intonation, pronunciation, and pacing/pauses.
+- Narrator preference: Indonesian male voice.
+- No Edge TTS code has been removed or replaced in this evaluation phase.
+
+### Candidate provider research
+- Primary candidate for controlled listening tests: Google Gemini 3.8 Flash TTS.
+- Lower-cost candidate: Gemini 3.8 Flash-Lite TTS.
+- Other researched alternatives: ElevenLabs and Google Cloud Chirp 3 HD.
+- Initial Gemini male voice candidates to audition with the same Indonesian sample: Algieba (smooth), Charon (informative), and Achird (friendly).
+- These are candidates only. No voice has been selected or approved for production.
+- Quality must be judged from actual generated samples; documentation claims are not a substitute for listening QA.
+
+### API credential handling
+- User reports that a Gemini API key has been added to the GitHub repository's Actions secrets.
+- Expected secret name, following the setup instructions: `GEMINI_API_KEY`.
+- The secret value must remain private: never place it in source code, committed `.env` files, logs, artifacts, chat messages, or documentation.
+- The GitHub connector cannot read repository secret values. The user's report is recorded; secret presence/name has not been independently verified by this session.
+- No Gemini API request has been made in this planning phase.
+
+### Current decision and implementation boundary
+- Proposed architecture for later approval: Gemini TTS as the quality-first provider, Edge TTS retained as fallback.
+- API key setup is a prerequisite only; it does not mean Gemini integration has started.
+- No provider code, workflow, dependency, voice configuration, generated audio, subtitle timing, or Remotion composition has been changed in this evaluation.
+- User explicitly requested that the current activity stop at documentation/progress updates. Do not implement or call the TTS API until the user gives a separate instruction.
+- Subtitle timing requires separate design: do not assume Gemini audio automatically supplies Edge-style word-boundary timing. Any alignment method must be evaluated before claiming word-level synchronization.
+
+### Next step (not yet authorized)
+Prepare a small, controlled voice audition plan and document the selected API request pattern, credential handling, audio output format, caching strategy, and subtitle-alignment approach. Wait for explicit user approval before implementation.
