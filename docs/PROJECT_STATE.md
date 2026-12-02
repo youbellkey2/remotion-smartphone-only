@@ -1,6 +1,6 @@
 # PROJECT STATE — Remotion Smartphone Only
 
-Last updated: 2026-12-02
+Last updated: 2026-12-02 (session verification)
 Repository: https://github.com/youbellkey2/remotion-smartphone-only
 Owner: Youbellkey2
 Primary workflow: GitHub mobile app + ChatGPT on Android; GitHub Actions performs rendering.
@@ -22,7 +22,7 @@ Create high-quality vertical motion-graphic videos using Remotion, managed as mu
 - Last known successful run: #5, ID 46842204152, commit 3f2157354c299468275bf9d48408d4ecc3a10215.
 - Artifact ID 15585176706, name remotion-video. It is a ZIP; extract to access video.mp4.
 - User confirmed they successfully opened the test video.
-- IMPORTANT: test video is only a static starter card ('Ideas in motion.'). It does NOT yet contain meaningful animated typography, illustrations, smartphone mockups or rich transitions.
+- Later visual proof commit: 5651e541c0857c2d8fb0317735e08c5ead550c3a. GitHub Actions run 46856354779 completed successfully: typecheck, MP4 render and artifact upload all passed. Artifact remotion-video ID 15590931992 (1,091,830 bytes; not expired at verification). The 15-second proof uses custom hand-built kinetic typography, vector/shape accents, a smartphone UI mockup, touch feedback and animated bars. It is not an Opus integration and has not yet been visually inspected frame-by-frame here.
 
 ## Asset research and selected direction
 Primary candidate: https://github.com/GovinduSasanka/opus-motion-library
@@ -47,11 +47,11 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Verify the workflow result and generated .agents/skills/graphify files. Verify graphify-out outputs separately before claiming a graph exists.
 
 ## Next work
-1. Inspect Opus Motion Library catalogue and integration docs; select a small compatible subset.
+1. Run an isolated Node 20 dry-run of Opus CLI `mgl add` for a minimal motion shortlist; inspect exact copied files, dependencies and assets before importing anything. See docs/OPUS_INTEGRATION_REVIEW.md.
 2. Upgrade starter composition with kinetic typography, vector shapes, purposeful illustrations, realistic smartphone mockup, touch interactions and transitions.
 3. Add Indonesian narration/TTS and music only after selecting a provider/workflow; do not assume API keys or paid services.
 4. Stabilize dependencies; add package-lock.json and use npm ci.
-5. Render a short visual proof; inspect file size, duration, frame quality and audio before calling it complete.
+5. Inspect the existing 15-second proof's visual frames and audio; then render a short Opus-based proof only after dependency/source validation.
 6. Only then create the longer storyboard/video.
 
 ## Working rules
@@ -59,4 +59,4 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Never claim installation, rendering, inspection or testing unless a tool result confirms it.
 - Preserve the working pipeline and avoid unnecessary dependency bloat.
 - Clearly report commit status, Actions result and artifact location.
-- Ask one concise clarification only if a major creative choice is genuinely ambiguous.
+- Ask one concise clarification only if a major creative choice is genuinely ambiguous.\n\n## Latest repository verification (2026-12-02)\n- Latest render run checked: 46856354779, success, commit 5651e541c0857c2d8fb0317735e08c5ead550c3a.\n- Latest Graphify install run checked: 46854607138, success; this registered the project skill only.\n- Render workflow uses Node 20, `npm install`, `npm run typecheck`, `npm run render`, and uploads `out/video.mp4` as `remotion-video`. No `package-lock.json` exists in the repository tree; npm install remains in use.\n- No `graphify-out/` directory or generated graph outputs are present.\n- Opus review: see docs/OPUS_INTEGRATION_REVIEW.md. No Opus source/dependency has been added.\n
