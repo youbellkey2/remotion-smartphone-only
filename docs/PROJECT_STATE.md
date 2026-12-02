@@ -60,3 +60,20 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Preserve the working pipeline and avoid unnecessary dependency bloat.
 - Clearly report commit status, Actions result and artifact location.
 - Ask one concise clarification only if a major creative choice is genuinely ambiguous.\n\n## Latest repository verification (2026-12-02)\n- Latest render run checked: 46856354779, success, commit 5651e541c0857c2d8fb0317735e08c5ead550c3a.\n- Latest Graphify install run checked: 46854607138, success; this registered the project skill only.\n- Render workflow uses Node 20, `npm install`, `npm run typecheck`, `npm run render`, and uploads `out/video.mp4` as `remotion-video`. No `package-lock.json` exists in the repository tree; npm install remains in use.\n- No `graphify-out/` directory or generated graph outputs are present.\n- Opus review: see docs/OPUS_INTEGRATION_REVIEW.md. No Opus source/dependency has been added.\n
+
+## Latest visual asset integration (2026-12-02)
+- Opus Motion Library: four selected source components are present in `src/opus-motion`; integration workflow 46857299043 succeeded. The Opus proof composition is retained as `OpusProof`.
+- Opus render verification: run 46857612745 succeeded; artifact `remotion-video` ID 15592061721 (2,038,651 bytes), 1080x1920, 30 FPS, 21.5 seconds. Selected frames were inspected. Motion is present, but the diagram section is sparse and the number-counter section does not communicate its final value clearly; treat this as a technical proof, not final-quality footage.
+- Lucide React 0.468.0 added as a pinned dependency. Only selected named icons are imported; official library license is ISC.
+- One official Open Peeps SVG was downloaded from the official site's linked CDN asset and committed as `public/assets/open-peeps.svg`. The official site identifies Open Peeps by Pablo Stanley as CC0. It is used in `src/AssetShowcase.tsx`.
+- New composition `Main`: `AssetShowcase`, 720 frames (24 seconds), 1080x1920 at 30 FPS. It demonstrates Lucide icons, an original Remotion-built device illustration, and an Open Peeps character scene. `OpusProof` and `ManualProof` remain available as separate compositions.
+- Asset integration workflow 46859059622 succeeded: pinned Lucide installation, Open Peeps SVG download, and TypeScript check all passed; package-lock and selected asset were committed.
+- Latest render workflow 46859059620: TypeScript check passed; MP4 render was still in progress at the last verification. Do not claim a new final artifact until the run and artifact are checked.
+- unDraw: `public/assets/undraw/README.md` documents the manual single-asset workflow. No unDraw SVG is in the repository yet. Download one illustration manually from https://undraw.co using its own Download SVG control, then place it at `public/assets/undraw/smartphone.svg`. The current scene clearly uses an original vector device placeholder, not unDraw artwork.
+- License inventory: `docs/ASSET_INVENTORY.md`.
+
+## Current next steps
+1. Verify render run 46859059620 and inspect the rendered artifact frames.
+2. Refine the counter and diagram in `OpusProof`; improve scene pacing and visual density in `AssetShowcase` based on rendered frame inspection.
+3. Add the selected unDraw SVG manually through its official download control; do not automate scraping or mirror its collection.
+4. Add Indonesian narration/TTS only after selecting a provider and workflow; do not assume API keys or paid services.
