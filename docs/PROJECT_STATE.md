@@ -1,5 +1,20 @@
 # PROJECT STATE — Remotion Smartphone Only
 
+> **CURRENT AUTHORITATIVE CHECKPOINT — 2026-12-02**
+> This section supersedes conflicting historical notes below. Earlier entries are retained as history and must not be read as current implementation state.
+>
+> - Active integration branch: `integration/director-audio-production` (main has not been changed by this integration batch).
+> - Remotion 4 / React 19 / TypeScript; Main is 1080×1920, 30 FPS, 1,365 frames (45.5 seconds).
+> - Gemini 3.8 Flash TTS is now the intended production narration path. The render workflow invokes the Gemini generator directly and must fail if Gemini fails; Edge remains a separate test/comparison provider.
+> - Main reads `public/audio/narration/main-id.gemini.wav`. The generator's default voice is provisionally Algieba because the exact ID used in the earlier successful listening test was not recorded. Do not claim the user explicitly selected Algieba.
+> - The render workflow now provisions FFmpeg 7.1, renders an unmastered MP4, runs two-pass EBU R128 loudnorm, verifies the encoded output, and uploads `remotion-video` as the mastered artifact. A pre-master artifact is retained for A/B.
+> - Mastering target: -14 LUFS-I; processing true-peak target -1.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
+> - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
+> - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
+> - WhisperX Indonesian forced alignment, subtitle generation/integration, voice-aware music ducking, final human listening and a successful CI run on this branch remain pending. Do not claim those tasks are complete.
+> - No production voice was silently changed: Gemini becomes the current render path per the user's explicit decision; Edge source and generator remain preserved.
+>
+
 Last updated: 2026-12-02 (session verification)
 Repository: https://github.com/youbellkey2/remotion-smartphone-only
 Owner: Youbellkey2
