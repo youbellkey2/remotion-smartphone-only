@@ -253,7 +253,7 @@ const OpusProofScene: React.FC = () => (
 
 const OpusAudioBed: React.FC = () => {
   const frame = useCurrentFrame();
-  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.9, 0.9, 0], clamp);
+  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.22, 0.22, 0], clamp);
   const cues = [25, 150, 315, 450, 620];
   const duck = cues.reduce((level, at) => Math.min(level, interpolate(
     frame,
@@ -282,6 +282,12 @@ const MainShowcase: React.FC = () => (
       <OpusProofScene/>
       <OpusAudioBed/>
     </Sequence>
+    {/* Indonesian Edge TTS narration is generated before every CI render. */}
+    <Audio
+      name="Indonesian narration - Edge TTS"
+      src={staticFile("audio/narration/main-id.mp3")}
+      volume={0.95}
+    />
   </AbsoluteFill>
 );
 
