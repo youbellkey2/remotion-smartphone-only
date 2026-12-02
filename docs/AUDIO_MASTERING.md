@@ -23,11 +23,11 @@ References:
 
 Configured targets:
 - Integrated loudness: -14 LUFS.
-- FFmpeg true-peak target during mastering: -3.5 dBTP.
+- FFmpeg true-peak target during mastering: -2.5 dBTP.
 - Final encoded-file safety gate: <= -1.0 dBTP.
 - Loudness range target: 7 LU.
 
-The -3.5 dBTP processing target is deliberately conservative. The first longer Gemini render demonstrated that AAC encoding can create a substantial true-peak overshoot even when the pre-encode mix is below 0 dBTP. The final encoded result is therefore measured again and must pass the -1.0 dBTP gate.
+The -2.5 dBTP processing target leaves additional headroom for AAC encoding while avoiding excessive loudness loss from dynamic peak control. The first longer Gemini render demonstrated that AAC encoding can create a substantial true-peak overshoot even when the pre-encode mix is below 0 dBTP. The final encoded result is therefore measured again and must pass the -1.0 dBTP gate.
 
 ## Mixing versus mastering
 
