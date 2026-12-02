@@ -137,3 +137,12 @@ When user says 'lihat logbook dan graphify':
 - TTS/narration is intentionally postponed. Voice ducking is not implemented.
 - unDraw is the only user-input blocker: the individual official SVG must be downloaded manually from unDraw and added to `public/assets/undraw/`. I cannot perform that official interactive download from the available GitHub file/API-only access, and I will not fabricate or relabel original vector art as unDraw.
 - Latest final CI run is recorded by the run linked in this update's GitHub history; verify its success and inspect the final video/visual artifacts before marking the render fully accepted.
+
+
+## Final verification — 2026-12-02
+- Latest source commit `deafdfaa60571d11cd88de3750e57f0bf9300a60` passed GitHub Actions run `46874408363`: npm ci, audio asset checks, TypeScript, eight-frame visual smoke tests, visual artifact upload, 45.504-second MP4 render and video artifact upload all succeeded.
+- Final MP4: 1080x1920, 30 FPS, H.264 + AAC stereo 48 kHz, 45.504 seconds, 6,141,640 bytes.
+- FFmpeg EBU R128 scan of the final MP4: -24.4 LUFS integrated, -7.6 dBFS true peak, LRA 9.2 LU. This is materially louder than the earlier -29.3 LUFS render and retains peak headroom. Subjective listening remains a human/device QA step.
+- Final source music bed is 0.90 for both halves of Main, with 42% ducking around five SFX cues in each half. TTS and voice ducking remain postponed.
+- Visual smoke tests cover eight frames (showcase, Opus diagram, final counter, SMS; plus standalone proof counterparts) and passed. They are render smoke checks, not pixel-diff or motion-quality regression tests.
+- unDraw remains the only blocked integration: official individual SVG download must be performed manually by the user and supplied in `public/assets/undraw/`. Existing vector artwork is clearly marked as original placeholder.
