@@ -57,6 +57,17 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Automated visual smoke tests
+        run: npm run visual:test
+
+      - name: Upload visual test frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-smoke-frames
+          path: out/visual-smoke/*.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Render MP4
         run: npm run render
 
