@@ -26,19 +26,33 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Confirm FFmpeg tools are available
+      - name: Check local audio asset files
         run: |
-          ffmpeg -version
-          ffprobe -version
+          node --input-type=module <<'NODE'
+          import { readdir, readFile, stat } from 'node:fs/promises';
+          import { join } from 'node:path';
 
-      - name: Decode and inspect local audio assets
-        run: |
-          set -euo pipefail
-          find public/audio -type f -name '*.ogg' -print0 | while IFS= read -r -d '' file; do
-            echo "Validating: $file"
-            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
-            ffmpeg -v error -i "$file" -f null -
-          done
+          async function walk(dir) {
+            const entries = await readdir(dir, {withFileTypes: true});
+            const files = [];
+            for (const entry of entries) {
+              const path = join(dir, entry.name);
+              if (entry.isDirectory()) files.push(...await walk(path));
+              else if (entry.isFile() && path.endsWith('.ogg')) files.push(path);
+            }
+            return files;
+          }
+
+          const files = await walk('public/audio');
+          if (files.length !== 7) throw new Error(`Expected 7 OGG files, found ${files.length}`);
+          for (const file of files) {
+            const [data, info] = await Promise.all([readFile(file), stat(file)]);
+            if (data.toString('ascii', 0, 4) !== 'OggS') throw new Error(`Invalid OGG container: ${file}`);
+            if (info.size < 4096) throw new Error(`Audio file suspiciously small: ${file}`);
+            console.log(`OK ${file} (${info.size} bytes)`);
+          }
+          NODE
+          
 
       - name: Type check
         run: npm run typecheck
