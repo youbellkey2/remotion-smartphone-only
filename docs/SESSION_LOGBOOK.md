@@ -213,3 +213,17 @@ When user says 'lihat logbook dan graphify':
 - Added `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`, adapting Lemo's treatment-first, story/shot/cue planning, camera, rhythm, sound and review methodology to Remotion's frame timeline.
 - Updated README and TTS documentation to make current decisions clear and avoid the previous stale statement that there is no production TTS provider.
 - Still pending: verify branch Actions workflow; validate actual Gemini API response on the production workflow; confirm preferred voice ID; implement WhisperX Indonesian forced alignment and SRT/subtitle display; add voice-aware ducking; perform final listening and visual review. Do not claim production audio or mastering has passed until Actions artifacts and measurements are inspected.
+
+
+## Gemini production + mastering CI verification — 2026-12-02
+
+- The production render workflow was tested on PR branch commit `cec24f2492bc731f70b4422eb0a703d0088d1d47`.
+- GitHub Actions run `46888741694` completed successfully. Gemini Flash TTS API generation and WAV validation passed; artifact `gemini-production-narration` ID `15607997353` (1,782,018 bytes).
+- Eight-frame visual smoke tests passed; artifact `visual-smoke-frames` ID `15606113888`.
+- Remotion rendered the unmastered MP4 successfully.
+- FFmpeg 7.0.2-static was installed through `FedericoCarboni/setup-ffmpeg@v3`. The earlier AnimMouse FFmpeg action failed because the downloaded payload was not a valid XZ archive; it was replaced and the new setup passed.
+- Two-pass EBU R128 mastering succeeded. Measured input was -13.67 LUFS-I, +0.26 dBTP, LRA 2.70 LU. Final encoded MP4 measured -14.12 LUFS-I, -1.46 dBTP, LRA 2.30 LU. It passed the -14 LUFS ±0.8 tolerance and final true-peak <= -1.0 dBTP gate.
+- Mastered artifact `remotion-video` ID `15607627932` (5,363,835 bytes); pre-master artifact `remotion-video-pre-master` ID `15606548405` (5,782,738 bytes). Both are temporary GitHub artifacts and expire after seven days.
+- Content correction: narration source line now identifies Gemini TTS rather than the historical Edge TTS provider.
+- Prepared isolated WhisperX Stage D workflow using WhisperX 3.8.6 (BSD-2-Clause) and Indonesian alignment model `cahya/wav2vec2-large-xlsr-indonesian` (Apache-2.0). The first alignment run has not yet been executed. Subtitle burn-in and voice-aware ducking remain pending.
+- Human listening of the mastered video and visual review remain mandatory; CI metrics alone do not establish subjective quality.
