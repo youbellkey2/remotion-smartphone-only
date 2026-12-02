@@ -15,7 +15,7 @@ References:
 ## Current pipeline
 
 1. Remotion renders the full picture and audio mix to `out/video.mp4`.
-2. FFmpeg 7.1 is installed in GitHub Actions.
+2. FFmpeg 7.x is installed in GitHub Actions.
 3. Pass 1 measures integrated loudness, true peak, loudness range, threshold and target offset.
 4. Pass 2 applies measured EBU R128 loudnorm values; video is stream-copied and audio is encoded as AAC 48 kHz / 192 kbit/s.
 5. The encoded file is measured again. The workflow fails if integrated loudness differs from -14 LUFS by more than 0.8 LU or true peak exceeds -1.0 dBTP.
