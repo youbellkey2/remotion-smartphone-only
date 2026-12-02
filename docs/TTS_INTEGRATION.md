@@ -11,7 +11,7 @@ Last updated: 2026-12-02
 - Current generator default voice is `Algieba`. The exact voice used in the earlier successful listening test was not recorded, so Algieba is a provisional workflow default, not a claim that the user explicitly selected it. Set repository variable `GEMINI_TTS_VOICE` only after confirming the preferred voice.
 - The production workflow requires GitHub Actions secret `GEMINI_API_KEY`. The secret value is never readable through the repository connector and must never be logged or committed.
 - Gemini output: `public/audio/narration/main-id.gemini.wav`, 24 kHz, mono, signed 16-bit PCM.
-- WhisperX is the approved subtitle-alignment direction, but Indonesian forced alignment, generated SRT, and word-level timing validation remain a separate pending stage. Do not claim WhisperX is already running.
+- WhisperX is the approved subtitle-alignment engine. The isolated manual workflow is documented in `docs/WHISPERX_INTEGRATION.md`; the first alignment run and its output quality are still pending. Do not claim WhisperX alignment artifacts exist until that workflow succeeds.
 
 ## Production render path
 
