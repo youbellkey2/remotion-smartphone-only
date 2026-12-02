@@ -35,8 +35,8 @@ Official project: https://github.com/Graphify-Labs/graphify
 - Graphify maps code/docs into a knowledge graph; outputs include graph.json, graph.html and GRAPH_REPORT.md.
 - Graphify is for code/document relationships; this logbook is for conversational decisions and progress. Use both.
 - GitHub connector can create repo files but cannot claim the local CLI was installed or run on Android. Actual CLI requires a compatible terminal, Python 3.11.5–3.14 and uv.
-- Project Codex install command from upstream: graphify install --project --platform codex, after uv tool install graphifyy.
-- Do not claim graphify has run until graphify-out outputs exist and are verified.
+- Project Codex install command from upstream: graphify install --project --platform codex, after uv tool install graphifyy. The repository workflow .github/workflows/graphify.yml now performs this setup in a temporary GitHub Actions runner and commits generated project-skill files.
+- An initial workflow attempt incorrectly called graphify . as a shell command; the run failed because graph creation is an agent skill invocation, not the CLI command. The workflow was corrected to install the CLI and register the project-scoped Codex skill only. Do not claim graphify has run until graphify-out outputs exist and are verified.
 
 ## Current handoff state
 - Starter pipeline exists and previously passed CI.
