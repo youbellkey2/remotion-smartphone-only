@@ -73,3 +73,27 @@ When user says 'lihat logbook dan graphify':
 - Audio integration workflow 46862791776 succeeded: all seven OGG files downloaded, OggS container and minimum-size checks passed, TypeScript typecheck passed, and files plus package-lock were committed.
 - Added `docs/AUDIO_ASSET_INVENTORY.md` with exact source URLs, creators, license declarations, file mapping and mixing values.
 - Remaining verification: full render with audio, actual codec decode/metadata check and listening QA. CC0 licenses do not prevent automated Content ID matches, and no technical workflow can guarantee platform claim-free status.
+
+
+## Render + audio integration verification — 2026-12-02 (latest)
+- Fixed the GitHub Actions render failure caused by calling system `ffmpeg` / `ffprobe` commands that are not installed on the hosted runner. The render workflow now validates the seven local OGG assets in Node.js (OggS signature and minimum file size) and lets Remotion perform its own media pipeline.
+- Latest render run: `46863758645`, commit `5504888b06f348076d818f625ce0e54b10c1cbe6`. Job `143399562826` completed with success. All steps passed: dependency install, local audio-file check, TypeScript typecheck, MP4 render and artifact upload.
+- Latest artifact: `remotion-video`, ID `15595286206`, ZIP size 2,973,872 bytes; available until 2026-12-09 (at time of verification). Artifact digest: `sha256:30002032a5904024989c0eb2c5b0c0572ef1adc1b81c80d196e5e1d272da2c67`.
+- This confirms that the current Main composition and local audio assets render/export successfully. It does NOT by itself confirm subjective sound balance, listening quality, or platform Content ID status. No listening QA has been performed in this session.
+- Current Main composition is `AssetShowcase`, 720 frames (24 seconds), 1080x1920, 30 FPS. It imports Lucide icons, uses the local Open Peeps SVG, and includes original device illustration artwork. `OpusProof` and `ManualProof` remain separate compositions.
+- Current local audio inventory: five SFX OGG files and two music OGG files, all under `public/audio`; main scene uses Spacy Loop plus five timed SFX cues. See `docs/AUDIO_ASSET_INVENTORY.md`.
+- unDraw remains a prepared asset slot only; no unDraw SVG has been downloaded or committed.
+
+## Graphify status re-check — 2026-12-02
+- The repository contains `.agents/skills/graphify/SKILL.md`, `.github/workflows/graphify.yml`, and `docs/GRAPHIFY_SETUP.md`.
+- Graphify setup workflow is a skill-registration workflow only: it installs Graphify in a temporary GitHub Actions runner and registers the project-scoped Codex skill. It does not build the repository knowledge graph.
+- The default branch currently has no `graphify-out/graph.json`, `graphify-out/graph.html`, or `graphify-out/GRAPH_REPORT.md`. There is no root `graphify.md` yet at the time this entry was written; this session adds a short project guide and a status README under `graphify-out/` without pretending they are generated graph data.
+- Actual graph extraction/semantic analysis requires running the official Graphify skill in a supported coding-agent environment. The Android GitHub app / GitHub Contents API cannot execute that agent workflow. Do not claim the graph exists until the three generated outputs are present and inspected.
+- Latest verified Graphify install workflow remains run `46854607138`; its success means the project skill was registered, not that a graph was built.
+
+## Next actions
+1. Download and listen to the current rendered MP4 on a device; assess music loudness, SFX prominence, transitions and clipping by ear.
+2. If needed, adjust bed/SFX levels and rerender. Do not call audio quality guaranteed before listening QA.
+3. Run Graphify in Codex or another supported environment in the repository, then verify `graphify-out/graph.json`, `graphify-out/graph.html` and `graphify-out/GRAPH_REPORT.md`.
+4. Add the individual unDraw SVG manually only if the user chooses to include one.
+5. Discuss Indonesian TTS only after SFX/music integration and QA are accepted, per user's requested sequence.
