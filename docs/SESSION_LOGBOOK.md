@@ -190,3 +190,12 @@ When user says 'lihat logbook dan graphify':
 - Preserved the former Edge generator contents in `scripts/generate-edge-narration.mjs`; the existing entry script is now a dispatcher. This keeps the render workflow on Edge unless explicitly configured otherwise.
 - Added configurable fallback behavior: `TTS_FALLBACK=edge` by default, or `TTS_FALLBACK=none` to fail without fallback. Fallback is logged. The isolated Gemini Actions workflow calls the Gemini script directly, so it cannot report success merely because Edge fallback ran.
 - No production workflow variable or Main composition was changed. This is provider plumbing only; Gemini subtitle alignment remains pending.
+
+## Checkpoint — Gemini TTS quality feedback and CI (2026-12-02)
+- User confirmed after listening that the Gemini TTS result sounds good and the quality is satisfactory.
+- The tested voice name/ID was not stated in the confirmation. Do not record Algieba, Charon or Achird as the selected voice without explicit identification.
+- No production voice/provider switch was authorized. Edge remains the default production TTS path; Gemini remains an isolated test provider.
+- Latest provider-dispatch commit: `e84839c90cf6b8e2855504c4c34209717221288e`.
+- Latest render CI run #115 (`46884409709`) completed successfully. All substantive steps passed: Gemini generator syntax check, Edge narration generation and validation, audio checks, typecheck, visual smoke tests, MP4 render and artifact upload.
+- Scope of that CI result: it verifies the default Edge production workflow and Gemini source syntax. It does not establish that the Gemini API was called in that run.
+- Remaining: confirm the exact audition voice if it should be tracked as the preferred candidate; WhisperX Indonesian alignment and Gemini subtitle generation remain pending and are not implemented.
