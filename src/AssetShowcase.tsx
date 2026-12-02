@@ -139,7 +139,17 @@ const Finale: React.FC = () => {
 
 const AudioBed: React.FC = () => {
   const frame = useCurrentFrame();
-  const musicVolume = interpolate(frame, [0, 36, 660, 719], [0, 0.2, 0.2, 0], clamp);
+  const musicBase = interpolate(frame, [0, 36, 660, 719], [0, 0.2, 0.2, 0], clamp);
+  // Duck the music around every one-shot effect, with short attack and smooth recovery.
+  const sfxFrames = [30, 165, 315, 465, 615];
+  const duck = sfxFrames.reduce((level, at) => {
+    const dip = interpolate(frame, [at - 5, at, at + 8, at + 24], [1, 0.42, 0.42, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    return Math.min(level, dip);
+  }, 1);
+  const musicVolume = musicBase * duck;
   return (
     <>
       <Audio name="Background music - Spacy Loop (CC0)" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={720} loop volume={musicVolume}/>
