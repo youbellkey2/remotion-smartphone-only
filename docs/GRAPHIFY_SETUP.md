@@ -13,12 +13,12 @@ Graphify does not replace the conversation logbook. Also read docs/SESSION_LOGBO
 ## Install on a supported computer
 Requirements: Python 3.11.5–3.14 and uv. Check official upstream for current platform support.
 
-From repository root:
+The repository includes a GitHub Actions workflow at .github/workflows/graphify.yml. It installs Graphify in a temporary runner and registers the project-scoped Codex skill. It does not install Graphify on the Android phone.
 
 ```bash
 uv tool install graphifyy
 graphify install --project --platform codex
-graphify .
+$graphify .  (run this inside Codex in the repository; this is the skill invocation, not a shell command)
 ```
 
 Verify that graphify-out/graph.json, graphify-out/graph.html and graphify-out/GRAPH_REPORT.md exist.
