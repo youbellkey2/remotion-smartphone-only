@@ -190,3 +190,16 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Full usage and service limitations: `docs/TTS_INTEGRATION.md`.
 - IMPORTANT: The source integration is committed, but the new TTS-enabled GitHub Actions render has NOT yet been observed or verified in this session. No generated MP3, subtitle file, or new rendered video is claimed as complete until the workflow succeeds. Subjective voice/pronunciation/mix listening QA is also pending.
 - Edge TTS is a community wrapper over Microsoft's online service, not an official API with an SLA. It requires network access and may be affected by upstream changes or rate limits.
+
+
+## TTS provider evaluation — documentation-only checkpoint (2026-12-02)
+- Existing Edge TTS integration remains in the repository. User confirms it generates audio, but reports unsatisfactory naturalness: robotic delivery, flat intonation, pronunciation, and pacing/pauses.
+- Narrator preference for future tests: Indonesian male voice.
+- Provider research identifies Gemini 3.8 Flash TTS as the leading quality-first candidate and Gemini 3.8 Flash-Lite as a lower-cost alternative. ElevenLabs and Google Cloud Chirp 3 HD remain secondary candidates.
+- Suggested Gemini voice audition shortlist: Algieba, Charon, Achird. No sample has been generated and no voice/provider has been finalized.
+- User reports adding a Gemini API key to GitHub Actions repository secrets. Expected secret name is `GEMINI_API_KEY`; secret presence/name cannot be independently verified through the available GitHub connector, and the secret value is not accessible.
+- SECURITY: never commit or print the key. Use GitHub Actions Secrets and pass it to the process through an environment variable only.
+- SCOPE: current checkpoint is documentation-only at the user's explicit request. No Gemini API calls, source-code changes, workflow changes, dependency changes, audio generation, subtitle alignment, or renders were performed.
+- Edge TTS remains the current integrated provider; Gemini is only a researched candidate. A future provider switch requires a separate user instruction and a controlled voice audition.
+- Gemini word-level subtitle timing is an unresolved design item; do not claim timing parity with Edge TTS without a verified alignment method.
+- Full notes: `docs/TTS_INTEGRATION.md` and `docs/SESSION_LOGBOOK.md`.
