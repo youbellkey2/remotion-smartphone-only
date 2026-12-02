@@ -16,37 +16,32 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - name: Install pinned Edge TTS package
-        run: npm install --save-exact node-edge-tts@1.2.12
       - name: Generate Indonesian narration and word timings
-        run: node scripts/generate-narration.mjs
+        run: npm run tts:generate
         env:
           TTS_VOICE: id-ID-GadisNeural
           TTS_RATE: "+0%"
           TTS_PITCH: default
           TTS_VOLUME: default
-      - name: Verify dependency and generated outputs
+      - name: Verify generated outputs
         run: |
-          npm ls node-edge-tts
           node --input-type=module <<'NODE'
           import {readFile, stat} from 'node:fs/promises';
           const mp3 = 'public/audio/narration/main-id.mp3';
-          const subtitles = mp3 + '.json';
           const data = await readFile(mp3);
           const info = await stat(mp3);
           if (info.size < 4096) throw new Error('MP3 output is too small');
           if (!(data.subarray(0, 3).toString('ascii') === 'ID3' || (data[0] === 0xff && (data[1] & 0xe0) === 0xe0))) {
             throw new Error('Invalid MP3 header');
           }
-          const cues = JSON.parse(await readFile(subtitles, 'utf8'));
+          const cues = JSON.parse(await readFile(mp3 + '.json', 'utf8'));
           if (!Array.isArray(cues) || cues.length === 0) throw new Error('No subtitle cues');
           console.log(`Verified MP3: ${info.size} bytes; word cues: ${cues.length}`);
           NODE
-      - name: Commit pinned dependency, narration and subtitles
+      - name: Commit generated narration and subtitles
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json public/audio/narration
-          git commit -m "Integrate Edge TTS Indonesian narration" || echo "No changes to commit"
+          git add public/audio/narration
+          git commit -m "Generate Indonesian Edge TTS narration" || echo "No changes to commit"
           git push
