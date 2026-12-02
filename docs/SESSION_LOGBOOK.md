@@ -199,3 +199,17 @@ When user says 'lihat logbook dan graphify':
 - Latest render CI run #115 (`46884409709`) completed successfully. All substantive steps passed: Gemini generator syntax check, Edge narration generation and validation, audio checks, typecheck, visual smoke tests, MP4 render and artifact upload.
 - Scope of that CI result: it verifies the default Edge production workflow and Gemini source syntax. It does not establish that the Gemini API was called in that run.
 - Remaining: confirm the exact audition voice if it should be tracked as the preferred candidate; WhisperX Indonesian alignment and Gemini subtitle generation remain pending and are not implemented.
+
+
+## Director + production audio integration — 2026-12-02
+
+- User explicitly instructed that Gemini TTS should become the current production voice path while remaining separate from the Edge test/comparison path. Earlier Gemini listening feedback was positive, but the exact audition voice ID was not recorded. Production workflow therefore uses the generator's provisional Algieba default; this is documented as provisional rather than a confirmed user voice selection.
+- Created branch `integration/director-audio-production`; main has not been modified by this batch.
+- Updated `.github/workflows/render.yml` to call Gemini directly with `GEMINI_API_KEY`, model `gemini-3.8-flash-tts`, and optional repository variable `GEMINI_TTS_VOICE`. The production path has no silent Edge fallback.
+- Updated `src/Root.tsx` so Main consumes `audio/narration/main-id.gemini.wav`. Edge generator remains available for isolated comparison.
+- Added `scripts/master-audio.mjs`: two-pass FFmpeg 7.x EBU R128 loudnorm, AAC 48 kHz output, fresh final measurement, integrated loudness tolerance and true-peak safety gate.
+- Updated render workflow to install FFmpeg 7.1, render pre-master MP4, master it, and upload both pre-master and mastered artifacts. Canonical `remotion-video` now refers to the mastered MP4.
+- Added `docs/AUDIO_MASTERING.md`, documenting Lemo's own mastering method, FFmpeg native loudnorm, target values and limits. No extra npm/Python dependency added.
+- Added `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`, adapting Lemo's treatment-first, story/shot/cue planning, camera, rhythm, sound and review methodology to Remotion's frame timeline.
+- Updated README and TTS documentation to make current decisions clear and avoid the previous stale statement that there is no production TTS provider.
+- Still pending: verify branch Actions workflow; validate actual Gemini API response on the production workflow; confirm preferred voice ID; implement WhisperX Indonesian forced alignment and SRT/subtitle display; add voice-aware ducking; perform final listening and visual review. Do not claim production audio or mastering has passed until Actions artifacts and measurements are inspected.
