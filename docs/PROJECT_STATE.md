@@ -11,7 +11,8 @@
 > - Mastering target: -14 LUFS-I; processing true-peak target -1.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
 > - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
 > - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
-> - WhisperX Indonesian forced alignment, subtitle generation/integration, voice-aware music ducking, final human listening and a successful CI run on this branch remain pending. Do not claim those tasks are complete.
+> - WhisperX Indonesian forced alignment is prepared as an isolated manual workflow (`.github/workflows/whisperx-align.yml`) using WhisperX 3.8.6 and the Apache-2.0 Indonesian Wav2Vec2 model. Its first execution, subtitle quality review, subtitle burn-in and voice-aware ducking remain pending. See `docs/WHISPERX_INTEGRATION.md`.
+> - Branch CI run `46888741694` on commit `cec24f2492bc731f70b4422eb0a703d0088d1d47` completed successfully. FFmpeg 7.0.2 was used. The mastered MP4 measured -14.12 LUFS-I, -1.46 dBTP and 2.30 LU LRA; it passed the configured -14 LUFS ±0.8 tolerance and -1.0 dBTP safety gate. This is a technical measurement, not subjective listening approval.
 > - No production voice was silently changed: Gemini becomes the current render path per the user's explicit decision; Edge source and generator remain preserved.
 >
 
