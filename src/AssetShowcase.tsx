@@ -1,4 +1,5 @@
 import React from "react";
+import {Audio} from "@remotion/media";
 import {
   AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
@@ -136,6 +137,21 @@ const Finale: React.FC = () => {
   </AbsoluteFill>;
 };
 
+const AudioBed: React.FC = () => {
+  const frame = useCurrentFrame();
+  const musicVolume = interpolate(frame, [0, 36, 660, 719], [0, 0.2, 0.2, 0], clamp);
+  return (
+    <>
+      <Audio name="Background music - Spacy Loop (CC0)" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={720} loop volume={musicVolume}/>
+      <Audio name="SFX - intro click" src={staticFile("audio/sfx/click.ogg")} from={30} volume={0.38}/>
+      <Audio name="SFX - icon reveal" src={staticFile("audio/sfx/glass-chime.ogg")} from={165} volume={0.42}/>
+      <Audio name="SFX - device open" src={staticFile("audio/sfx/open.ogg")} from={315} volume={0.38}/>
+      <Audio name="SFX - character entrance" src={staticFile("audio/sfx/drop.ogg")} from={465} volume={0.38}/>
+      <Audio name="SFX - finale confirmation" src={staticFile("audio/sfx/confirm.ogg")} from={615} volume={0.44}/>
+    </>
+  );
+};
+
 export const AssetShowcase: React.FC = () => (
   <AbsoluteFill>
     <Sequence from={0} durationInFrames={150}><Intro/></Sequence>
@@ -143,5 +159,6 @@ export const AssetShowcase: React.FC = () => (
     <Sequence from={300} durationInFrames={150}><IllustrationScene/></Sequence>
     <Sequence from={450} durationInFrames={150}><CharacterScene/></Sequence>
     <Sequence from={600} durationInFrames={120}><Finale/></Sequence>
+    <AudioBed/>
   </AbsoluteFill>
 );
