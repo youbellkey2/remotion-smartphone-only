@@ -88,3 +88,44 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - Alternative track Peaceful Days is included but not mixed in the demo.
 - Audio provenance and usage notes: `docs/AUDIO_ASSET_INVENTORY.md`.
 - Technical render and decoding validation is pending. A successful render verifies pipeline integration, not subjective audio quality or immunity from Content ID claims.
+
+
+## Current verified state — 2026-12-02 (supersedes older pending-status notes)
+
+### Visual system
+- Current `Main`: `AssetShowcase`, 720 frames / 24 seconds / 1080x1920 / 30 FPS.
+- `src/opus-motion` contains four selectively copied Opus components: `mask-rise-title`, `number-counter`, `line-draw-on`, `sms-thread`. Their integration passed; `OpusProof` remains available.
+- `ManualProof` remains available as a separate 15-second custom motion composition.
+- Lucide React `0.468.0` is installed. One Open Peeps SVG is committed at `public/assets/open-peeps.svg`.
+- unDraw is NOT integrated; only the manual download instructions/slot at `public/assets/undraw/README.md` exist.
+- Inventory: `docs/ASSET_INVENTORY.md`.
+
+### Audio system
+- `@remotion/media@4.0.532` is installed, aligned with Remotion 4.0.532.
+- Seven local OGG assets are committed: five SFX under `public/audio/sfx`, two music tracks under `public/audio/music`.
+- Main showcase uses Spacy Loop as the looping background bed and five timed SFX cues. Peaceful Days is bundled as an alternative, not played simultaneously.
+- Source, creator, per-track CC0 evidence, local paths and mix settings: `docs/AUDIO_ASSET_INVENTORY.md`. Do not generalize the music repository's license to all files; only selected tracks are recorded as CC0.
+
+### Latest verified render
+- The FFmpeg PATH check was removed because the hosted runner did not provide system `ffmpeg` / `ffprobe`. The render workflow validates local OGG signatures/sizes with Node before running Remotion.
+- Latest run `46863758645`, commit `5504888b06f348076d818f625ce0e54b10c1cbe6`, completed successfully. Job `143399562826`: dependency install, seven-file OGG check, TypeScript typecheck, MP4 render and artifact upload all succeeded.
+- Artifact `remotion-video`, ID `15595286206`, ZIP size 2,973,872 bytes; expires 2026-12-09 at time of verification.
+- This confirms technical render/export only. Subjective audio quality/listening QA remains pending; no Content ID guarantee is possible.
+
+### Graphify
+- Present: `.agents/skills/graphify/SKILL.md`, `.github/workflows/graphify.yml`, `docs/GRAPHIFY_SETUP.md`.
+- The workflow registers the project-scoped Codex skill in a temporary runner; it does not execute graph extraction.
+- Generated `graphify-out/graph.json`, `graphify-out/graph.html`, and `graphify-out/GRAPH_REPORT.md` are NOT present yet. A README/status note in `graphify-out/` is not a generated graph.
+- Latest verified skill-registration run: `46854607138`. Do not confuse successful skill setup with graph generation.
+- To generate the actual graph, run the official Graphify skill from Codex or another supported coding-agent environment in the repository, then inspect all three outputs.
+
+### Current priorities
+1. User listens to artifact `15595286206` and evaluates music/SFX balance; adjust and rerender if needed.
+2. Generate and inspect Graphify outputs from a supported agent runtime.
+3. Keep unDraw manual/optional.
+4. Discuss Indonesian TTS only after audio integration is accepted, following the user's requested sequence.
+
+### Operating rules
+- Preserve the smartphone-first workflow and working render pipeline.
+- Report verified facts separately from pending QA. CI render success is not subjective quality assurance.
+- Do not claim Graphify has generated a graph until graph.json, graph.html and GRAPH_REPORT.md exist and have been checked.
