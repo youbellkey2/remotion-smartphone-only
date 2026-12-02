@@ -11,7 +11,7 @@
 > - Mastering target: -14 LUFS-I; processing true-peak target -2.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
 > - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
 > - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
-> - WhisperX 3.8.6 is now part of the normal production render workflow. Every render generates word timings and SRT, writes a generated Remotion timing module, burns styled captions into Main, and uses merged speech intervals for voice-aware music ducking.
+> - WhisperX 3.8.6 is part of the normal production render workflow. Every render generates word timings and SRT, writes a generated Remotion timing module, burns captions into Main, and uses merged speech intervals for voice-aware music ducking. Current caption visuals are still phrase-level (single text card with fade/lift); word-level timings are not yet used for per-word animation. Subtitle style research is documented in `docs/SUBTITLE_STYLE_RESEARCH.md`; no candidate package was installed.
 > - Alignment validation: 85/85 words (100% coverage), 15 caption groups. The opening product name “Remotion Smartphone Only” remains together.
 > - Music ducking uses the same speech timeline for both music beds: 7-frame attack lead, 18-frame release, music reduced to 42% of its base level during speech; existing SFX ducking remains active.
 > - Gemini narration duration is 48.98 seconds. Main is 1,485 frames / 49.5 seconds with a 4-second closing card and extended music bed. Ten visual smoke frames include the first subtitle and closing card.
@@ -26,6 +26,13 @@ Last updated: 2026-12-02 (session verification)
 Repository: https://github.com/youbellkey2/remotion-smartphone-only
 Owner: Youbellkey2
 Primary workflow: GitHub mobile app + ChatGPT on Android; GitHub Actions performs rendering.
+
+## Latest subtitle checkpoint — 2026-12-02
+- User feedback: overall video is reasonably good; subtitle visual quality is the main remaining concern before AI Director Intelligence work.
+- Research completed for Capite, pycaps, remotion-captions-themes and ai-video-captions. See `docs/SUBTITLE_STYLE_RESEARCH.md` for architecture, license declarations, risks and next steps.
+- Security blocker: inspected `vshukla7/remotion-captions-themes/src/index.ts` contains obfuscated remote-fetch + `new Function` execution behavior. Do not install/import/execute it.
+- Recommended direction: build a native Remotion word-level caption renderer driven by existing WhisperX timings. Keep Gemini, WhisperX, audio ducking, mastering and production voice unchanged.
+- No subtitle dependency or source code was added in this research stage.
 
 ## Purpose
 Create high-quality vertical motion-graphic videos using Remotion, managed as much as possible from a smartphone. Priorities: visual storytelling, kinetic typography, illustrations, smartphone/device mockups, smooth animation, natural Indonesian narration/TTS and good audio.
