@@ -57,6 +57,17 @@ jobs:
           console.log(`PASS narration: ${info.size} bytes; ${cues.length} word timings; SRT captions valid`);
           NODE
 
+      - name: Upload generated Edge TTS assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: edge-tts-narration
+          path: |
+            public/audio/narration/main-id.mp3
+            public/audio/narration/main-id.mp3.json
+            public/audio/narration/main-id.srt
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Check local audio asset files
         run: |
           node --input-type=module <<'NODE'
