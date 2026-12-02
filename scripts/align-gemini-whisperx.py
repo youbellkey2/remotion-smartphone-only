@@ -17,7 +17,7 @@ def srt_timestamp(seconds: float) -> str:
     return f"{hours:02}:{minutes:02}:{seconds_part:02},{milliseconds:03}"
 
 
-def make_caption_groups(words, max_chars=42, max_words=7, max_duration=4.2, min_hold=1.8):
+def make_caption_groups(words, max_chars=48, max_words=7, max_duration=4.2, min_hold=1.8):
     groups = []
     current = []
 
