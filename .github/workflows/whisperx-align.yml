@@ -93,5 +93,6 @@ jobs:
           path: |
             out/whisperx/main-id.gemini.words.json
             out/whisperx/main-id.gemini.srt
+            out/whisperx/whisperx-timings.ts
           if-no-files-found: error
           retention-days: 7
