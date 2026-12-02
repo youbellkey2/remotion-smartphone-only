@@ -1,6 +1,8 @@
 import React from "react";
 import {Audio} from "@remotion/media";
 import {AssetShowcase} from "./AssetShowcase";
+import {CaptionTrack} from "./CaptionTrack";
+import {getVoiceDuckFactor} from "./audio-ducking";
 import {lineDrawOn, maskRiseTitle, numberCounter, smsThread} from "./opus-motion";
 
 import {
@@ -255,15 +257,16 @@ const OpusAudioBed: React.FC = () => {
   const frame = useCurrentFrame();
   const musicBase = interpolate(frame, [0, 24, 741, 764], [0, 0.22, 0.22, 0], clamp);
   const cues = [25, 150, 315, 450, 620];
-  const duck = cues.reduce((level, at) => Math.min(level, interpolate(
+  const sfxDuck = cues.reduce((level, at) => Math.min(level, interpolate(
     frame,
     [at - 5, at, at + 8, at + 24],
     [1, 0.42, 0.42, 1],
     clamp,
   )), 1);
+  const voiceDuck = getVoiceDuckFactor(frame, 720);
   return (
     <>
-      <Audio name="Opus music bed" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={765} loop volume={musicBase * duck}/>
+      <Audio name="Opus music bed" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={765} loop volume={musicBase * sfxDuck * voiceDuck}/>
       <Audio name="Opus chapter cue" src={staticFile("audio/sfx/click.ogg")} from={25} volume={0.32}/>
       <Audio name="Opus diagram cue" src={staticFile("audio/sfx/glass-chime.ogg")} from={150} volume={0.34}/>
       <Audio name="Opus counter cue" src={staticFile("audio/sfx/open.ogg")} from={315} volume={0.30}/>
@@ -315,6 +318,7 @@ const MainShowcase: React.FC = () => (
       src={staticFile("audio/narration/main-id.gemini.wav")}
       volume={0.95}
     />
+    <CaptionTrack/>
   </AbsoluteFill>
 );
 
