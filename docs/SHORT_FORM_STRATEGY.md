@@ -50,7 +50,7 @@ Compare videos within the same channel and content category. A single metric can
 
 ## Production implication for this project
 
-- Default 45.5-second demo is a production-system proof, not an optimized monetization asset.
+- Default 49.5-second demo is a production-system proof, not an optimized monetization asset.
 - Do not force every topic into 45 seconds. Select length based on the story and the platform's current program rules.
 - For TikTok Creator Rewards, a separate >60-second format may be needed where the account and region are eligible.
 - Build each episode from its own research, treatment, narrative angle, shots and sound cue map.
