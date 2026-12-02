@@ -267,3 +267,14 @@ When user says 'lihat logbook dan graphify':
 - Decision: keep Gemini TTS, WhisperX 3.8.6, current audio pipeline and mastering. Next implementation should use a native Remotion component driven by existing word timings; no second ASR or caption-burn pipeline.
 - No package installed, no source copied, no production code changed, and no Main composition changed during this research.
 - Next session must first recheck checkpoint/docs, branch/head, PR #1, latest CI and generated timing contract; then design isolated subtitle proof styles and obtain user approval before replacing Main captions.
+
+
+## Subtitle visual proof implementation — 2026-12-02
+
+- User approved an isolated implementation phase and clarified that visual style should take inspiration from the templates reviewed in Capite, pycaps, remotion-captions-themes and ai-video-captions. Timing precision, animation behavior, colors and typography may be adapted to the project rather than copied literally.
+- Created branch `integration/subtitle-visual-proof` from `integration/director-audio-production`. PR #1 remains unchanged and no changes are directed to `main`.
+- Extended the WhisperX TypeScript serializer with `wordTimings`: original word text, frame-based start/end, phrase group index and optional alignment score. Existing phrase cues, speech segments, JSON and SRT outputs are preserved.
+- Added a native Remotion-only proof component with four directions: Clean Kinetic, Karaoke Sweep, Pop Focus and Editorial Minimal. Each direction reads the same word timing array.
+- Registered four isolated proof compositions and included them in the visual smoke test. Production Main continues to use the existing `CaptionTrack`; no production subtitle replacement has occurred.
+- No package was installed. Gemini TTS, voice choice, WhisperX model/forced-alignment method, audio ducking, FFmpeg mastering and Main's duration/composition were not changed.
+- Validation still pending: GitHub Actions typecheck, four proof-frame renders and artifact inspection at smartphone scale. The four styles are prototypes only; user approval is required before any production style is selected.
