@@ -255,3 +255,15 @@ When user says 'lihat logbook dan graphify':
 - Final audio: -14.52 LUFS-I, -1.96 dBTP, LRA 3.10 LU; final AAC true-peak and integrated-loudness gates passed.
 - Mastered artifact `15610977703`, pre-master `15611601346`, WhisperX subtitles `15611245995`, Gemini WAV `15610592157`, visual frames `15611555848`.
 - Remaining: listen to the complete mastered video on phone speakers, inspect all subtitle transitions/safe areas at full speed, confirm Gemini voice ID (Algieba remains provisional), and wait for user approval before merging the draft PR.
+
+
+## Subtitle style research and security review — 2026-12-02
+- User feedback: video quality is reasonably good; subtitle visual quality remains the critical item before starting AI Director Intelligence.
+- Reviewed four repositories: Capite, pycaps, remotion-captions-themes and ai-video-captions. Full assessment and safe integration plan: `docs/SUBTITLE_STYLE_RESEARCH.md`.
+- Important security finding: `vshukla7/remotion-captions-themes/src/index.ts` contains obfuscated code that contacts an external Ethereum explorer and RPC, retrieves transaction input and executes it with `new Function`. Despite declared MIT license and Remotion-native API, it is not safe to install/import/execute. React peer range also declares React 18 while this project uses React 19.
+- pycaps is MIT but explicitly Alpha and introduces Python/Playwright/Chromium/FFmpeg and optional transcription stack; reference only.
+- Capite and ai-video-captions are MIT standalone full-stack apps that duplicate transcription and FFmpeg/ASS rendering; use style/configuration concepts only, do not integrate their apps.
+- Current `src/CaptionTrack.tsx` renders phrase-level cue text in a single dark card with fade/lift. Word-level WhisperX output exists but is not yet used for individual word animation.
+- Decision: keep Gemini TTS, WhisperX 3.8.6, current audio pipeline and mastering. Next implementation should use a native Remotion component driven by existing word timings; no second ASR or caption-burn pipeline.
+- No package installed, no source copied, no production code changed, and no Main composition changed during this research.
+- Next session must first recheck checkpoint/docs, branch/head, PR #1, latest CI and generated timing contract; then design isolated subtitle proof styles and obtain user approval before replacing Main captions.
