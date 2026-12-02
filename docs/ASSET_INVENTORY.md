@@ -13,3 +13,9 @@ Do not mirror or redistribute complete third-party asset libraries.
 - `Main` now runs 45.5 seconds (1,365 frames at 30 FPS), combining the 24-second asset showcase and 21.5-second Opus sequence.
 - The Opus line-draw proof now uses an input → composition → render diagram and grouped highlights; the counter label/hierarchy has been revised.
 - unDraw remains pending. Only the official individually downloaded SVG can be represented as unDraw; the current original vector illustration is still a placeholder.
+
+
+## Final visual status — 2026-12-02
+- Four Opus Motion components are used in the combined Main composition; the standalone OpusProof remains available for isolated testing.
+- The line-draw scene has explicit INPUT / KOMPOSISI / OUTPUT labels and a shortened caption to avoid clipping. Automated still coverage includes the final counter value and SMS mockup.
+- The phone illustration in the showcase remains original project vector artwork and is explicitly labelled as a placeholder. The official unDraw SVG has not been downloaded or integrated yet; add the individually selected SVG manually to `public/assets/undraw/`.
