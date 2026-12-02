@@ -63,3 +63,13 @@ When user says 'lihat logbook dan graphify':
 - Added `docs/ASSET_INVENTORY.md` and `public/assets/undraw/README.md`.
 - unDraw asset is NOT yet included. Its license restricts automated/non-automated scraping, bulk download, mirroring, and redistribution. The repository guide asks for one individual SVG to be downloaded manually from the official page and placed in `public/assets/undraw/smartphone.svg`. Current device scene is original artwork, not unDraw.
 - Render run 46859059620 later failed because its checkout preceded the Open Peeps SVG asset commit, causing a 404. The subsequent latest run 46859179107 includes the committed asset; TypeScript check passed and MP4 rendering was in progress at last verification. Verify the final result and artifact.
+
+
+## CC0 audio library integration — 2026-12-02
+- Selected `hipdiscovery/Free-Sound-Effects` for UI SFX. Its README and SOURCES document 100 unchanged OGG files from Kenney Interface Sounds, CC0-1.0 with per-source license evidence. Five local SFX were selected: click_001, glass_004, open_001, drop_002, confirmation_001.
+- Selected `S3M1TR4SH/asset-library` for music. Its `LICENSES.md` lists selected human-made CC0 tracks from OpenGameArt. Two tracks copied: Spacy Loop (ElectronicFreaker; 17-second seamless loop) and Peaceful Days (Juhani Junkala; calm loop). Kenney music jingles are short stingers, not background loops, so they were not used as the bed.
+- Added `@remotion/media@4.0.532`; all audio is local under `public/audio`.
+- Added a looped Spacy Loop music bed with 36-frame fade-in and 60-frame fade-out, target volume 0.20. Five SFX cues are synchronized with scene transitions at frames 30, 165, 315, 465, and 615, with volumes 0.38–0.44.
+- Audio integration workflow 46862791776 succeeded: all seven OGG files downloaded, OggS container and minimum-size checks passed, TypeScript typecheck passed, and files plus package-lock were committed.
+- Added `docs/AUDIO_ASSET_INVENTORY.md` with exact source URLs, creators, license declarations, file mapping and mixing values.
+- Remaining verification: full render with audio, actual codec decode/metadata check and listening QA. CC0 licenses do not prevent automated Content ID matches, and no technical workflow can guarantee platform claim-free status.
