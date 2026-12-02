@@ -199,3 +199,71 @@ When user says 'lihat logbook dan graphify':
 - Latest render CI run #115 (`46884409709`) completed successfully. All substantive steps passed: Gemini generator syntax check, Edge narration generation and validation, audio checks, typecheck, visual smoke tests, MP4 render and artifact upload.
 - Scope of that CI result: it verifies the default Edge production workflow and Gemini source syntax. It does not establish that the Gemini API was called in that run.
 - Remaining: confirm the exact audition voice if it should be tracked as the preferred candidate; WhisperX Indonesian alignment and Gemini subtitle generation remain pending and are not implemented.
+
+
+## Director + production audio integration — 2026-12-02
+
+- User explicitly instructed that Gemini TTS should become the current production voice path while remaining separate from the Edge test/comparison path. Earlier Gemini listening feedback was positive, but the exact audition voice ID was not recorded. Production workflow therefore uses the generator's provisional Algieba default; this is documented as provisional rather than a confirmed user voice selection.
+- Created branch `integration/director-audio-production`; main has not been modified by this batch.
+- Updated `.github/workflows/render.yml` to call Gemini directly with `GEMINI_API_KEY`, model `gemini-3.8-flash-tts`, and optional repository variable `GEMINI_TTS_VOICE`. The production path has no silent Edge fallback.
+- Updated `src/Root.tsx` so Main consumes `audio/narration/main-id.gemini.wav`. Edge generator remains available for isolated comparison.
+- Added `scripts/master-audio.mjs`: two-pass FFmpeg 7.x EBU R128 loudnorm, AAC 48 kHz output, fresh final measurement, integrated loudness tolerance and true-peak safety gate.
+- Updated render workflow to install FFmpeg 7.1, render pre-master MP4, master it, and upload both pre-master and mastered artifacts. Canonical `remotion-video` now refers to the mastered MP4.
+- Added `docs/AUDIO_MASTERING.md`, documenting Lemo's own mastering method, FFmpeg native loudnorm, target values and limits. No extra npm/Python dependency added.
+- Added `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`, adapting Lemo's treatment-first, story/shot/cue planning, camera, rhythm, sound and review methodology to Remotion's frame timeline.
+- Updated README and TTS documentation to make current decisions clear and avoid the previous stale statement that there is no production TTS provider.
+- Still pending: verify branch Actions workflow; validate actual Gemini API response on the production workflow; confirm preferred voice ID; implement WhisperX Indonesian forced alignment and SRT/subtitle display; add voice-aware ducking; perform final listening and visual review. Do not claim production audio or mastering has passed until Actions artifacts and measurements are inspected.
+
+
+## Gemini production + mastering CI verification — 2026-12-02
+
+- The production render workflow was tested on PR branch commit `cec24f2492bc731f70b4422eb0a703d0088d1d47`.
+- GitHub Actions run `46888741694` completed successfully. Gemini Flash TTS API generation and WAV validation passed; artifact `gemini-production-narration` ID `15607997353` (1,782,018 bytes).
+- Eight-frame visual smoke tests passed; artifact `visual-smoke-frames` ID `15606113888`.
+- Remotion rendered the unmastered MP4 successfully.
+- FFmpeg 7.0.2-static was installed through `FedericoCarboni/setup-ffmpeg@v3`. The earlier AnimMouse FFmpeg action failed because the downloaded payload was not a valid XZ archive; it was replaced and the new setup passed.
+- Two-pass EBU R128 mastering succeeded. Measured input was -13.67 LUFS-I, +0.26 dBTP, LRA 2.70 LU. Final encoded MP4 measured -14.12 LUFS-I, -1.46 dBTP, LRA 2.30 LU. It passed the -14 LUFS ±0.8 tolerance and final true-peak <= -1.0 dBTP gate.
+- Mastered artifact `remotion-video` ID `15607627932` (5,363,835 bytes); pre-master artifact `remotion-video-pre-master` ID `15606548405` (5,782,738 bytes). Both are temporary GitHub artifacts and expire after seven days.
+- Content correction: narration source line now identifies Gemini TTS rather than the historical Edge TTS provider.
+- Prepared isolated WhisperX Stage D workflow using WhisperX 3.8.6 (BSD-2-Clause) and Indonesian alignment model `cahya/wav2vec2-large-xlsr-indonesian` (Apache-2.0). The first alignment run has not yet been executed. Subtitle burn-in and voice-aware ducking remain pending.
+- Human listening of the mastered video and visual review remain mandatory; CI metrics alone do not establish subjective quality.
+
+
+## Director, Gemini, mastering and WhisperX checkpoint — 2026-12-02
+
+- Integration remains isolated on branch `integration/director-audio-production`; main has not been changed. Draft PR: https://github.com/youbellkey2/remotion-smartphone-only/pull/1.
+- Production render run `46891868882`, commit `f338dd84ff1594a64db511de14cf56793b3493cd`, completed successfully. Gemini TTS API generation, WAV validation, TypeScript, Python syntax check, nine visual smoke frames, Remotion render, FFmpeg mastering and artifact uploads passed.
+- Main composition is now 1,485 frames / 49.5 seconds. Gemini narration measured 48.98 seconds, so a four-second closing card and extended music bed were added to prevent narration cut-off. Visual smoke test includes frame 1425 for the closing card.
+- Final mastered video measured -14.54 LUFS-I, -1.78 dBTP, LRA 3.00 LU. It passed the -14 LUFS ±0.8 tolerance and <= -1.0 dBTP final safety gate. Processing target is -2.5 dBTP, selected after two earlier settings failed different final-file gates.
+- Mastered artifact `remotion-video` ID `15610195743`; pre-master artifact `remotion-video-pre-master` ID `15609631374`; Gemini narration artifact ID `15611055113`. All expire after seven days.
+- WhisperX run `46891868869` passed on CPU using WhisperX 3.8.6 and Indonesian model `cahya/wav2vec2-large-xlsr-indonesian`. It aligned 85/85 words (100%) and generated 15 SRT groups. Artifact ID `15610765620`.
+- The first SRT grouping split “Remotion Smartphone Only”; max caption width was raised to 48 characters and the latest artifact keeps the full name together.
+- WhisperX output is still an artifact, not yet integrated into Main. Subtitle burn-in, voice-aware ducking, full-speed listening review and visual review remain pending.
+- Gemini voice default remains provisionally Algieba; the exact voice used in the earlier positive listening test was not recorded. Do not treat Algieba as a confirmed user selection.
+- Keep Edge TTS code preserved as a separate comparison provider. Production render continues to invoke Gemini directly without silent fallback.
+
+
+## Integrated WhisperX captions and speech-aware ducking — 2026-12-02
+
+- Production render workflow now runs WhisperX 3.8.6 after Gemini TTS generation and before TypeScript/render steps. CPU-only PyTorch and Indonesian alignment-model caches are configured.
+- The alignment script now emits SRT, word-level JSON and a generated TypeScript module containing frame-based caption cues and merged speech activity intervals.
+- Remotion Main burns styled subtitles from those cues. Caption track uses a dark translucent lower-safe-area panel, 38 px text, fade transitions and 48-character grouping.
+- Speech intervals drive music ducking in both AssetShowcase and Opus music beds. Music drops to 42% of base level, with 7-frame attack lead and 18-frame release. Existing SFX ducking remains active.
+- Main duration remains 1,485 frames / 49.5 seconds, covering the 48.98-second Gemini narration with a closing card and extended music bed.
+- Integrated CI run `46893499186`, commit `1d4877dd01b4f1dc588a4654ca56094f3371c4f0`, completed successfully: Gemini TTS, WhisperX 85/85 words (100%), 15 SRT groups, TypeScript, ten visual smoke frames, Remotion render and FFmpeg mastering all passed.
+- Visual smoke artifact was inspected: opening subtitle is readable and does not obscure the main visual; the closing card remains legible with the final caption at the lower safe area.
+- Final audio: -14.52 LUFS-I, -1.96 dBTP, LRA 3.10 LU; final AAC true-peak and integrated-loudness gates passed.
+- Mastered artifact `15610977703`, pre-master `15611601346`, WhisperX subtitles `15611245995`, Gemini WAV `15610592157`, visual frames `15611555848`.
+- Remaining: listen to the complete mastered video on phone speakers, inspect all subtitle transitions/safe areas at full speed, confirm Gemini voice ID (Algieba remains provisional), and wait for user approval before merging the draft PR.
+
+
+## Subtitle style research and security review — 2026-12-02
+- User feedback: video quality is reasonably good; subtitle visual quality remains the critical item before starting AI Director Intelligence.
+- Reviewed four repositories: Capite, pycaps, remotion-captions-themes and ai-video-captions. Full assessment and safe integration plan: `docs/SUBTITLE_STYLE_RESEARCH.md`.
+- Important security finding: `vshukla7/remotion-captions-themes/src/index.ts` contains obfuscated code that contacts an external Ethereum explorer and RPC, retrieves transaction input and executes it with `new Function`. Despite declared MIT license and Remotion-native API, it is not safe to install/import/execute. React peer range also declares React 18 while this project uses React 19.
+- pycaps is MIT but explicitly Alpha and introduces Python/Playwright/Chromium/FFmpeg and optional transcription stack; reference only.
+- Capite and ai-video-captions are MIT standalone full-stack apps that duplicate transcription and FFmpeg/ASS rendering; use style/configuration concepts only, do not integrate their apps.
+- Current `src/CaptionTrack.tsx` renders phrase-level cue text in a single dark card with fade/lift. Word-level WhisperX output exists but is not yet used for individual word animation.
+- Decision: keep Gemini TTS, WhisperX 3.8.6, current audio pipeline and mastering. Next implementation should use a native Remotion component driven by existing word timings; no second ASR or caption-burn pipeline.
+- No package installed, no source copied, no production code changed, and no Main composition changed during this research.
+- Next session must first recheck checkpoint/docs, branch/head, PR #1, latest CI and generated timing contract; then design isolated subtitle proof styles and obtain user approval before replacing Main captions.

@@ -1,6 +1,8 @@
 import React from "react";
 import {Audio} from "@remotion/media";
 import {AssetShowcase} from "./AssetShowcase";
+import {CaptionTrack} from "./CaptionTrack";
+import {getVoiceDuckFactor} from "./audio-ducking";
 import {lineDrawOn, maskRiseTitle, numberCounter, smsThread} from "./opus-motion";
 
 import {
@@ -253,17 +255,18 @@ const OpusProofScene: React.FC = () => (
 
 const OpusAudioBed: React.FC = () => {
   const frame = useCurrentFrame();
-  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.22, 0.22, 0], clamp);
+  const musicBase = interpolate(frame, [0, 24, 741, 764], [0, 0.22, 0.22, 0], clamp);
   const cues = [25, 150, 315, 450, 620];
-  const duck = cues.reduce((level, at) => Math.min(level, interpolate(
+  const sfxDuck = cues.reduce((level, at) => Math.min(level, interpolate(
     frame,
     [at - 5, at, at + 8, at + 24],
     [1, 0.42, 0.42, 1],
     clamp,
   )), 1);
+  const voiceDuck = getVoiceDuckFactor(frame, 720);
   return (
     <>
-      <Audio name="Opus music bed" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={645} loop volume={musicBase * duck}/>
+      <Audio name="Opus music bed" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={765} loop volume={musicBase * sfxDuck * voiceDuck}/>
       <Audio name="Opus chapter cue" src={staticFile("audio/sfx/click.ogg")} from={25} volume={0.32}/>
       <Audio name="Opus diagram cue" src={staticFile("audio/sfx/glass-chime.ogg")} from={150} volume={0.34}/>
       <Audio name="Opus counter cue" src={staticFile("audio/sfx/open.ogg")} from={315} volume={0.30}/>
@@ -273,27 +276,55 @@ const OpusAudioBed: React.FC = () => {
   );
 };
 
+const OutroScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const enter = spring({frame: frame - 4, fps: 30, config: {damping: 18, stiffness: 95}});
+  const opacity = interpolate(frame, [0, 10, 110, 120], [0, 1, 1, 0], clamp);
+  return (
+    <AbsoluteFill style={{background: C.bg, alignItems: "center", justifyContent: "center", fontFamily: "Arial, Helvetica, sans-serif"}}>
+      <Glow x={-100} y={300} size={800} color={C.blue} opacity={0.12}/>
+      <Glow x={600} y={900} size={700} color={C.cyan} opacity={0.10}/>
+      <div style={{opacity, transform: `translateY(${(1 - enter) * 48}px)`, textAlign: "center", padding: "0 70px"}}>
+        <Eyebrow>SELESAI DIPRODUKSI</Eyebrow>
+        <div style={{marginTop: 32, fontSize: 74, lineHeight: 1.1, fontWeight: 900, letterSpacing: -2, color: C.white}}>
+          Remotion<br/>Smartphone Only
+        </div>
+        <div style={{marginTop: 32, fontSize: 30, lineHeight: 1.45, color: C.muted}}>
+          Dari ide menjadi motion graphic.
+        </div>
+        <div style={{marginTop: 48, display: "inline-block", padding: "16px 28px", borderRadius: 999, background: "rgba(97,228,210,.12)", border: "1px solid rgba(97,228,210,.45)", color: C.cyan, fontSize: 22, fontWeight: 800, letterSpacing: 2}}>
+          IDE → VIDEO
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const MainShowcase: React.FC = () => (
   <AbsoluteFill>
     <Sequence from={0} durationInFrames={720}>
       <AssetShowcase/>
     </Sequence>
-    <Sequence from={720} durationInFrames={645}>
+    <Sequence from={720} durationInFrames={765}>
       <OpusProofScene/>
       <OpusAudioBed/>
     </Sequence>
-    {/* Indonesian Edge TTS narration is generated before every CI render. */}
+    <Sequence from={1365} durationInFrames={120}>
+      <OutroScene/>
+    </Sequence>
+    {/* Gemini is the current production voice; Edge remains an isolated test/fallback provider. */}
     <Audio
-      name="Indonesian narration - Edge TTS"
-      src={staticFile("audio/narration/main-id.mp3")}
+      name="Indonesian narration - Gemini TTS"
+      src={staticFile("audio/narration/main-id.gemini.wav")}
       volume={0.95}
     />
+    <CaptionTrack/>
   </AbsoluteFill>
 );
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="Main" component={MainShowcase} durationInFrames={1365} fps={30} width={1080} height={1920}/>
+    <Composition id="Main" component={MainShowcase} durationInFrames={1485} fps={30} width={1080} height={1920}/>
     <Composition id="OpusProof" component={OpusProofScene} durationInFrames={645} fps={30} width={1080} height={1920}/>
     <Composition id="ManualProof" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
   </>

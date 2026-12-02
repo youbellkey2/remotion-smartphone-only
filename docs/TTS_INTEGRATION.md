@@ -1,4 +1,43 @@
-# Edge TTS integration
+# TTS Integration — Gemini production, Edge test provider
+
+Last updated: 2026-12-02
+
+## Current authoritative decision
+
+- **Gemini 3.8 Flash TTS is the current production narration provider for this project and for ongoing production tests.**
+- Production render calls `npm run tts:generate:gemini` directly. It does not silently fall back to Edge.
+- Edge TTS remains preserved as a separate comparison/test provider and can still be invoked through `npm run tts:generate` (the dispatcher) or `TTS_PROVIDER=edge`.
+- The existing Gemini generator, API key handling, retry policy and SHA-256 cache are retained.
+- Current generator default voice is `Algieba`. The exact voice used in the earlier successful listening test was not recorded, so Algieba is a provisional workflow default, not a claim that the user explicitly selected it. Set repository variable `GEMINI_TTS_VOICE` only after confirming the preferred voice.
+- The production workflow requires GitHub Actions secret `GEMINI_API_KEY`. The secret value is never readable through the repository connector and must never be logged or committed.
+- Gemini output: `public/audio/narration/main-id.gemini.wav`, 24 kHz, mono, signed 16-bit PCM.
+- WhisperX 3.8.6 is the approved subtitle-alignment engine. The production render workflow regenerates alignment on every render; the same word timing drives burned-in captions and speech-aware music ducking. Integrated CI passed with 85/85 words aligned (100%) and 15 SRT groups. Full listening review remains pending.
+
+## Production render path
+
+1. Restore the Gemini WAV cache.
+2. Generate narration directly with Gemini Flash TTS.
+3. Validate RIFF/WAVE signature and nontrivial output size.
+4. Render Remotion Main using the Gemini WAV path.
+5. Master the complete audio mix after rendering using FFmpeg two-pass loudnorm.
+6. Upload the Gemini WAV, pre-master MP4 and mastered MP4 as separate artifacts.
+
+The production render workflow must not use the Edge dispatcher or Edge SRT as a substitute for Gemini audio. If Gemini fails, the workflow must fail visibly; this prevents an Edge fallback from being mistaken for a Gemini production render.
+
+## Gemini generator configuration
+
+- Script: `scripts/generate-gemini-narration.mjs`.
+- Model default: `gemini-3.8-flash-tts`.
+- Voice default: `Algieba` (provisional until exact audition voice is confirmed).
+- Optional environment overrides: `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `GEMINI_TTS_STYLE`.
+- API credential: `GEMINI_API_KEY` only.
+- Cache: `out/tts-cache/gemini`; cache key covers transcript, model, voice, style, format and generator version.
+- No additional runtime npm dependency is required.
+
+## Historical provider implementation record
+
+The sections below preserve the detailed implementation and validation record from before the production-path decision. The current authoritative decision above supersedes any older statements that Edge was the production provider.
+
 
 Last updated: 2026-12-02
 
