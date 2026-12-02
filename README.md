@@ -56,6 +56,7 @@ node scripts/master-audio.mjs out/video.mp4 out/video-mastered.mp4
 - [Short-form strategy and monetization readiness](docs/SHORT_FORM_STRATEGY.md)
 - [Treatment template](docs/TREATMENT_TEMPLATE.md)
 - [Audio mastering](docs/AUDIO_MASTERING.md)
+- [WhisperX Indonesian subtitle alignment](docs/WHISPERX_INTEGRATION.md)
 - [TTS integration](docs/TTS_INTEGRATION.md)
 - [Project state](docs/PROJECT_STATE.md)
 - [Session logbook](docs/SESSION_LOGBOOK.md)
