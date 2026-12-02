@@ -7,7 +7,7 @@
 > - Remotion 4 / React 19 / TypeScript; Main is 1080×1920, 30 FPS, 1,365 frames (45.5 seconds).
 > - Gemini 3.8 Flash TTS is now the intended production narration path. The render workflow invokes the Gemini generator directly and must fail if Gemini fails; Edge remains a separate test/comparison provider.
 > - Main reads `public/audio/narration/main-id.gemini.wav`. The generator's default voice is provisionally Algieba because the exact ID used in the earlier successful listening test was not recorded. Do not claim the user explicitly selected Algieba.
-> - The render workflow now provisions FFmpeg 7.1, renders an unmastered MP4, runs two-pass EBU R128 loudnorm, verifies the encoded output, and uploads `remotion-video` as the mastered artifact. A pre-master artifact is retained for A/B.
+> - The render workflow now provisions FFmpeg 7.x, renders an unmastered MP4, runs two-pass EBU R128 loudnorm, verifies the encoded output, and uploads `remotion-video` as the mastered artifact. A pre-master artifact is retained for A/B.
 > - Mastering target: -14 LUFS-I; processing true-peak target -1.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
 > - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
 > - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
