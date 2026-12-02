@@ -17,10 +17,23 @@ const cases = [
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
   {composition: "OpusProof", frame: 420, name: "opus-counter"},
   {composition: "OpusProof", frame: 520, name: "opus-sms"},
-  {composition: "CaptionCleanProof", frame: 40, name: "caption-clean"},
-  {composition: "CaptionKaraokeProof", frame: 40, name: "caption-karaoke"},
-  {composition: "CaptionPopProof", frame: 40, name: "caption-pop"},
-  {composition: "CaptionEditorialProof", frame: 40, name: "caption-editorial"},
+  ...await (async () => {
+    try {
+      const report = JSON.parse(await readFile("public/captions/main-id.gemini.words.json", "utf8"));
+      const firstWords = Array.isArray(report.words) ? report.words.slice(0, 3) : [];
+      const frames = firstWords.map((word) => Math.round(((word.start + word.end) / 2) * 30));
+      const proofFrames = frames.length ? frames : [40];
+      return ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
+        .flatMap((composition) => proofFrames.map((frame, index) => ({
+          composition,
+          frame,
+          name: `${composition.toLowerCase()}-${index + 1}`,
+        })));
+    } catch {
+      return ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
+        .map((composition) => ({composition, frame: 40, name: composition.toLowerCase()}));
+    }
+  })(),
 ];
 
 const hashes = new Set();
