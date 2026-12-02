@@ -62,4 +62,4 @@ When user says 'lihat logbook dan graphify':
 - Added one official Open Peeps SVG to `public/assets/open-peeps.svg`. Integration workflow 46859059622 passed dependency installation, SVG retrieval, and typecheck, then committed package-lock and the asset.
 - Added `docs/ASSET_INVENTORY.md` and `public/assets/undraw/README.md`.
 - unDraw asset is NOT yet included. Its license restricts automated/non-automated scraping, bulk download, mirroring, and redistribution. The repository guide asks for one individual SVG to be downloaded manually from the official page and placed in `public/assets/undraw/smartphone.svg`. Current device scene is original artwork, not unDraw.
-- Latest render run 46859059620 passed TypeScript check; MP4 rendering was still in progress at the time of this log entry. Check final run status and artifact before claiming render success.
+- Render run 46859059620 later failed because its checkout preceded the Open Peeps SVG asset commit, causing a 404. The subsequent latest run 46859179107 includes the committed asset; TypeScript check passed and MP4 rendering was in progress at last verification. Verify the final result and artifact.
