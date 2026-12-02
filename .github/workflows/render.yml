@@ -26,6 +26,20 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install FFmpeg for audio validation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Decode and inspect local audio assets
+        run: |
+          set -euo pipefail
+          find public/audio -type f -name '*.ogg' -print0 | while IFS= read -r -d '' file; do
+            echo "Validating: $file"
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
+            ffmpeg -v error -i "$file" -f null -
+          done
+
       - name: Type check
         run: npm run typecheck
 
