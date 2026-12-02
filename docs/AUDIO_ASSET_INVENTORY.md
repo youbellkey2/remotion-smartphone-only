@@ -45,3 +45,10 @@ Original source pages:
 - CC0 does not prevent a platform's automated Content ID matching. No repository can guarantee zero claims; retain this provenance record and the source pages.
 
 No AI-generated music has been added. No complete third-party collection has been mirrored.
+
+
+## Ducking update — 2026-12-02
+- Main music volume is now ducked to 42% of its normal bed level around each of the five one-shot SFX cues.
+- Each duck envelope begins 5 frames before its cue and recovers over 24 frames, using a clamped interpolation curve.
+- This is SFX-aware ducking only. Voice-over/TTS ducking is intentionally not implemented because narration is postponed.
+- The new envelope still requires a fresh render and listening QA; code-level volume curves do not prove perceptual balance.
