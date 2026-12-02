@@ -4,7 +4,7 @@ Last updated: 2026-12-02.
 
 ## Decision and status
 
-WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU-only forced-alignment run passed, and the production render workflow now runs alignment before Remotion rendering. Generated caption cues are burned into Main and speech intervals drive music ducking; the updated integrated pipeline is awaiting CI validation.
+WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU-only forced-alignment run passed, and the production render workflow now runs alignment before Remotion rendering. Generated caption cues are burned into Main and speech intervals drive music ducking. Integrated CI run 46893499186 passed.
 
 - WhisperX package: `3.8.6`, stable release, BSD-2-Clause.
 - Indonesian alignment model: `cahya/wav2vec2-large-xlsr-indonesian`, Apache-2.0.
