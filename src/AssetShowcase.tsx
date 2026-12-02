@@ -62,9 +62,9 @@ const LucideScene: React.FC = () => {
     <Header eyebrow="01 / ICON SYSTEM" title="Ikon yang bicara seragam." subtitle="Lucide memberi garis yang konsisten untuk tombol, menu, kamera, file, dan navigasi."/>
     <div style={{position:"absolute",top:650,left:90,right:90,display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:24}}>
       {[
-        [Camera,"Kamera",CYAN],[Smartphone,"Smartphone",BLUE],[FileText,"Dokumen",VIOLET],
-        [Play,"Putar",CYAN],[Download,"Unduh",BLUE],[CheckCircle2,"Selesai",VIOLET],
-      ].map(([Icon,label,color],i)=>{
+        {Icon:Camera,label:"Kamera",color:CYAN},{Icon:Smartphone,label:"Smartphone",color:BLUE},{Icon:FileText,label:"Dokumen",color:VIOLET},
+        {Icon:Play,label:"Putar",color:CYAN},{Icon:Download,label:"Unduh",color:BLUE},{Icon:CheckCircle2,label:"Selesai",color:VIOLET},
+      ].map(({Icon,label,color},i)=>{
         const p=spring({frame:f-i*7,fps:30,config:{damping:14}});
         return <div key={String(label)} style={{height:190,borderRadius:26,background:"rgba(255,255,255,.055)",border:"1px solid rgba(255,255,255,.12)",display:"flex",alignItems:"center",justifyContent:"center",gap:20,opacity:p,transform:`translateY(${(1-p)*55}px)`}}>
           <Icon size={58} color={String(color)} strokeWidth={1.8} />
@@ -129,7 +129,7 @@ const Finale: React.FC = () => {
     <div style={{position:"absolute",left:0,right:0,top:210,textAlign:"center",fontSize:20,letterSpacing:5,color:CYAN,fontWeight:800}}>ASSET TOOLKIT</div>
     <div style={{position:"absolute",top:300,left:80,right:80,textAlign:"center",fontSize:76,fontWeight:900,lineHeight:1.1}}>Bangun visual.<br/><span style={{color:CYAN}}>Gerakkan ceritanya.</span></div>
     <div style={{position:"absolute",top:760,left:120,right:120,display:"flex",justifyContent:"space-between",opacity:p,transform:`translateY(${(1-p)*50}px)`}}>
-      {[["MOTION","Opus Motion",Layers],["ICONS","Lucide",Camera],["PEOPLE","Open Peeps",Sparkles]].map(([a,b,I])=><div key={String(a)} style={{width:250,textAlign:"center"}}><I size={64} color={CYAN}/><div style={{fontSize:18,color:MUTED,letterSpacing:3,marginTop:25}}>{String(a)}</div><div style={{fontSize:26,fontWeight:800,marginTop:10}}>{String(b)}</div></div>)}
+      {[{a:"MOTION",b:"Opus Motion",Icon:Layers},{a:"ICONS",b:"Lucide",Icon:Camera},{a:"PEOPLE",b:"Open Peeps",Icon:Sparkles}].map(({a,b,Icon})=><div key={a} style={{width:250,textAlign:"center"}}><Icon size={64} color={CYAN}/><div style={{fontSize:18,color:MUTED,letterSpacing:3,marginTop:25}}>{a}</div><div style={{fontSize:26,fontWeight:800,marginTop:10}}>{b}</div></div>)}
     </div>
     <div style={{position:"absolute",bottom:220,left:100,right:100,textAlign:"center",fontSize:24,color:MUTED}}>Gunakan aset seperlunya. Jaga lisensi. Utamakan cerita.</div>
     <div style={{position:"absolute",bottom:120,left:0,right:0,display:"flex",justifyContent:"center",alignItems:"center",gap:16,color:CYAN,fontSize:21,fontWeight:800}}><WandSparkles size={30}/> REMOTION SMARTPHONE ONLY <ArrowRight size={28}/></div>
