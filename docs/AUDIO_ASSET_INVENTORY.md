@@ -52,3 +52,10 @@ No AI-generated music has been added. No complete third-party collection has bee
 - Each duck envelope begins 5 frames before its cue and recovers over 24 frames, using a clamped interpolation curve.
 - This is SFX-aware ducking only. Voice-over/TTS ducking is intentionally not implemented because narration is postponed.
 - The new envelope still requires a fresh render and listening QA; code-level volume curves do not prove perceptual balance.
+
+
+## Full Main soundtrack — 2026-12-02
+- Main now continues the Spacy Loop bed through the appended Opus sequence, not just the original asset showcase.
+- The Opus section adds five one-shot SFX cues and ducks its music bed to 42% around each cue. The original showcase has the same ducking strategy around its own five cues.
+- The standalone OpusProof composition remains intentionally silent; the combined Main composition contains the full audio bed.
+- No voice-over or TTS is included. Voice-aware ducking will be implemented only after the user resumes the postponed TTS phase.
