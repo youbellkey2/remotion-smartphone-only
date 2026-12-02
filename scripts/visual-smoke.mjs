@@ -6,6 +6,23 @@ import {join} from "node:path";
 const outputDir = "out/visual-smoke";
 await mkdir(outputDir, {recursive: true});
 
+let subtitleProofCases;
+try {
+  const report = JSON.parse(await readFile("public/captions/main-id.gemini.words.json", "utf8"));
+  const firstWords = Array.isArray(report.words) ? report.words.slice(0, 3) : [];
+  const frames = firstWords.map((word) => Math.round(((word.start + word.end) / 2) * 30));
+  const proofFrames = frames.length ? frames : [40];
+  subtitleProofCases = ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
+    .flatMap((composition) => proofFrames.map((frame, index) => ({
+      composition,
+      frame,
+      name: `${composition.toLowerCase()}-${index + 1}`,
+    })));
+} catch {
+  subtitleProofCases = ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
+    .map((composition) => ({composition, frame: 40, name: composition.toLowerCase()}));
+}
+
 const cases = [
   {composition: "Main", frame: 350, name: "main-illustration"},
   {composition: "Main", frame: 650, name: "main-finale"},
@@ -17,23 +34,7 @@ const cases = [
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
   {composition: "OpusProof", frame: 420, name: "opus-counter"},
   {composition: "OpusProof", frame: 520, name: "opus-sms"},
-  ...await (async () => {
-    try {
-      const report = JSON.parse(await readFile("public/captions/main-id.gemini.words.json", "utf8"));
-      const firstWords = Array.isArray(report.words) ? report.words.slice(0, 3) : [];
-      const frames = firstWords.map((word) => Math.round(((word.start + word.end) / 2) * 30));
-      const proofFrames = frames.length ? frames : [40];
-      return ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
-        .flatMap((composition) => proofFrames.map((frame, index) => ({
-          composition,
-          frame,
-          name: `${composition.toLowerCase()}-${index + 1}`,
-        })));
-    } catch {
-      return ["CaptionCleanProof", "CaptionKaraokeProof", "CaptionPopProof", "CaptionEditorialProof"]
-        .map((composition) => ({composition, frame: 40, name: composition.toLowerCase()}));
-    }
-  })(),
+  ...subtitleProofCases,
 ];
 
 const hashes = new Set();
