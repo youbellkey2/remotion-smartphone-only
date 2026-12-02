@@ -50,6 +50,35 @@ for (const cue of subtitles) {
   }
 }
 
+
+const toSrtTime = (milliseconds) => {
+  const ms = Math.max(0, Math.floor(milliseconds));
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  const fraction = ms % 1000;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")},${String(fraction).padStart(3, "0")}`;
+};
+
+const captionGroups = [];
+let currentGroup = [];
+for (let index = 0; index < subtitles.length; index += 1) {
+  const cue = subtitles[index];
+  currentGroup.push(cue);
+  const phraseEnds = /[.!?…,:;]$/.test(cue.part.trim());
+  if (currentGroup.length >= 6 || phraseEnds || index === subtitles.length - 1) {
+    captionGroups.push(currentGroup);
+    currentGroup = [];
+  }
+}
+const srt = captionGroups.map((group, index) => {
+  const text = group.map((cue) => cue.part).join("").trim();
+  return `${index + 1}\n${toSrtTime(group[0].start)} --> ${toSrtTime(group[group.length - 1].end)}\n${text}`;
+}).join("\n\n") + "\n";
+const srtPath = resolve("public/audio/narration/main-id.srt");
+await (await import("node:fs/promises")).writeFile(srtPath, srt, "utf8");
+
 console.log(`PASS: ${outputPath} (${info.size} bytes)`);
+console.log(`PASS: ${srtPath} (${captionGroups.length} subtitle cues)`);
 console.log(`PASS: ${subtitlePath} (${subtitles.length} word-boundary cues)`);
 console.log(`Voice: ${voice}; rate: ${rate}; pitch: ${pitch}; volume: ${volume}`);
