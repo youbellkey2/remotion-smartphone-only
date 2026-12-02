@@ -1,6 +1,6 @@
+import {execFileSync} from "node:child_process";
 import {mkdir, readFile, stat} from "node:fs/promises";
 import {dirname, resolve} from "node:path";
-import {EdgeTTS} from "node-edge-tts";
 
 const inputPath = resolve("scripts/tts/main-id.txt");
 const outputPath = resolve("public/audio/narration/main-id.mp3");
@@ -14,19 +14,23 @@ if (!text) throw new Error(`Narration source is empty: ${inputPath}`);
 
 await mkdir(dirname(outputPath), {recursive: true});
 
-const tts = new EdgeTTS({
-  voice,
-  lang: "id-ID",
-  outputFormat: "audio-24khz-96kbitrate-mono-mp3",
-  saveSubtitles: true,
-  rate,
-  pitch,
-  volume,
-  timeout: 60000,
-});
+const args = [
+  "--yes",
+  "node-edge-tts@1.2.12",
+  "--text", text,
+  "--filepath", outputPath,
+  "--voice", voice,
+  "--lang", "id-ID",
+  "--outputFormat", "audio-24khz-96kbitrate-mono-mp3",
+  "--pitch", pitch,
+  "--rate", rate,
+  "--volume", volume,
+  "--saveSubtitles",
+  "--timeout", "60000",
+];
 
 console.log(`Generating Indonesian narration with ${voice}...`);
-await tts.ttsPromise(text, outputPath);
+execFileSync("npx", args, {stdio: "inherit"});
 
 const audio = await readFile(outputPath);
 const info = await stat(outputPath);
