@@ -1,46 +1,134 @@
 import React from "react";
-import { Composition } from "remotion";
+import {
+  AbsoluteFill,
+  Composition,
+  Easing,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 
-const Starter: React.FC = () => {
+const C = {
+  bg: "#070B16",
+  panel: "#10192B",
+  panel2: "#17243A",
+  white: "#F5F7FF",
+  muted: "#9BAAC4",
+  blue: "#6EA8FF",
+  cyan: "#61E4D2",
+  violet: "#A58BFF",
+  line: "rgba(159,184,224,.18)",
+};
+
+const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+
+const Glow: React.FC<{x:number;y:number;size:number;color:string;opacity?:number}> = ({x,y,size,color,opacity=0.22}) => (
+  <div style={{position:"absolute",left:x,top:y,width:size,height:size,borderRadius:"50%",background:color,filter:"blur(90px)",opacity}}/>
+);
+
+const Eyebrow: React.FC<{children:React.ReactNode}> = ({children}) => (
+  <div style={{fontSize:22,fontWeight:700,letterSpacing:5,color:C.cyan,textTransform:"uppercase"}}>{children}</div>
+);
+
+const Phone: React.FC<{frame:number}> = ({frame}) => {
+  const enter=spring({frame:frame-90,fps:30,config:{damping:15,stiffness:95}});
+  const tap=interpolate(frame,[218,224,230],[1,0.9,1],clamp);
+  const screenShift=interpolate(frame,[260,292],[0,-100],clamp);
   return (
-    <div
-      style={{
-        flex: 1,
-        backgroundColor: "#080B14",
-        color: "#F5F7FF",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: 96,
-        fontFamily: "Arial, sans-serif",
-        overflow: "hidden",
-      }}
-    >
-      <div style={{ color: "#77A7FF", fontSize: 26, letterSpacing: 8 }}>
-        YOUBELLKEY / MOTION LAB
+    <div style={{position:"absolute",left:250,top:360,width:580,height:1110,transform:`translateY(${(1-enter)*900}px) rotate(${(1-enter)*12}deg) scale(${0.88+enter*0.12})`,opacity:enter}}>
+      <div style={{position:"absolute",inset:0,borderRadius:88,background:"linear-gradient(145deg,#52627D,#111827 24%,#02040A 70%,#56647D)",padding:13,boxShadow:"0 55px 110px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.18)"}}>
+        <div style={{height:"100%",borderRadius:76,overflow:"hidden",background:"#F4F7FC",position:"relative",color:"#172033"}}>
+          <div style={{height:48,background:"#F4F7FC",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 34px",fontSize:17,fontWeight:800}}>
+            <span>09:41</span><span>●  ▰  ▮</span>
+          </div>
+          <div style={{position:"absolute",top:10,left:"50%",transform:"translateX(-50%)",width:118,height:28,borderRadius:20,background:"#080B12",zIndex:3}}/>
+          <div style={{padding:"28px 32px",transform:`translateY(${screenShift}px)`}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+              <div><div style={{fontSize:18,color:"#718096"}}>Selamat datang</div><div style={{fontSize:34,fontWeight:900,marginTop:4}}>Remotion Lab</div></div>
+              <div style={{width:54,height:54,borderRadius:18,background:"#DCEAFF",display:"grid",placeItems:"center",fontSize:26}}>✦</div>
+            </div>
+            <div style={{marginTop:34,padding:26,borderRadius:28,background:"linear-gradient(135deg,#2463D8,#6A8FFF)",color:"white",boxShadow:"0 18px 35px rgba(49,100,220,.25)"}}>
+              <div style={{fontSize:17,opacity:.8}}>PROYEK VIDEO</div>
+              <div style={{fontSize:31,fontWeight:900,marginTop:10}}>Ide jadi gerak.</div>
+              <div style={{fontSize:18,marginTop:8,opacity:.85}}>Buat animasi langsung dari kode.</div>
+              <div style={{height:9,background:"rgba(255,255,255,.25)",borderRadius:9,marginTop:24}}><div style={{height:"100%",width:"72%",background:"white",borderRadius:9}}/></div>
+            </div>
+            <div style={{display:"flex",justifyContent:"space-between",marginTop:34,alignItems:"center"}}><b style={{fontSize:25}}>Mulai belajar</b><span style={{fontSize:17,color:"#477CE4"}}>Lihat semua →</span></div>
+            {["Buat komposisi","Atur animasi","Render video"].map((t,i)=>(
+              <div key={t} style={{display:"flex",alignItems:"center",gap:18,marginTop:22,padding:20,borderRadius:22,background:"white",boxShadow:"0 8px 24px rgba(30,50,90,.07)"}}>
+                <div style={{width:56,height:56,borderRadius:18,background:["#E3EDFF","#E2FAF5","#F0E9FF"][i],display:"grid",placeItems:"center",fontSize:26,color:["#3977E7","#159E87","#8465E8"][i]}}>{["▧","✣","▶"][i]}</div>
+                <div><div style={{fontSize:21,fontWeight:800}}>{t}</div><div style={{fontSize:16,color:"#8793A8",marginTop:4}}>Langkah {i+1} · 2 menit</div></div>
+                <div style={{marginLeft:"auto",fontSize:24,color:"#9AA7BA"}}>›</div>
+              </div>
+            ))}
+          </div>
+          <div style={{position:"absolute",bottom:0,left:0,right:0,height:92,background:"rgba(255,255,255,.96)",borderTop:"1px solid #E7ECF4",display:"flex",justifyContent:"space-around",alignItems:"center",fontSize:25,color:"#527FDF"}}><span>⌂</span><span style={{color:"#A2ACBC"}}>▤</span><span style={{color:"#A2ACBC"}}>◉</span><span style={{color:"#A2ACBC"}}>⚙</span></div>
+        </div>
       </div>
-      <div style={{ fontSize: 104, fontWeight: 800, lineHeight: 1.02, marginTop: 36 }}>
-        Ideas in
-        <br />
-        <span style={{ color: "#77A7FF" }}>motion.</span>
-      </div>
-      <div style={{ width: 520, height: 8, background: "#202A40", marginTop: 64 }}>
-        <div style={{ width: "72%", height: "100%", background: "#77A7FF" }} />
-      </div>
-      <div style={{ color: "#A8B2C7", fontSize: 28, marginTop: 24 }}>
-        Remotion workspace is ready.
-      </div>
+      <div style={{position:"absolute",right:-40,top:interpolate(frame,[218,228],[500,720],clamp),opacity:interpolate(frame,[218,228,244],[0,1,0],clamp),width:90,height:90,borderRadius:"50%",border:"3px solid rgba(97,228,210,.9)",boxShadow:"0 0 0 18px rgba(97,228,210,.12)"}}/>
+      <div style={{position:"absolute",right:-160,top:700,opacity:interpolate(frame,[250,262,290],[0,1,1],clamp),padding:"18px 24px",borderRadius:18,background:"#13253A",border:"1px solid rgba(97,228,210,.5)",color:C.cyan,fontSize:20,fontWeight:800}}>TAP  ✓</div>
     </div>
   );
 };
 
+const MainScene: React.FC = () => {
+  const frame=useCurrentFrame();
+  const {fps}=useVideoConfig();
+  const titleIn=spring({frame:frame-8,fps,config:{damping:14,stiffness:100}});
+  const subIn=spring({frame:frame-35,fps,config:{damping:18}});
+  const section2=interpolate(frame,[82,112],[0,1],clamp);
+  const section3=interpolate(frame,[330,365],[0,1],clamp);
+  const drift=Math.sin(frame/24)*18;
+  const bars=[0,1,2,3,4,5,6,7];
+  return (
+    <AbsoluteFill style={{background:C.bg,color:C.white,fontFamily:"Arial, Helvetica, sans-serif",overflow:"hidden"}}>
+      <Glow x={-180} y={80} size={650} color="#245CCB"/>
+      <Glow x={650} y={800} size={560} color="#1A9D9B" opacity={.16}/>
+      <div style={{position:"absolute",inset:0,opacity:.12,backgroundImage:"linear-gradient(rgba(132,165,220,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(132,165,220,.18) 1px,transparent 1px)",backgroundSize:"72px 72px",maskImage:"linear-gradient(to bottom,black,transparent 90%)"}}/>
+      <div style={{position:"absolute",top:70,left:76,right:76,display:"flex",justifyContent:"space-between",alignItems:"center",zIndex:10}}>
+        <div style={{display:"flex",alignItems:"center",gap:14}}><div style={{width:42,height:42,borderRadius:13,background:"linear-gradient(135deg,#6EA8FF,#61E4D2)",display:"grid",placeItems:"center",color:"#07101F",fontWeight:900,fontSize:24}}>M</div><span style={{fontSize:19,fontWeight:800,letterSpacing:3}}>YOUBELLKEY <span style={{color:C.muted,fontWeight:400}}>/ MOTION LAB</span></span></div>
+        <div style={{fontSize:18,color:C.muted,letterSpacing:2}}>01 — 03</div>
+      </div>
+      <div style={{position:"absolute",left:84,top:370,width:900,opacity:1-section2,transform:`translateY(${(1-titleIn)*70}px)`}}>
+        <Eyebrow>BUAT VIDEO DARI SMARTPHONE</Eyebrow>
+        <div style={{fontSize:112,fontWeight:900,lineHeight:.98,letterSpacing:-5,marginTop:34}}>
+          Ide hebat<br/>butuh <span style={{background:"linear-gradient(90deg,#6EA8FF,#61E4D2)",backgroundClip:"text",color:"transparent"}}>gerakan.</span>
+        </div>
+        <div style={{fontSize:31,color:C.muted,marginTop:34,opacity:subIn,maxWidth:770,lineHeight:1.45}}>Kenali cara kerja Remotion — ubah kode menjadi motion graphic yang hidup.</div>
+        <div style={{display:"flex",gap:14,marginTop:58,opacity:subIn}}>
+          {["Kinetic type","Animasi UI","Render MP4"].map((v,i)=><div key={v} style={{padding:"15px 21px",borderRadius:30,border:`1px solid ${C.line}`,background:"rgba(255,255,255,.04)",fontSize:19,color:[C.blue,C.cyan,C.violet][i]}}>{v}</div>)}
+        </div>
+      </div>
+      <div style={{position:"absolute",left:84,top:320,opacity:section2,transform:`translateX(${(1-section2)*-90}px)`}}>
+        <Eyebrow>LANGKAH 02 / LIHAT HASILNYA</Eyebrow>
+        <div style={{fontSize:54,fontWeight:900,marginTop:22}}>Bukan sekadar slide.</div>
+        <div style={{fontSize:26,color:C.muted,marginTop:12}}>Setiap sentuhan bisa menjadi adegan.</div>
+      </div>
+      <Phone frame={frame}/>
+      <div style={{position:"absolute",left:82,bottom:205,opacity:section2*(1-section3),transform:`translateY(${(1-section2)*35}px)`}}>
+        <div style={{fontSize:19,color:C.muted,letterSpacing:3}}>DARI KODE MENJADI VIDEO</div>
+        <div style={{fontSize:29,fontWeight:800,marginTop:12}}>Desain · Animasi · Render</div>
+      </div>
+      <div style={{position:"absolute",left:84,right:84,top:620,opacity:section3,transform:`translateY(${(1-section3)*70}px)`,textAlign:"center"}}>
+        <Eyebrow>SIAP MEMULAI?</Eyebrow>
+        <div style={{fontSize:100,fontWeight:900,lineHeight:1.02,marginTop:28}}>Buat sesuatu<br/><span style={{color:C.cyan}}>yang bergerak.</span></div>
+        <div style={{fontSize:28,color:C.muted,marginTop:32}}>Remotion · React · Imajinasi tanpa batas</div>
+        <div style={{display:"flex",justifyContent:"center",gap:12,marginTop:62}}>
+          {bars.map((b)=><div key={b} style={{width:8,height:interpolate(frame,[365+b*3,380+b*3,395+b*3],[12,64,12],{...clamp,easing:Easing.inOut(Easing.quad)}),borderRadius:9,background:b%2?C.blue:C.cyan}}/>)}
+        </div>
+      </div>
+      <div style={{position:"absolute",bottom:70,left:84,right:84,display:"flex",justifyContent:"space-between",alignItems:"center",color:C.muted,fontSize:17,letterSpacing:2}}>
+        <span>REMOTION SMARTPHONE ONLY</span>
+        <div style={{height:3,width:260,background:"rgba(255,255,255,.12)",borderRadius:4,overflow:"hidden"}}><div style={{height:"100%",width:`${(frame/450)*100}%`,background:C.cyan}}/></div>
+        <span>2026</span>
+      </div>
+      <div style={{position:"absolute",right:90,top:300,width:130,height:130,border:"1px solid rgba(110,168,255,.35)",borderRadius:36,transform:`rotate(${frame*.35}deg) translateY(${drift}px)`,opacity:.55}}/>
+      <div style={{position:"absolute",left:80,top:950,width:24,height:24,borderRadius:"50%",background:C.cyan,boxShadow:"0 0 35px #61E4D2",opacity:.8}}/>
+    </AbsoluteFill>
+  );
+};
+
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Main"
-    component={Starter}
-    durationInFrames={150}
-    fps={30}
-    width={1080}
-    height={1920}
-  />
+  <Composition id="Main" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
 );
