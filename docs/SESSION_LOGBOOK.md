@@ -146,3 +146,14 @@ When user says 'lihat logbook dan graphify':
 - Final source music bed is 0.90 for both halves of Main, with 42% ducking around five SFX cues in each half. TTS and voice ducking remain postponed.
 - Visual smoke tests cover eight frames (showcase, Opus diagram, final counter, SMS; plus standalone proof counterparts) and passed. They are render smoke checks, not pixel-diff or motion-quality regression tests.
 - unDraw remains the only blocked integration: official individual SVG download must be performed manually by the user and supplied in `public/assets/undraw/`. Existing vector artwork is clearly marked as original placeholder.
+
+
+## Edge TTS integration — 2026-12-02
+- Added `scripts/generate-narration.mjs`, a pinned `node-edge-tts@1.2.12` CLI integration using `npx`, and `scripts/tts/main-id.txt` as the editable Indonesian narration source.
+- Added `npm run tts:generate`; generator validates MP3 output and word-boundary JSON, then converts the word timings into phrase-grouped SRT captions.
+- Integrated the narration track into `Main` via `staticFile("audio/narration/main-id.mp3")`. Independent proof compositions remain unchanged.
+- Lowered the music beds in both Main segments from 0.90 to 0.22 to leave speech headroom. Existing SFX ducking curves are preserved.
+- Updated `.github/workflows/render.yml` to generate narration before the existing checks/render, validate MP3/JSON/SRT, and upload the separate `edge-tts-narration` artifact.
+- Added `docs/TTS_INTEGRATION.md` with setup, voice selection, local commands, environment overrides and service limitations.
+- No API key is required. The implementation uses the community Node wrapper `node-edge-tts@1.2.12` through a pinned `npx` invocation; the project package lock remains unchanged.
+- Verification is pending: the GitHub Actions render including the new online TTS generation step has not yet been confirmed. Do not claim MP3/SRT generation, successful video render or subjective audio quality until the run and artifact are inspected.
