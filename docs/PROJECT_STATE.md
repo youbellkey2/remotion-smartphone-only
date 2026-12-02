@@ -214,3 +214,9 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - No Gemini API call has been made in this implementation step. Secret presence is not independently verified; the manual workflow must be run to test it.
 - WhisperX / subtitle alignment is not implemented. No Gemini subtitles or word timestamps are claimed.
 - Commit: `292486307c2175bb92b37aab46480fc27fdfec86`. Render workflow run `46884097789` was queued at last check; verify its final conclusion before claiming CI success.
+
+
+## TTS provider dispatcher — 2026-12-02
+- Preserved the existing Edge implementation as `scripts/generate-edge-narration.mjs`; `scripts/generate-narration.mjs` now dispatches by `TTS_PROVIDER` (default `edge`, optional `gemini`).
+- `TTS_FALLBACK=edge` is the default fallback for the dispatcher; `TTS_FALLBACK=none` disables fallback. The manual Gemini validation workflow invokes the Gemini generator directly and therefore reports Gemini failures rather than masking them.
+- The render workflow does not set `TTS_PROVIDER`; Edge remains production provider. Gemini output remains isolated WAV pending subtitle alignment, listening approval and later Remotion integration.

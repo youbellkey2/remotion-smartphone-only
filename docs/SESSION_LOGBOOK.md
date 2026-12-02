@@ -183,3 +183,10 @@ When user says 'lihat logbook dan graphify':
 - Gemini manual workflow has not been run; no claim is made about secret verification, API success, audio playback or cache hit.
 - Stage D remains pending: install/test WhisperX and validate Indonesian forced alignment against actual Gemini WAV. Existing Edge word-boundary JSON/SRT must remain until replacement is validated.
 - Stage E remains pending: generate and listen to three identical-script voice samples. No voice is selected for production.
+
+
+## Provider dispatch refinement — 2026-12-02
+- Added provider selection to the existing `npm run tts:generate` path: `TTS_PROVIDER=edge` (default) or `TTS_PROVIDER=gemini`.
+- Preserved the former Edge generator contents in `scripts/generate-edge-narration.mjs`; the existing entry script is now a dispatcher. This keeps the render workflow on Edge unless explicitly configured otherwise.
+- Added configurable fallback behavior: `TTS_FALLBACK=edge` by default, or `TTS_FALLBACK=none` to fail without fallback. Fallback is logged. The isolated Gemini Actions workflow calls the Gemini script directly, so it cannot report success merely because Edge fallback ran.
+- No production workflow variable or Main composition was changed. This is provider plumbing only; Gemini subtitle alignment remains pending.

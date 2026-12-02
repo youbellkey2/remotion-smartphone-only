@@ -152,3 +152,11 @@ Prepare a small, controlled voice audition plan and document the selected API re
 - The manual Gemini workflow has not yet been run. API key availability, live API response, audio playback, cache hit behavior and artifact upload remain unverified.
 - WhisperX is not installed or invoked in Stage C. Subtitle alignment is Stage D and remains pending. No Gemini word timestamps or SRT are claimed.
 - Main composition still uses the existing production narration path. No production voice was changed.
+
+
+## Provider selection and fallback orchestration — 2026-12-02
+- The original Edge generator has been preserved byte-for-byte as `scripts/generate-edge-narration.mjs`.
+- `scripts/generate-narration.mjs` is now a small provider dispatcher. `TTS_PROVIDER=edge` (default) runs Edge; `TTS_PROVIDER=gemini` runs Gemini.
+- `TTS_FALLBACK=edge` (default) enables an explicit logged fallback to Edge if the Gemini generator fails. Set `TTS_FALLBACK=none` to fail instead. The dedicated manual Gemini workflow calls the Gemini generator directly, so it never masks a Gemini failure with Edge.
+- This provider dispatch does not yet change the production render workflow: it does not set `TTS_PROVIDER`, so Edge remains the active production path. Main composition continues to use the existing Edge MP3/subtitle paths.
+- Gemini output remains separate WAV with no subtitle file until Stage D alignment is implemented and validated.
