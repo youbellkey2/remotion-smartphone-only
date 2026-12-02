@@ -44,6 +44,7 @@ jobs:
           node --check scripts/generate-edge-narration.mjs
           node --check scripts/generate-gemini-narration.mjs
           node --check scripts/master-audio.mjs
+          python3 -m py_compile scripts/align-gemini-whisperx.py
 
       - name: Restore Gemini audio cache
         uses: actions/cache@v4
