@@ -46,13 +46,15 @@ jobs:
             throw new Error('Narration output is not a valid MP3 stream');
           }
           const cues = JSON.parse(await readFile(path + '.json', 'utf8'));
+          const srt = await readFile('public/audio/narration/main-id.srt', 'utf8');
           if (!Array.isArray(cues) || cues.length === 0) throw new Error('Word-level subtitle metadata is missing');
+          if (!srt.includes('-->') || !srt.includes('Selamat datang')) throw new Error('SRT subtitle output is missing or malformed');
           for (const cue of cues) {
             if (typeof cue.part !== 'string' || !Number.isFinite(cue.start) || !Number.isFinite(cue.end) || cue.end < cue.start) {
               throw new Error('Invalid word-boundary subtitle metadata');
             }
           }
-          console.log(`PASS narration: ${info.size} bytes; ${cues.length} timed word cues`);
+          console.log(`PASS narration: ${info.size} bytes; ${cues.length} word timings; SRT captions valid`);
           NODE
 
       - name: Check local audio asset files
