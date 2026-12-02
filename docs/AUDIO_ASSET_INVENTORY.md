@@ -59,3 +59,10 @@ No AI-generated music has been added. No complete third-party collection has bee
 - The Opus section adds five one-shot SFX cues and ducks its music bed to 42% around each cue. The original showcase has the same ducking strategy around its own five cues.
 - The standalone OpusProof composition remains intentionally silent; the combined Main composition contains the full audio bed.
 - No voice-over or TTS is included. Voice-aware ducking will be implemented only after the user resumes the postponed TTS phase.
+
+
+## Final mix status — 2026-12-02
+- Music ducks to 42% around five SFX cues in both the AssetShowcase and Opus portions of Main.
+- Current source bed levels are 0.55 for the original showcase and 0.45 for the Opus segment. These values were raised after an earlier rendered mix measured -29.3 LUFS integrated; final render loudness must be rechecked.
+- True peak of the earlier mix was -7.9 dBFS. A new render is required to confirm headroom after the level increase.
+- Subjective listening QA is not complete. TTS/narration and voice ducking remain postponed by user request.
