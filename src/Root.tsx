@@ -1,10 +1,12 @@
 import React from "react";
+import {Audio} from "@remotion/media";
 import {AssetShowcase} from "./AssetShowcase";
 import {lineDrawOn, maskRiseTitle, numberCounter, smsThread} from "./opus-motion";
 
 import {
   AbsoluteFill,
   Composition,
+  staticFile,
   Easing,
   Sequence,
   interpolate,
@@ -243,6 +245,28 @@ const OpusProofScene: React.FC = () => (
   </AbsoluteFill>
 );
 
+const OpusAudioBed: React.FC = () => {
+  const frame = useCurrentFrame();
+  const musicBase = interpolate(frame, [0, 24, 621, 644], [0, 0.16, 0.16, 0], clamp);
+  const cues = [25, 150, 315, 450, 620];
+  const duck = cues.reduce((level, at) => Math.min(level, interpolate(
+    frame,
+    [at - 5, at, at + 8, at + 24],
+    [1, 0.42, 0.42, 1],
+    clamp,
+  )), 1);
+  return (
+    <>
+      <Audio name="Opus music bed" src={staticFile("audio/music/spacy-loop.ogg")} durationInFrames={645} loop volume={musicBase * duck}/>
+      <Audio name="Opus chapter cue" src={staticFile("audio/sfx/click.ogg")} from={25} volume={0.32}/>
+      <Audio name="Opus diagram cue" src={staticFile("audio/sfx/glass-chime.ogg")} from={150} volume={0.34}/>
+      <Audio name="Opus counter cue" src={staticFile("audio/sfx/open.ogg")} from={315} volume={0.30}/>
+      <Audio name="Opus chat cue" src={staticFile("audio/sfx/drop.ogg")} from={450} volume={0.30}/>
+      <Audio name="Opus finish cue" src={staticFile("audio/sfx/confirm.ogg")} from={620} volume={0.34}/>
+    </>
+  );
+};
+
 const MainShowcase: React.FC = () => (
   <AbsoluteFill>
     <Sequence from={0} durationInFrames={720}>
@@ -250,6 +274,7 @@ const MainShowcase: React.FC = () => (
     </Sequence>
     <Sequence from={720} durationInFrames={645}>
       <OpusProofScene/>
+      <OpusAudioBed/>
     </Sequence>
   </AbsoluteFill>
 );
