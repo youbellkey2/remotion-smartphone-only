@@ -12,7 +12,7 @@ WhisperX is the approved subtitle-alignment engine for Gemini TTS. The first CPU
 - Alignment runs on CPU in GitHub Actions; no GPU or diarization token is required.
 - The known narration transcript is used as the forced-alignment reference. WhisperX does not replace or rewrite the approved TTS script.
 - The generated outputs are separate artifacts: word timing JSON and phrase-grouped SRT.
-- Main now renders styled captions from generated WhisperX cues. Voice-aware ducking is wired into both music beds. Full-speed listening and subtitle safe-area review remain pending.
+- Main renders styled captions from generated WhisperX cues. Voice-aware ducking is active in both music beds. Full-speed listening and subtitle safe-area review remain pending.
 
 References:
 - WhisperX repository and API: https://github.com/m-bain/whisperX
@@ -36,7 +36,7 @@ Production alignment runs inside `.github/workflows/render.yml`. The separate `.
 
 WhisperX adds a large Python/PyTorch dependency set and downloads a large acoustic model. CPU installation, model loading, caching and first alignment quality have been measured. It is now part of the production render so captions and speech-aware ducking always use the same Gemini take. The model and pip caches reduce repeated installation/download cost.
 
-## First-test result — 2026-12-02
+## Validation result — 2026-12-02
 
 - [x] WhisperX 3.8.6 installed with CPU-only PyTorch 2.8.0.
 - [x] Indonesian model loaded and forced alignment completed.
@@ -60,3 +60,15 @@ Still pending:
 - Use speech segments to implement voice-aware music ducking with attack/release ramps.
 - Add subtitle safe-area and read-duration tests.
 - Keep SRT as a separate downloadable artifact even when captions are burned into the video.
+
+
+## Production integration validation
+
+- Integrated render run: https://github.com/youbellkey2/remotion-smartphone-only/actions/runs/46893499186
+- WhisperX aligned 85/85 words (100% coverage) and generated 15 caption groups.
+- The generated TypeScript timing module feeds both the Remotion caption track and voice-aware music ducking.
+- Main burns captions at the lower safe area with a dark translucent background, 38 px typography and short fade transitions.
+- The same speech intervals reduce music to 42% of its base volume, with a 7-frame lead-in and 18-frame release.
+- Visual smoke frames for the opening caption and closing card passed.
+- Subtitle and timing artifact: `whisperx-gemini-subtitles`, ID `15611245995`.
+- Remaining: human review of all captions against the full video, phone-speaker listening, and a second voice comparison.

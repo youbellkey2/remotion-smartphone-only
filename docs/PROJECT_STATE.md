@@ -11,10 +11,14 @@
 > - Mastering target: -14 LUFS-I; processing true-peak target -2.5 dBTP; final encoded-file gate <= -1.0 dBTP; LRA target 7 LU. This is a technical starting point, not proof of subjective audio quality.
 > - Director Intelligence methodology and reusable Treatment template are documented in `docs/DIRECTOR_WORKFLOW.md` and `docs/TREATMENT_TEMPLATE.md`. These are workflow specifications, not an autonomous multi-agent implementation.
 > - Audio policy and mastering details: `docs/AUDIO_MASTERING.md`.
-> - WhisperX Indonesian forced alignment passed on the same integration branch: 85/85 words (100% coverage), 15 phrase-grouped SRT captions. Artifact `whisperx-gemini-subtitles` ID `15610765620`; the first caption keeps “Remotion Smartphone Only” together. The SRT is generated but not yet burned into Main.
-> - Gemini narration duration is 48.98 seconds. Main was extended to 1,485 frames (49.5 seconds) with a 4-second closing card and extended music bed so the narration is not cut off. Visual smoke tests include the new closing-card frame.
-> - Branch CI run `46891868882` on commit `f338dd84ff1594a64db511de14cf56793b3493cd` completed successfully. FFmpeg 7.0.2 was used. Final mastered MP4 measured -14.54 LUFS-I, -1.78 dBTP and 3.00 LU LRA; it passed the -14 LUFS ±0.8 tolerance and -1.0 dBTP safety gate.
-> - WhisperX run `46891868869` on the same commit completed successfully using WhisperX 3.8.6 and `cahya/wav2vec2-large-xlsr-indonesian`. Word timings and SRT are available as a seven-day Actions artifact. Subtitle burn-in, voice-aware ducking, full listening review and final visual review remain pending.
+> - WhisperX 3.8.6 is now part of the normal production render workflow. Every render generates word timings and SRT, writes a generated Remotion timing module, burns styled captions into Main, and uses merged speech intervals for voice-aware music ducking.
+> - Alignment validation: 85/85 words (100% coverage), 15 caption groups. The opening product name “Remotion Smartphone Only” remains together.
+> - Music ducking uses the same speech timeline for both music beds: 7-frame attack lead, 18-frame release, music reduced to 42% of its base level during speech; existing SFX ducking remains active.
+> - Gemini narration duration is 48.98 seconds. Main is 1,485 frames / 49.5 seconds with a 4-second closing card and extended music bed. Ten visual smoke frames include the first subtitle and closing card.
+> - Latest integrated CI run `46893499186` on commit `1d4877dd01b4f1dc588a4654ca56094f3371c4f0` completed successfully. It passed Gemini generation, WhisperX alignment, TypeScript, visual smoke tests, Remotion render and FFmpeg mastering.
+> - Final mastered MP4 measured **-14.52 LUFS-I, -1.96 dBTP, LRA 3.10 LU**. It passed the -14 LUFS ±0.8 tolerance and -1.0 dBTP true-peak gate.
+> - Artifacts: mastered video `15610977703`; pre-master `15611601346`; WhisperX SRT/JSON `15611245995`; Gemini WAV `15610592157`; visual smoke frames `15611555848`. All are seven-day GitHub Actions artifacts.
+> - Remaining quality gates: full-speed human listening on phone speakers, full visual review, confirm preferred Gemini voice ID (Algieba remains provisional), and user approval before merge.
 > - No production voice was silently changed: Gemini becomes the current render path per the user's explicit decision; Edge source and generator remain preserved.
 >
 

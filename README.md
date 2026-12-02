@@ -9,7 +9,7 @@ Workspace motion graphics berbasis Remotion. Repository dikelola dari GitHub And
 - GitHub Actions untuk typecheck, visual smoke tests, render MP4 dan upload artifact.
 - **Gemini 3.8 Flash TTS** adalah jalur narasi produksi saat ini; API key dibaca dari GitHub Actions Secret `GEMINI_API_KEY`.
 - Edge TTS tetap tersedia sebagai jalur pengujian/pembanding dan fallback eksplisit, bukan suara utama render.
-- WhisperX 3.8.6 menghasilkan word timing dan SRT Bahasa Indonesia pada setiap render; subtitle dibakar ke Main dan speech-aware music ducking memakai timing yang sama (menunggu validasi CI integrasi terakhir).
+- WhisperX 3.8.6 menghasilkan word timing dan SRT Bahasa Indonesia pada setiap render; subtitle dibakar ke Main dan speech-aware music ducking memakai timing yang sama. Integrasi CI terakhir berhasil.
 - Hasil akhir melalui mastering FFmpeg dua-pass EBU R128 dengan target -14 LUFS dan processing true-peak target -2.5 dBTP (final encoded-file gate -1.0 dBTP) untuk memberi ruang aman pada encoding AAC.
 - Artifact `remotion-video` adalah hasil mastered. `remotion-video-pre-master` disediakan untuk perbandingan A/B.
 

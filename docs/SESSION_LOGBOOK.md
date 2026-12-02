@@ -241,3 +241,17 @@ When user says 'lihat logbook dan graphify':
 - WhisperX output is still an artifact, not yet integrated into Main. Subtitle burn-in, voice-aware ducking, full-speed listening review and visual review remain pending.
 - Gemini voice default remains provisionally Algieba; the exact voice used in the earlier positive listening test was not recorded. Do not treat Algieba as a confirmed user selection.
 - Keep Edge TTS code preserved as a separate comparison provider. Production render continues to invoke Gemini directly without silent fallback.
+
+
+## Integrated WhisperX captions and speech-aware ducking — 2026-12-02
+
+- Production render workflow now runs WhisperX 3.8.6 after Gemini TTS generation and before TypeScript/render steps. CPU-only PyTorch and Indonesian alignment-model caches are configured.
+- The alignment script now emits SRT, word-level JSON and a generated TypeScript module containing frame-based caption cues and merged speech activity intervals.
+- Remotion Main burns styled subtitles from those cues. Caption track uses a dark translucent lower-safe-area panel, 38 px text, fade transitions and 48-character grouping.
+- Speech intervals drive music ducking in both AssetShowcase and Opus music beds. Music drops to 42% of base level, with 7-frame attack lead and 18-frame release. Existing SFX ducking remains active.
+- Main duration remains 1,485 frames / 49.5 seconds, covering the 48.98-second Gemini narration with a closing card and extended music bed.
+- Integrated CI run `46893499186`, commit `1d4877dd01b4f1dc588a4654ca56094f3371c4f0`, completed successfully: Gemini TTS, WhisperX 85/85 words (100%), 15 SRT groups, TypeScript, ten visual smoke frames, Remotion render and FFmpeg mastering all passed.
+- Visual smoke artifact was inspected: opening subtitle is readable and does not obscure the main visual; the closing card remains legible with the final caption at the lower safe area.
+- Final audio: -14.52 LUFS-I, -1.96 dBTP, LRA 3.10 LU; final AAC true-peak and integrated-loudness gates passed.
+- Mastered artifact `15610977703`, pre-master `15611601346`, WhisperX subtitles `15611245995`, Gemini WAV `15610592157`, visual frames `15611555848`.
+- Remaining: listen to the complete mastered video on phone speakers, inspect all subtitle transitions/safe areas at full speed, confirm Gemini voice ID (Algieba remains provisional), and wait for user approval before merging the draft PR.
