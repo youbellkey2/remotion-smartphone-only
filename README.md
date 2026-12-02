@@ -53,6 +53,7 @@ node scripts/master-audio.mjs out/video.mp4 out/video-mastered.mp4
 ## Metodologi produksi
 
 - [Director workflow](docs/DIRECTOR_WORKFLOW.md)
+- [Short-form strategy and monetization readiness](docs/SHORT_FORM_STRATEGY.md)
 - [Treatment template](docs/TREATMENT_TEMPLATE.md)
 - [Audio mastering](docs/AUDIO_MASTERING.md)
 - [TTS integration](docs/TTS_INTEGRATION.md)
