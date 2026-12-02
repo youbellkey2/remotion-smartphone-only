@@ -1,8 +1,11 @@
 import React from "react";
+import {lineDrawOn, maskRiseTitle, numberCounter, smsThread} from "./opus-motion";
+
 import {
   AbsoluteFill,
   Composition,
   Easing,
+  Sequence,
   interpolate,
   spring,
   useCurrentFrame,
@@ -129,6 +132,97 @@ const MainScene: React.FC = () => {
   );
 };
 
+
+const OpusProofScene: React.FC = () => (
+  <AbsoluteFill style={{background:"#070B16",color:"#F5F7FF",fontFamily:"Arial, Helvetica, sans-serif"}}>
+    <Sequence from={0} durationInFrames={135}>
+      <maskRiseTitle.component
+        {...maskRiseTitle.defaultProps}
+        variant="chapter"
+        chapter={{number:"01",title:"KODE JADI GERAK",subtitle:"Setiap frame punya peran."}}
+        fromChapter={null}
+        startFrame={7}
+        background="#070B16"
+        ink="#F5F7FF"
+        accent="#61E4D2"
+        muted="#9BAAC4"
+        backdrop="ink"
+        cropMarks={false}
+        progressRule={false}
+        exit={false}
+      />
+    </Sequence>
+    <Sequence from={135} durationInFrames={165}>
+      <lineDrawOn.component
+        {...lineDrawOn.defaultProps}
+        paths={[
+          "M 350 80 L 650 80 L 650 560 L 350 560 Z",
+          "M 400 150 L 600 150",
+          "M 400 220 L 600 220",
+          "M 400 290 L 600 290",
+          "M 400 360 L 600 360",
+          "M 400 430 L 600 430"
+        ]}
+        groups={[0,1,2,3,4,5]}
+        background="#0A1627"
+        strokeColor="#DCE8FF"
+        highlightColor="#61E4D2"
+        caption="ALUR VIDEO DIBANGUN DARI KOMPONEN"
+        surface="blueprint"
+        grid={true}
+        pen={true}
+      />
+    </Sequence>
+    <Sequence from={300} durationInFrames={135}>
+      <numberCounter.component
+        {...numberCounter.defaultProps}
+        keyframes={[[0,0],[18,0],[88,4],[135,4]]}
+        mode="roll"
+        label="DIPILIH DARI OPUS"
+        unit=" MOTION"
+        readouts={[]}
+        backdrop="ink"
+        linkBackdrop={false}
+        size={250}
+        numberColor="#F5F7FF"
+        labelColor="#61E4D2"
+        accent="#61E4D2"
+      />
+    </Sequence>
+    <Sequence from={435} durationInFrames={210}>
+      <smsThread.component
+        {...smsThread.defaultProps}
+        messages={[
+          {text:"Notifikasi masuk",from:"alert"},
+          {text:"Halo! Ada yang bisa saya bantu?",from:"us",tag:"Dibalas otomatis"},
+          {text:"Saya ingin membuat video dari HP.",from:"them"},
+          {text:"Bisa. Kita susun adegan, lalu render.",from:"us"}
+        ]}
+        start={15}
+        stagger={28}
+        typing={12}
+        contact="Remotion Assistant"
+        contactSub="Aktif sekarang"
+        kicker="KOMPONEN UI"
+        title={"Tampilan\nseperti aplikasi"}
+        subtitle="Percakapan juga bisa dianimasikan."
+        badge="Pesan terkirim"
+        badgeAt={155}
+        background="#07111F"
+        paper="#F5F7FF"
+        screen="#F5F7FC"
+        ink="#14243A"
+        accent="#FF8A5B"
+        mint="#61E4D2"
+        grain={0.025}
+      />
+    </Sequence>
+  </AbsoluteFill>
+);
+
 export const RemotionRoot: React.FC = () => (
-  <Composition id="Main" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
+  <>
+    <Composition id="Main" component={OpusProofScene} durationInFrames={645} fps={30} width={1080} height={1920}/>
+    <Composition id="ManualProof" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
+  </>
 );
