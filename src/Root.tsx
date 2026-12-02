@@ -157,20 +157,40 @@ const OpusProofScene: React.FC = () => (
       <lineDrawOn.component
         {...lineDrawOn.defaultProps}
         paths={[
-          "M 350 80 L 650 80 L 650 560 L 350 560 Z",
-          "M 400 150 L 600 150",
-          "M 400 220 L 600 220",
-          "M 400 290 L 600 290",
-          "M 400 360 L 600 360",
-          "M 400 430 L 600 430"
+          "M 70 210 L 270 210 L 270 470 L 70 470 Z",
+          "M 95 245 L 245 245 L 245 420 L 95 420 Z",
+          "M 145 225 L 195 225",
+          "M 145 440 L 195 440",
+          "M 270 340 L 360 340",
+          "M 340 320 L 360 340 L 340 360",
+          "M 365 150 L 635 150 L 635 500 L 365 500 Z",
+          "M 405 205 L 595 205",
+          "M 405 250 L 560 250",
+          "M 405 285 L 575 285",
+          "M 405 320 L 540 320",
+          "M 405 390 L 595 390",
+          "M 405 430 L 520 430",
+          "M 500 150 L 500 110 L 570 110",
+          "M 635 340 L 725 340",
+          "M 705 320 L 725 340 L 705 360",
+          "M 730 210 L 930 210 L 930 470 L 730 470 Z",
+          "M 765 255 L 895 255 L 895 345 L 765 345 Z",
+          "M 765 375 L 895 375",
+          "M 765 405 L 865 405",
+          "M 760 160 L 900 160",
+          "M 795 145 L 865 145"
         ]}
-        groups={[0,1,2,3,4,5]}
+        groups={[0,1,1,1,2,2,0,1,1,1,1,1,1,2,2,2,0,1,1,1,2,2]}
+        highlightGroups={[1,2]}
         background="#0A1627"
         strokeColor="#DCE8FF"
         highlightColor="#61E4D2"
-        caption="ALUR VIDEO DIBANGUN DARI KOMPONEN"
+        caption="INPUT  →  KOMPOSISI  →  RENDER"
         surface="blueprint"
         grid={true}
+        margin={0.16}
+        drawFrames={12}
+        stagger={3}
         pen={true}
       />
     </Sequence>
@@ -179,12 +199,14 @@ const OpusProofScene: React.FC = () => (
         {...numberCounter.defaultProps}
         keyframes={[[0,0],[18,0],[88,4],[135,4]]}
         mode="roll"
-        label="DIPILIH DARI OPUS"
-        unit=" MOTION"
+        label="KOMPONEN OPUS"
+        unit=""
         readouts={[]}
         backdrop="ink"
         linkBackdrop={false}
-        size={250}
+        size={210}
+        labelSize={32}
+        separator=""
         numberColor="#F5F7FF"
         labelColor="#61E4D2"
         accent="#61E4D2"
