@@ -66,3 +66,11 @@ No AI-generated music has been added. No complete third-party collection has bee
 - Current source bed levels are 0.90 for both the original showcase and the Opus segment, retaining the 42% duck envelope.
 - Final rendered Main measures -24.4 LUFS integrated and -7.6 dBFS true peak (45.504 seconds, H.264 + AAC stereo at 48 kHz).
 - Subjective listening QA is not complete. TTS/narration and voice ducking remain postponed by user request.
+
+
+## Edge TTS narration mix — 2026-12-02
+- Main includes a generated Indonesian neural voice-over from Edge TTS; source text and generation details are recorded in `docs/TTS_INTEGRATION.md`.
+- The voice-over is generated at render time and is not treated as a CC0 music/SFX asset. Do not apply the CC0 declarations above to the generated speech.
+- Both Main music beds were reduced from 0.90 to 0.22 to prioritize intelligibility. Existing SFX-aware ducking remains active.
+- The generated voice-over, word-timing JSON and phrase-grouped SRT are uploaded separately as the `edge-tts-narration` GitHub Actions artifact.
+- Subjective listening and final mix adjustment remain pending; the reduced music level is a technical starting point, not a completed mastering decision.
