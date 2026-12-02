@@ -140,3 +140,13 @@ Official tool: https://github.com/Graphify-Labs/graphify
 - unDraw is not integrated. The illustration scene uses original vector artwork as a clearly documented placeholder.
 - Graphify remains NOT BUILT. Its three expected outputs are still absent.
 - Next priorities: (1) improve OpusProof diagram/counter layout, (2) decide whether Opus motions should be incorporated into Main or retained as a component demo, (3) add Indonesian narration/TTS after choosing a provider, (4) listen to and tune the audio mix, (5) optionally add the manually downloaded unDraw illustration, (6) resume Graphify in a capable coding-agent runtime.
+
+
+## Implementation batch — Opus, audio ducking, visual checks (2026-12-02)
+- Opus Motion: the four selected local components remain source-copied (mask-rise-title, line-draw-on, number-counter, sms-thread). `Main` now appends the Opus sequence after the existing 24-second asset showcase; total Main duration is 1,365 frames / 45.5 seconds. `OpusProof` remains available independently.
+- Opus visual refinement: replaced the sparse line-draw rectangle/stripes with a three-stage input → composition → render flow diagram, explicit stroke groups/highlights and a shorter caption; revised the counter label to `KOMPONEN OPUS` and adjusted its size/label hierarchy. These source changes are committed but await CI render and visual inspection.
+- Audio ducking: the music bed now dips to 42% of its normal level around each of the five SFX cues, with a 5-frame lead-in and 24-frame recovery. This is SFX-aware ducking only; no voice ducking is implemented because TTS/narration is intentionally postponed.
+- Automated visual checks: added `npm run visual:test` to render six representative PNG frames from Main and OpusProof, validate PNG signatures, 1080x1920 dimensions, minimum file size and distinct frame hashes. This is a render/visual smoke test, NOT a pixel-diff regression suite and cannot judge aesthetic quality.
+- unDraw: still blocked on the individual official SVG download. The repo has no official `smartphone.svg` file, and the connected GitHub API provides text-file writes rather than an interactive browser download. The existing original vector remains a placeholder; no fake unDraw attribution was added.
+- TTS remains postponed as requested. Graphify remains pending and was not attempted in this batch.
+- Verification status at the time of this log entry: code and workflow commits have been pushed; CI outcome and new render artifacts must be checked before declaring the batch technically complete. Subjective audio listening and visual review are still required.
