@@ -12,6 +12,7 @@ const cases = [
   {composition: "Main", frame: 950, name: "main-opus-diagram"},
   {composition: "Main", frame: 1140, name: "main-opus-counter"},
   {composition: "Main", frame: 1240, name: "main-opus-sms"},
+  {composition: "Main", frame: 50, name: "main-subtitle-first"},
   {composition: "Main", frame: 1425, name: "main-outro"},
   {composition: "OpusProof", frame: 230, name: "opus-diagram"},
   {composition: "OpusProof", frame: 420, name: "opus-counter"},
