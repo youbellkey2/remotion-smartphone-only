@@ -128,3 +128,28 @@ Decision: reference its style configuration and QA concepts only. Do not deploy 
 8. Ask the user to choose/approve a visual direction before replacing production captions.
 
 No dependency was installed and no source code from these four repositories was copied into the project during this research.
+
+
+## Implementation checkpoint — isolated visual proof (2026-12-02)
+
+User approval: proceed with an isolated proof. Visual references may be drawn from the template concepts in all four reviewed repositories; the project should independently tune word timing, motion, color, hierarchy and readability rather than copy templates blindly.
+
+Implemented on branch `integration/subtitle-visual-proof`:
+- Extended the WhisperX TypeScript output with per-word frame timings and phrase-group metadata. Existing JSON, SRT, `captionCues` and `speechSegments` remain intact.
+- Added native Remotion proof compositions:
+  1. Clean Kinetic — readable phrase with restrained active-word scale/color emphasis.
+  2. Karaoke Sweep — high-contrast active-word highlight and progress treatment.
+  3. Pop Focus — spring-based active-word entrance and expressive accent.
+  4. Editorial Minimal — quieter typography, underline and subtle emphasis.
+- Added the four proof compositions to visual smoke rendering.
+- Production `CaptionTrack` and Main remain unchanged. This is an isolated visual experiment, not a production subtitle switch.
+- No dependencies or upstream source files were copied. The unsafe `remotion-captions-themes` package remains prohibited.
+
+Pending gates:
+1. Run GitHub Actions on this branch and confirm generated word timings, typecheck and visual smoke renders pass.
+2. Inspect all four rendered proof frames/clips at actual smartphone scale and across multiple word transitions.
+3. Check punctuation, line wrapping, long words, phrase boundaries, safe areas and low-confidence/missing timing behavior.
+4. Adjust style details based on rendered evidence, then ask the user to select/approve the production direction.
+5. Only after approval, plan a separate production integration that replaces the phrase-level renderer without changing Gemini, WhisperX alignment, audio ducking, mastering or Main duration.
+
+Do not treat any proof theme as approved until the user has inspected the rendered result.
