@@ -157,3 +157,15 @@ When user says 'lihat logbook dan graphify':
 - Added `docs/TTS_INTEGRATION.md` with setup, voice selection, local commands, environment overrides and service limitations.
 - No API key is required. The implementation uses the community Node wrapper `node-edge-tts@1.2.12` through a pinned `npx` invocation; the project package lock remains unchanged.
 - Verification is pending: the GitHub Actions render including the new online TTS generation step has not yet been confirmed. Do not claim MP3/SRT generation, successful video render or subjective audio quality until the run and artifact are inspected.
+
+
+## Gemini TTS evaluation and credential setup — 2026-12-02 (documentation-only checkpoint)
+- User feedback on the existing Edge TTS result: integration worked, but voice naturalness was unsatisfactory. Reported concerns cover robotic delivery, flat intonation, pronunciation, and pacing/pauses. Preferred narrator: male, Indonesian.
+- Researched alternative TTS providers. Gemini 3.8 Flash TTS is the leading quality-first candidate; Gemini 3.8 Flash-Lite is a lower-cost candidate. ElevenLabs and Google Cloud Chirp 3 HD were also considered.
+- Proposed Gemini voice audition candidates: Algieba (smooth), Charon (informative), Achird (friendly). No candidate has been auditioned or selected in the project yet.
+- User asked how to securely provide the API key. Recommended storing it as a GitHub Actions Repository Secret named `GEMINI_API_KEY`, never in source code or committed environment files.
+- User now reports that the API key has been added. This is a user-reported setup status; the GitHub connector cannot inspect secret values or independently verify the secret's existence/name. The key was not shared in chat and must not be requested.
+- IMPORTANT SCOPE: user explicitly instructed that this session should do nothing beyond updating progress documentation. No API call, code edit, workflow edit, dependency change, voice sample generation, subtitle work, or Remotion render was performed as part of this checkpoint.
+- Current proposal, not an implementation decision: evaluate Gemini 3.8 Flash TTS as the main quality provider and retain Edge TTS as fallback. Need a controlled short voice audition before choosing the production voice.
+- Open technical item: Gemini's audio output must not be assumed to include word-level timing. Subtitle synchronization needs a separately validated approach.
+- Detailed TTS status and credential safety notes: `docs/TTS_INTEGRATION.md`.
