@@ -1,4 +1,5 @@
 import React from "react";
+import {AssetShowcase} from "./AssetShowcase";
 import {lineDrawOn, maskRiseTitle, numberCounter, smsThread} from "./opus-motion";
 
 import {
@@ -222,7 +223,8 @@ const OpusProofScene: React.FC = () => (
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="Main" component={OpusProofScene} durationInFrames={645} fps={30} width={1080} height={1920}/>
+    <Composition id="Main" component={AssetShowcase} durationInFrames={720} fps={30} width={1080} height={1920}/>
+    <Composition id="OpusProof" component={OpusProofScene} durationInFrames={645} fps={30} width={1080} height={1920}/>
     <Composition id="ManualProof" component={MainScene} durationInFrames={450} fps={30} width={1080} height={1920}/>
   </>
 );
