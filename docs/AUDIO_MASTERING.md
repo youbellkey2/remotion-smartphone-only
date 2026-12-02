@@ -39,7 +39,7 @@ Mastering is not a replacement for a balanced mix. The source mix still needs:
 - music ducking around speech and important SFX;
 - no clipping or unnecessarily aggressive compression.
 
-The current Remotion mix has SFX-aware ducking. Voice-aware ducking based on WhisperX speech segments is not yet implemented. The existing fixed music bed level remains a temporary mix control; human listening on phone speakers is required.
+The current Remotion mix has both SFX-aware ducking and WhisperX speech-aware music ducking. The speech activity intervals use a 7-frame attack lead and 18-frame release tail, with the music reduced to 42% of its base level during speech. Human listening on phone speakers is still required to confirm the balance.
 
 ## Implementation
 
