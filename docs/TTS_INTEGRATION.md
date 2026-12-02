@@ -160,3 +160,13 @@ Prepare a small, controlled voice audition plan and document the selected API re
 - `TTS_FALLBACK=edge` (default) enables an explicit logged fallback to Edge if the Gemini generator fails. Set `TTS_FALLBACK=none` to fail instead. The dedicated manual Gemini workflow calls the Gemini generator directly, so it never masks a Gemini failure with Edge.
 - This provider dispatch does not yet change the production render workflow: it does not set `TTS_PROVIDER`, so Edge remains the active production path. Main composition continues to use the existing Edge MP3/subtitle paths.
 - Gemini output remains separate WAV with no subtitle file until Stage D alignment is implemented and validated.
+
+## User listening checkpoint — 2026-12-02
+
+- User has listened to the Gemini TTS result and explicitly reported that the result is good and the voice quality is satisfactory.
+- This is subjective user listening feedback, not an automated quality score. The exact audition voice is not recorded in this checkpoint; do not infer that Algieba, Charon or Achird has been selected unless the user confirms the voice name.
+- Gemini remains an evaluated/test provider. No production voice switch is authorized by this feedback alone. The render workflow and Main composition remain on the Edge TTS path by default.
+- Stage C implementation remains in place: isolated Gemini generator, manual API test workflow, provider dispatcher, cache and explicit Edge fallback behavior.
+- Stage D (WhisperX Indonesian forced alignment and Gemini subtitle generation) remains pending. Do not claim Gemini word timestamps/SRT are available.
+- Stage E (formal comparison/voice selection) remains open unless the user explicitly confirms a chosen voice.
+- Latest CI verification for provider-dispatch commit: run #115, ID `46884409709`, commit `e84839c90cf6b8e2855504c4c34209717221288e`, completed successfully. All 14 substantive steps passed, including Gemini generator syntax check, Edge narration generation/validation, TypeScript, automated visual smoke tests, MP4 render and artifact upload. This run validates the default Edge production path and Gemini script syntax; it does not prove a live Gemini API call.
