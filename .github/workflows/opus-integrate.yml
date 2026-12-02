@@ -1,0 +1,74 @@
+name: Integrate selected Opus motions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/opus-integrate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch Opus Motion Library
+        run: git clone --depth 1 https://github.com/GovinduSasanka/opus-motion-library.git /tmp/opus-motion-library
+
+      - name: Prepare isolated Opus CLI helper
+        run: |
+          mkdir -p /tmp/opus-tools
+          npm install --prefix /tmp/opus-tools --no-save --package-lock=false --ignore-scripts esbuild@0.28.1
+          ln -s /tmp/opus-tools/node_modules /tmp/opus-motion-library/node_modules
+
+      - name: Copy selected motion source files
+        run: |
+          node --input-type=module <<'NODE'
+          import path from 'node:path';
+          import {addToHost} from '/tmp/opus-motion-library/cli/add.mjs';
+          await addToHost({
+            root: '/tmp/opus-motion-library',
+            ids: ['mask-rise-title', 'number-counter', 'line-draw-on', 'sms-thread'],
+            to: path.join(process.env.GITHUB_WORKSPACE, 'src'),
+            dir: 'opus-motion',
+            publicDir: 'public',
+            dry: false,
+          });
+          NODE
+
+      - name: Align Remotion dependencies and create lockfile
+        run: |
+          npm install --save-exact \
+            remotion@4.0.532 \
+            @remotion/captions@4.0.532 \
+            @remotion/google-fonts@4.0.532 \
+            @remotion/noise@4.0.532 \
+            @remotion/paths@4.0.532 \
+            @remotion/shapes@4.0.532 \
+            @remotion/transitions@4.0.532 \
+            react@19.1.0 react-dom@19.1.0
+          npm install --save-dev --save-exact \
+            @remotion/cli@4.0.532 @types/react@19.1.0 typescript@5.9.3
+
+      - name: Type check integrated source
+        run: npm run typecheck
+
+      - name: Commit selected source and lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/opus-motion package.json package-lock.json
+          git commit -m "feat: add selected Opus motion components"
+          git push
