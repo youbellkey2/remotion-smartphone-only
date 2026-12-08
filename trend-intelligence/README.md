@@ -1,52 +1,42 @@
 # Youbellkey Lab — Trend Intelligence
 
-This folder contains a GitHub Actions runner for the upstream
-[Last30Days skill](https://github.com/mvanhorn/last30days-skill).
+Daily pipeline: **Trend → Fact-check → Viral Score → Script → Storyboard**.
 
-## What it does
+## What runs each day
 
-- Runs the upstream Last30Days discovery engine in GitHub-hosted Ubuntu.
-- Targets Youbellkey Lab topics: AI tools, open-source, coding agents, AI video,
-  creator automation, and practical developer workflows.
-- Uploads the engine output as a downloadable workflow artifact.
-- Uses Python 3.12+ and does not require your laptop to stay on.
+1. **Trend discovery** — upstream Last30Days finds candidate conversations from configured public sources.
+2. **Fact-check** — source links are checked for reachability and claims are compared with primary sources. URL reachability is not proof.
+3. **Viral score** — 0–100 editorial priority: freshness (20), audience fit (20), visual demo (20), story tension (15), evidence (15), clarity (10). Not a view forecast.
+4. **Script** — Indonesian 30–45 second short-form script, hook, voiceover and CTA.
+5. **Storyboard** — practical visual beats with motion, on-screen text and assets to capture.
 
-## Run it
+Runs daily at **08:00 WIB**. Manual run: GitHub Actions → **Youbellkey Lab — Daily Trend Discovery** → **Run workflow**.
 
-1. Open the repository's **Actions** tab.
-2. Select **Youbellkey Lab — Daily Trend Discovery**.
-3. Choose **Run workflow**.
-4. Download the `last30days-trend-report` artifact from the completed run.
+## Enable model-assisted editorial
 
-It is also scheduled daily at 01:00 UTC (08:00 WIB).
+Configure an OpenAI-compatible Chat Completions API:
 
-## API keys
+- **Settings → Secrets and variables → Actions → Secrets**
+  - EDITORIAL_API_KEY — API key.
+- **Variables**
+  - EDITORIAL_MODEL — exact model ID supported by your provider.
+  - EDITORIAL_API_BASE — optional; defaults to https://api.openai.com/v1.
 
-The workflow can run with the engine's available no-key/public-source coverage.
-For optional providers, add only the credentials you actually have under
-**Settings → Secrets and variables → Actions**. Supported optional variables
-are passed through when present:
+The provider must support POST /chat/completions and JSON response mode. Keep keys in Actions Secrets, never in code. API usage may incur charges.
 
-- `LAST30DAYS_API_KEY`
-- `LAST30DAYS_API_BASE`
+## Safe fallback without an API key
 
-Do not put credentials in repository files or commit them. The upstream skill
-may require additional provider-specific credentials for broader Reddit, X,
-YouTube, or other source coverage; consult its current documentation.
+Discovery still runs and emits a draft structure, but every concept is marked **UNVERIFIED**, score 0 and **HOLD**. This is intentional: without a model it must not pretend to have fact-checked claims or evaluated virality.
 
-## Important limitation
+With model-assisted mode, only concepts scoring at least 62/100 and marked PRODUCE are included. It may return fewer than three when evidence is weak; it will not pad the slate with weak ideas.
 
-This workflow runs the upstream one-shot discovery mode and preserves its
-output. It does not perform the full interactive three-leg host-judged protocol
-(nomination review → deep research → angle finalization), because GitHub Actions
-cannot make editorial judgments on its own without a configured model/API
-or a human review step. Treat the report as a candidate-trend feed, not as
-verified viral predictions.
+## Artifact
 
-Every candidate must still be checked against its primary source and tested
-before making factual claims in a Reel.
+Download **youbellkey-daily-content-report** from the completed run. It includes raw discovery, daily-content-slate.md and daily-content-slate.json.
 
-## Upstream
+## Editorial guardrails
 
-- Repository: https://github.com/mvanhorn/last30days-skill
-- License and setup instructions: see upstream repository.
+- Never invent tests, benchmarks, prices, release dates, licenses, features or compatibility.
+- Distinguish official claims from independently verified facts.
+- Security stories require authoritative sources and safe high-level framing.
+- Human review remains required before publishing.
