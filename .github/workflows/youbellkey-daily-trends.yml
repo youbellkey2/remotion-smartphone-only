@@ -19,9 +19,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  discover:
+  discover-and-produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout this repository
         uses: actions/checkout@v4
@@ -38,9 +38,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify upstream engine
+      - name: Verify pipeline files
         run: |
           test -f .last30days/skills/last30days/scripts/last30days.py
+          test -f trend-intelligence/build_content_slate.py
           python --version
 
       - name: Run Last30Days discovery
@@ -58,11 +59,23 @@ jobs:
             --save-dir="${LAST30DAYS_MEMORY_DIR}" \
             2>&1 | tee "${LAST30DAYS_MEMORY_DIR}/discovery-report.md"
 
-      - name: Upload trend report
+      - name: Fact-check, score, script and storyboard
+        env:
+          DISCOVERY_DOMAIN: ${{ inputs.domain || 'AI tools, open-source software, coding agents, AI video, creator automation' }}
+          EDITORIAL_API_KEY: ${{ secrets.EDITORIAL_API_KEY }}
+          EDITORIAL_API_BASE: ${{ vars.EDITORIAL_API_BASE || 'https://api.openai.com/v1' }}
+          EDITORIAL_MODEL: ${{ vars.EDITORIAL_MODEL }}
+          MIN_VIRAL_SCORE: "62"
+          TARGET_CONCEPTS_MAX: "5"
+        run: |
+          set -euo pipefail
+          python trend-intelligence/build_content_slate.py
+
+      - name: Upload complete daily report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: last30days-trend-report
+          name: youbellkey-daily-content-report
           path: trend-intelligence/output/
           if-no-files-found: warn
           retention-days: 30
