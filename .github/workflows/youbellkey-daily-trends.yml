@@ -1,0 +1,68 @@
+name: Youbellkey Lab — Daily Trend Discovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: "Optional discovery domain (default: Youbellkey Lab AI + open-source niche)"
+        required: false
+        type: string
+        default: "AI tools, open-source software, coding agents, AI video, creator automation"
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youbellkey-daily-trends
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream Last30Days
+        uses: actions/checkout@v4
+        with:
+          repository: mvanhorn/last30days-skill
+          path: .last30days
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Verify upstream engine
+        run: |
+          test -f .last30days/skills/last30days/scripts/last30days.py
+          python --version
+
+      - name: Run Last30Days discovery
+        env:
+          DISCOVERY_DOMAIN: ${{ inputs.domain || 'AI tools, open-source software, coding agents, AI video, creator automation' }}
+          LAST30DAYS_API_KEY: ${{ secrets.LAST30DAYS_API_KEY }}
+          LAST30DAYS_API_BASE: ${{ secrets.LAST30DAYS_API_BASE }}
+          LAST30DAYS_MEMORY_DIR: ${{ github.workspace }}/trend-intelligence/output
+        run: |
+          mkdir -p "${LAST30DAYS_MEMORY_DIR}"
+          python .last30days/skills/last30days/scripts/last30days.py \
+            --discover "${DISCOVERY_DOMAIN}" \
+            --emit=compact \
+            --save-dir="${LAST30DAYS_MEMORY_DIR}" \
+            2>&1 | tee "${LAST30DAYS_MEMORY_DIR}/discovery-report.md"
+
+      - name: Upload trend report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: last30days-trend-report
+          path: trend-intelligence/output/
+          if-no-files-found: warn
+          retention-days: 30
