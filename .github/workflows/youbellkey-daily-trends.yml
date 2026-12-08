@@ -51,6 +51,7 @@ jobs:
           LAST30DAYS_API_BASE: ${{ secrets.LAST30DAYS_API_BASE }}
           LAST30DAYS_MEMORY_DIR: ${{ github.workspace }}/trend-intelligence/output
         run: |
+          set -euo pipefail
           mkdir -p "${LAST30DAYS_MEMORY_DIR}"
           python .last30days/skills/last30days/scripts/last30days.py \
             --discover "${DISCOVERY_DOMAIN}" \
