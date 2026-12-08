@@ -1,47 +1,32 @@
 # Youbellkey Lab — Editorial Evaluation Rules
 
-Use these rules when reviewing the Last30Days candidate report.
+Audience: Indonesian beginner-to-intermediate viewers interested in practical AI tools, open-source software, coding agents, local AI, AI video and creator automation.
 
-## Audience and niche
+## Viral score (0–100)
 
-Indonesian viewers interested in practical AI tools, open-source software,
-coding agents, local AI, AI video, creator automation, and affordable
-developer workflows.
+| Dimension | Weight | High score means |
+|---|---:|---|
+| Freshness | 20 | New release/change, preferably within 7 days |
+| Audience fit | 20 | Solves a recognizable audience problem |
+| Visual demo | 20 | Can be shown via a real UI, repo, test or reproducible workflow |
+| Story tension | 15 | Surprising capability, trade-off, controversy or limitation |
+| Evidence | 15 | Primary sources directly support claims, with corroboration where useful |
+| Clarity | 10 | One understandable idea fits 30–45 seconds |
 
-## Score each candidate (0–5)
+Score is editorial prioritization, not a prediction of views. Fact-check failure overrides score.
 
-- Freshness: is there meaningful activity in the last 30 days, preferably
-  concentrated in the last 7 days?
-- Momentum: is discussion or adoption accelerating rather than merely large?
-- Evidence: are there independent sources and primary-source links?
-- Audience fit: can a curious non-expert understand why it matters?
-- Visual potential: can the idea be demonstrated on-screen?
-- Story tension: is there a surprising capability, trade-off, controversy,
-  limitation, or useful comparison?
+## Fact-check states
 
-Total: 30 points. This is an editorial prioritization score, not a prediction
-of views or virality.
+- VERIFIED: primary sources directly support the claims used.
+- PARTIALLY_VERIFIED: some facts are supported; important claims remain open.
+- UNVERIFIED: no adequate primary evidence. Do not write factual copy as confirmed.
 
-## Selection guidance
+A reachable URL is not proof.
 
-- 24–30: prioritize for verification and possible production.
-- 18–23: keep on watchlist; seek stronger proof or a better angle.
-- 0–17: do not produce yet.
+## Production gate
 
-## Mandatory verification
+- PRODUCE: score ≥62 and evidence supports the specific angle.
+- HOLD: promising but needs a source, reproduction or clarification.
+- REJECT: weak relevance, stale, misleading or unsupported.
 
-Before scripting, verify the date, product/repository identity, release status,
-license, pricing, compatibility, and claimed features against primary sources.
-Separate measured results from claims made by maintainers or commenters.
-Never describe a tool as tested unless it has actually been tested.
-
-## Preferred Reel angles
-
-1. "This open-source project just made [specific workflow] easier — here's proof."
-2. "A new alternative to [known product], but here's the catch."
-3. "This AI agent can [specific task]. What happens when we test it?"
-4. "The feature is impressive; the hardware/API cost is the part nobody mentions."
-5. "Why developers are suddenly discussing [specific release/change]."
-
-Avoid generic "Top 5 AI tools" lists unless the candidates share a timely,
-well-supported story.
+Never claim we tested a tool unless a real test was performed. Never invent metrics, prices, dates, license terms, compatibility, features, quotes or personal stories. Storyboards should specify real screen recordings, repo pages, outputs, diagrams or assets—not generic AI b-roll.
